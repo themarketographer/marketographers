@@ -155,6 +155,9 @@ h1{font:400 clamp(24px,5vw,32px)/1 var(--fd);margin:0;letter-spacing:-.02em}
 .pop .xx path+path{animation-delay:.15s}
 @keyframes draw{to{stroke-dashoffset:0}}
 
+.ring{outline:2.5px solid currentColor;outline-offset:4px;border-radius:50%;padding:0 .14em;min-width:1.3em;text-align:center}
+.pop .ring{animation:stamp .5s var(--spring),ringin .7s var(--ease)}
+@keyframes ringin{from{outline-offset:22px;outline-color:transparent}}
 /* traspaso de turno */
 .handoff{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
 .handoff.on{opacity:1;pointer-events:auto}
@@ -259,11 +262,12 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   <h2>Cómo se juega el Cacho Alalay</h2>
   <div class="rule big"><h3>La matriz para memorizar</h3>
     <ul>
-      <li>Izquierda 1, 2 y 3. Derecha 4, 5 y 6. Al centro la panza: Escalera, Full House y Poker. Abajo, Grande y Pareja.</li>
+      <li>Izquierda 1, 2 y 3. Derecha 4, 5 y 6. Al centro la panza: Escalera, Full House y Poker. Abajo, las dos Grandes.</li>
       <li>Los colores son caras opuestas del dado, que suman 7: <span class="mini b1">1</span> <span class="mini b6">6</span> amarillo, <span class="mini b2">2</span> <span class="mini b5">5</span> celeste, <span class="mini b3">3</span> <span class="mini b4">4</span> verde. Es justo lo que haces al voltear.</li>
       <li>La panza sube de 10 en 10: 20, 30, 40, y la Grande 50. Mano suma 5.</li>
       <li>Full House 3:2 son tres iguales y dos iguales. Poker 4:1 son cuatro iguales y uno suelto.</li>
       <li>El número gris de cada casilla es la meta: 4 dados de ese número.</li>
+      <li>Las parejas de colores son los dados que, al voltearlos, quedan iguales. Te dicen de un vistazo qué te falta para la Grande.</li>
     </ul></div>
   <div class="rule"><h3>El turno</h3>
     <ul>
@@ -289,6 +293,13 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
       <li>Nombres de mesa: Balas, Tontos, Trenes, Cuadras, Quinas y Senas.</li>
       <li>Solo puedes tachar cuando, ya volteado, nada de lo que tienes entra en una casilla libre. La tachada vale 0.</li>
     </ul></div>
+  <div class="rule"><h3>Respetar juego</h3>
+    <ul>
+      <li>Si en la misma ronda sacas exactamente la misma jugada que otro ya anotó (misma casilla y mismo puntaje), se respeta: tu anotación queda encerrada en un círculo.</li>
+      <li>El juego vale sus puntos normales. El círculo marca que esa jugada ya salió en la ronda.</li>
+      <li>La app lo encierra sola. Se apaga en Reglas de la mesa.</li>
+    </ul>
+    <p class="note">Es una regla de mesa: no aparece en los reglamentos publicados del Cacho Alalay.</p></div>
   <div class="rule"><h3>Cuatro formas de ganar</h3>
     <ul>
       <li>Dormida: 5 iguales en un solo tiro de los 5 dados. Gana al instante.</li>
@@ -309,7 +320,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 {
 const NUMS={n1:1,n2:2,n3:3,n4:4,n5:5,n6:6};
 const COMBOS={esc:{name:'Escalera',h:20,m:25,sub:'stairs'},full:{name:'Full House',h:30,m:35,sub:'3:2'},poker:{name:'Poker',h:40,m:45,sub:'4:1'}};
-const NAME={n1:'el 1',n2:'el 2',n3:'el 3',n4:'el 4',n5:'el 5',n6:'el 6',esc:'Escalera',full:'Full House',poker:'Poker',g1:'Grande',g2:'Pareja'};
+const NAME={n1:'el 1',n2:'el 2',n3:'el 3',n4:'el 4',n5:'el 5',n6:'el 6',esc:'Escalera',full:'Full House',poker:'Poker',g1:'Grande',g2:'segunda Grande'};
 const KEYS=['n1','n2','n3','n4','n5','n6','esc','full','poker','g1','g2'];
 const STAIRS='<svg class="ic" viewBox="0 0 26 16"><path d="M1 15h6v-5h6V5h6V1h6"/></svg>';
 const SL='<svg class="sl" aria-hidden="true"><line x1="0" y1="100%" x2="100%" y2="0"/></svg>';
@@ -324,9 +335,10 @@ const SKEY='cacho-anotador-v2',DEF=/^Jugador \d+$/;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let S=null;
-const fresh=names=>({players:names.map((n,i)=>({id:Date.now()+i,name:n,s:{}})),turn:0,end:null,two:S?S.two:false,e3:S?S.e3:false});
+const fresh=names=>({players:names.map((n,i)=>({id:Date.now()+i,name:n,s:{}})),turn:0,end:null,two:S?S.two:false,e3:S?S.e3:false,resp:S&&S.resp!=null?S.resp:true});
 try{S=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
 if(!S||!S.players||!S.players.length)S=fresh(['Jugador 1','Jugador 2','Jugador 3']);
+if(S.resp==null)S.resp=true;
 let hist=[],view=S.turn,xmode=false,tt=null,adv=null,last='',shown={};
 const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
 const snap=()=>{hist.push(JSON.stringify(S));if(hist.length>80)hist.shift()};
@@ -355,14 +367,14 @@ const WHY={dormida:'ganó con Dormida: 5 iguales en un solo tiro.',panza:'ganó 
 function numCell(p,i,k,side){
   const n=NUMS[k],c=p.s[k];
   let v='';
-  if(c)v=c.t==='x'?XS:`<span class="wv ${c.v>=4*n?'ok':''}">${c.v}</span>`;
+  if(c)v=c.t==='x'?XS:`<span class="wv ${c.v>=4*n?'ok':''} ${c.c?'ring':''}">${c.v}</span>`;
   return `<button class="num ${side} ${last===i+k?'pop':''}" data-p="${i}" data-k="${k}" aria-label="Número ${n}${c?', '+(c.t==='x'?'tachado':c.v):''}"><span class="badge b${n}">${n}</span>${SL}<span class="meta">${4*n}</span>${v}</button>`;
 }
 function comboCell(p,i,k){
   const C=COMBOS[k],c=p.s[k];
   const half=(t,val)=>{
     let cls='half'+(t==='mano'?' m':''),inner=`${SL}<span class="ghost">${val}</span>`;
-    if(c&&c.t===t){cls+=' pick'+(last===i+k?' pop':'');inner+=`<span class="hv">${val}</span>`}
+    if(c&&c.t===t){cls+=' pick'+(last===i+k?' pop':'');inner+=`<span class="hv ${c.c?'ring':''}">${val}</span>`}
     else if(c)cls+=' off';
     return `<button class="${cls}" data-p="${i}" data-k="${k}" data-t="${t}" aria-label="${C.name} de ${t}, ${val}">${inner}</button>`;
   };
@@ -371,8 +383,8 @@ function comboCell(p,i,k){
 function grCell(p,i,k,a){
   const c=p.s[k];
   let v='<span class="meta">50</span>',cls='gr'+(a?' a':'')+(last===i+k?' pop':'');
-  if(c){if(c.t==='x')v=XS;else{v=`<span class="wv">${c.t==='dormida'?'Dormida':50}</span>`;if(c.t==='dormida')cls+=' dor'}}
-  return `<button class="${cls}" data-p="${i}" data-k="${k}">${SL}<span class="tag">${a?'Grande':'Pareja'}</span>${v}</button>`;
+  if(c){if(c.t==='x')v=XS;else{v=`<span class="wv ${c.c?'ring':''}">${c.t==='dormida'?'Dormida':50}</span>`;if(c.t==='dormida')cls+=' dor'}}
+  return `<button class="${cls}" data-p="${i}" data-k="${k}">${SL}<span class="tag">Grande</span>${v}</button>`;
 }
 function card(p,i){
   const turn=i===S.turn&&!S.end;
@@ -442,6 +454,15 @@ $('handoff').onclick=()=>{clearTimeout(adv);$('handoff').classList.remove('on')}
 function record(pi,k,val){
   snap();close();xmode=false;
   const p=S.players[pi];
+  const prev=p.s[k];
+  let resp=null;
+  if(val){
+    val.r=prev&&prev.r?prev.r:filled(p)+1;
+    if(S.resp&&val.t!=='x'){
+      const o=S.players.find((q,j)=>j!==pi&&q.s[k]&&q.s[k].r===val.r&&q.s[k].v===val.v&&q.s[k].t===val.t&&!q.s[k].c);
+      if(o){val.c=1;resp=o.name}
+    }
+  }
   if(val===null)delete p.s[k];else p.s[k]=val;
   last=val?pi+k:'';
   const sp=special(p);
@@ -451,7 +472,7 @@ function record(pi,k,val){
   if(allDone())S.end={w:-1};
   render();
   if(S.end){setTimeout(showEnd,450);return}
-  if(val)toast(`${p.name}: ${val.t==='x'?'tachó':val.v+' en'} ${NAME[k]}.`);
+  if(val)toast(resp?`${p.name} respetó el juego de ${resp}: ${val.v} en ${NAME[k]}, encerrado.`:`${p.name}: ${val.t==='x'?'tachó':val.v+' en'} ${NAME[k]}.`);
   if(wasTurn&&S.players.length>1){
     setTimeout(()=>{handoff(S.players[S.turn].name);goTo(S.turn,true)},650);
   }
@@ -476,7 +497,7 @@ function cellSheet(pi,k){
     const C=COMBOS[k];title=C.name;
     o+=`<button class="opt pri" data-v="${C.m}" data-t="mano"><b>${C.m}</b><small>Mano, sin voltear</small></button><button class="opt" data-v="${C.h}" data-t="huevo"><b>${C.h}</b><small>Huevo, con volteo</small></button>`;
   }else{
-    title=k==='g1'?'Grande':'Pareja';
+    title='Grande';
     o+=`<button class="opt" data-v="50" data-t="huevo"><span class="dice">${die(6).repeat(5)}</span><b>50</b><small>Huevo, con volteo</small></button><button class="opt pri" data-v="50" data-t="dormida"><span class="dice">${die(6).repeat(5)}</span><b>Dormida</b><small>Sin voltear, gana al instante</small></button>`;
   }
   o+=`<button class="opt zero" data-v="0" data-t="x">${XI}<b>0</b><small>Tachar esta casilla</small></button>`;
@@ -545,9 +566,11 @@ function playersSheet(first){
 $('players').onclick=()=>playersSheet(false);
 $('rulesBtn').onclick=()=>{
   openSheet(`<h2>Reglas de la mesa</h2><p>Cada mesa juega un poco distinto. Acuerden esto antes de empezar.</p>
-   <label class="sw"><input type="checkbox" id="two" ${S.two?'checked':''}><div><b>Piden las 2 Grandes</b><span>Para Panza de oro y Alalay 2 hace falta llenar Grande y Pareja. Apagado, basta con una.</span></div></label>
+   <label class="sw"><input type="checkbox" id="two" ${S.two?'checked':''}><div><b>Piden las 2 Grandes</b><span>Para Panza de oro y Alalay 2 hace falta llenar las dos Grandes. Apagado, basta con una.</span></div></label>
    <label class="sw"><input type="checkbox" id="e3" ${S.e3?'checked':''}><div><b>Vale la escalera 3 4 5 6 1</b><span>Algunas mesas la aceptan además de 1 2 3 4 5 y 2 3 4 5 6.</span></div></label>
+   <label class="sw"><input type="checkbox" id="rs" ${S.resp?'checked':''}><div><b>Respetar juego</b><span>Si en la misma ronda sacas exactamente la jugada que otro ya anotó, se encierra en un círculo. Vale sus puntos normales.</span></div></label>
    <div class="rowbtns"><button class="btn dark press" id="cn">Listo</button></div>`);
+  $('rs').onchange=e=>{snap();S.resp=e.target.checked;render()};
   $('two').onchange=e=>{snap();S.two=e.target.checked;render()};
   $('e3').onchange=e=>{snap();S.e3=e.target.checked;render()};
   $('cn').onclick=close;

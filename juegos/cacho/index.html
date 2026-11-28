@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;500;600;700&display=swap">
 <link rel="preload" href="/assets/fonts/Working-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_png,w_48,h_48/v1755314905/Marketographers_Negro_S_F_tgh9z2.png">
 <script>
@@ -234,6 +234,55 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .credit a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:400px){h1{font-size:22px}.round{display:none}.ib{width:40px;height:40px}.tools{gap:4px}.wv{font-size:30px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.opt{opacity:1;transform:none}}
+/* v3: dados, parejas, historial, mesa */
+.wv,.hv{font-family:"Caveat",var(--fd)!important;font-weight:700!important}
+.wv{font-size:40px!important;top:12px!important}
+.hv{font-size:32px!important;top:-4px!important}
+.gr .wv{font-size:36px!important;top:32px!important}
+.foot{display:flex;gap:8px;flex-wrap:wrap}
+.foot>*{flex:1 1 140px}
+.cta{min-height:48px;border-radius:12px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14.5px}
+.cta.ghost{background:var(--s2);color:var(--ink)}
+.cta .ic{width:20px;height:20px}
+.pend{margin:0 12px 10px;border:1px dashed var(--accent-text);border-radius:12px;padding:8px 12px;font-size:13.5px;display:flex;align-items:center;gap:8px;color:var(--accent-text);font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:4px 0 14px}
+.slot{aspect-ratio:1;border-radius:14px;border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--ink)}
+.slot.full{border:1.5px solid var(--ink);background:var(--s2);animation:drop .35s var(--spring)}
+@keyframes drop{from{transform:translateY(-14px) scale(.7);opacity:0}}
+.slot .die{width:70%;height:70%}
+.faces{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.face{aspect-ratio:1;border-radius:14px;background:var(--s2);border:1px solid var(--line);display:grid;place-items:center;position:relative}
+.face .die{width:62%;height:62%}
+.face:disabled{opacity:.35}
+.face .bdot{position:absolute;inset:auto 5px 5px auto;width:10px;height:10px;border-radius:50%}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--s2);border-radius:999px;padding:4px;margin:14px 0}
+.seg button{min-height:42px;border-radius:999px;font-weight:600;font-size:13.5px;line-height:1.15}
+.seg button small{display:block;font-weight:500;font-size:11px;opacity:.75}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.res{display:grid;gap:8px;margin-top:6px}
+.res .opt{flex-direction:row;align-items:center;justify-content:space-between;min-height:56px}
+.res .opt b{font-size:22px}
+.res .empty{color:var(--muted);font-size:14px;padding:6px 0}
+.hold{position:relative;overflow:hidden;min-height:56px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.hold i{position:absolute;inset:0;background:rgba(0,0,0,.18);transform-origin:left;transform:scaleX(0)}
+.hold.on i{transform:scaleX(1);transition:transform 1s linear}
+.hold span{position:relative}
+.hist{display:grid;gap:14px}
+.hist h4{margin:0 0 4px;font:400 18px var(--fd)}
+.hist div div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hist b{font-weight:600}
+.hist .rg{display:inline-block;border:1.5px solid currentColor;border-radius:50%;padding:0 6px}
+.menu{display:grid;gap:8px}
+.menu button{display:flex;align-items:center;gap:12px;min-height:54px;border-radius:14px;background:var(--s2);padding:0 16px;font-weight:600;text-align:left}
+.menu button span{margin-left:auto;color:var(--muted);font-weight:500;font-size:13px}
+.err{color:var(--danger);font-size:13.5px;margin-top:8px;min-height:1em}
+.pairlab{font-size:12px;font-weight:600;color:var(--muted);margin:6px 0 -2px}
+@media(min-width:1100px){
+  .track{flex-wrap:wrap;justify-content:center;overflow:visible;scroll-snap-type:none;padding:14px 24px 18px}
+  .slide{flex:0 0 400px}
+  .slide:not(.turn){opacity:.8;transform:none}
+  .nav{display:none}
+}
 </style>
 </head>
 <body>
@@ -243,10 +292,8 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     <span class="round" id="round"></span>
     <div class="tools">
       <button class="ib press" id="undo" aria-label="Deshacer" title="Deshacer"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
-      <button class="ib press" id="players" aria-label="Jugadores" title="Jugadores"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5a6.5 6.5 0 0 1 3 5.5"/></svg></button>
-      <button class="ib press" id="rulesBtn" aria-label="Reglas de la mesa" title="Reglas de la mesa"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
-      <button class="ib press" id="theme" aria-label="Cambiar tema" title="Tema claro u oscuro"><svg class="ic" viewBox="0 0 24 24" id="themeIc"></svg></button>
-      <button class="ib press" id="newg" aria-label="Nueva partida" title="Nueva partida"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+      <button class="ib press" id="history" aria-label="Historial" title="Historial"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></button>
+      <button class="ib press" id="menu" aria-label="Menú" title="Menú"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
   <div class="chips" id="chips"></div>
@@ -263,18 +310,18 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   <div class="rule big"><h3>La matriz para memorizar</h3>
     <ul>
       <li>Izquierda 1, 2 y 3. Derecha 4, 5 y 6. Al centro la panza: Escalera, Full House y Poker. Abajo, las dos Grandes.</li>
-      <li>Los colores son caras opuestas del dado, que suman 7: <span class="mini b1">1</span> <span class="mini b6">6</span> amarillo, <span class="mini b2">2</span> <span class="mini b5">5</span> celeste, <span class="mini b3">3</span> <span class="mini b4">4</span> verde. Es justo lo que haces al voltear.</li>
+      <li>Los colores son caras opuestas del dado, que suman 7: <span class="mini b1">1</span> <span class="mini b6">6</span> amarillo, <span class="mini b2">2</span> <span class="mini b5">5</span> celeste, <span class="mini b3">3</span> <span class="mini b4">4</span> verde. Son las parejas que al voltear quedan iguales.</li>
       <li>La panza sube de 10 en 10: 20, 30, 40, y la Grande 50. Mano suma 5.</li>
       <li>Full House 3:2 son tres iguales y dos iguales. Poker 4:1 son cuatro iguales y uno suelto.</li>
-      <li>El número gris de cada casilla es la meta: 4 dados de ese número.</li>
-      <li>Las parejas de colores son los dados que, al voltearlos, quedan iguales. Te dicen de un vistazo qué te falta para la Grande.</li>
+      <li>El número gris de cada casilla es la meta: 4 dados de ese número (4, 8, 12, 16, 20 y 24).</li>
     </ul></div>
   <div class="rule"><h3>El turno</h3>
     <ul>
       <li>Tiras los 5 dados. Si te sirve, anotas.</li>
       <li>Si no, guardas los que quieras y tiras el resto una segunda vez.</li>
       <li>Después del segundo tiro volteas un dado a su cara opuesta, obligado. Puedes voltear un segundo dado si te conviene.</li>
-      <li>Si en el segundo tiro vuelves a tirar los 5 dados y sale jugada, cuenta como de mano.</li>
+      <li>Si en el segundo tiro vuelves a tirar los 5 dados y sale jugada, vale como de mano y no volteas.</li>
+      <li>Lo que se ve se anota: si un dado se mueve sin querer en la mesa, cuenta como quedó.</li>
       <li>Anotas en una sola casilla y pasas el cacho.</li>
     </ul></div>
   <div class="rule"><h3>Mano y Huevo</h3>
@@ -285,29 +332,40 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
       <tr><td>Poker 4:1</td><td class="r">40</td><td class="r">45</td></tr>
       <tr><td>Grande</td><td class="r">50</td><td class="r">Dormida</td></tr>
     </tbody></table>
-    <p class="note">Mano: la jugada salió tal cual en un tiro de los 5 dados. Huevo: necesitaste voltear.</p>
+    <p class="note">Mano, también llamada servida: la jugada salió tal cual en un tiro de los 5 dados. Huevo, o barato: necesitaste voltear.</p>
     <p class="note" id="escNote"></p></div>
   <div class="rule"><h3>Números y tachar</h3>
     <ul>
       <li>Sumas los dados de ese número: tres cuatros en el 4 son 12.</li>
-      <li>Nombres de mesa: Balas, Tontos, Trenes, Cuadras, Quinas y Senas.</li>
-      <li>Solo puedes tachar cuando, ya volteado, nada de lo que tienes entra en una casilla libre. La tachada vale 0.</li>
+      <li>Nombres de mesa: Balas o Ases, Tontos, Trenes, Cuadras, Quinas y Senas.</li>
+      <li>Solo puedes tachar cuando, ya volteado, nada de lo que tienes entra en una casilla libre. La tachada vale 0. El botón Anotar con dados te lo dice solo.</li>
+    </ul></div>
+  <div class="rule"><h3>Cuatro formas de ganar</h3>
+    <ul>
+      <li>Dormida: 5 iguales en un solo tiro de los 5 dados. Gana al instante.</li>
+      <li>Panza de oro (Alalay): Escalera, Full House y Poker de mano, más las dos Grandes.</li>
+      <li>Alalay por los costados: la meta gris o más en los 6 números, más las dos Grandes.</li>
+      <li>Si nadie lo logra, cuando todos llenan sus 11 casillas gana el que suma más.</li>
+    </ul>
+    <p class="note">En torneos el Alalay pide las dos Grandes. Si tu mesa acepta una sola, cámbialo en Menú, Reglas de la mesa.</p></div>
+  <div class="rule"><h3>Empate</h3>
+    <ul>
+      <li>Ningún reglamento fija un desempate para la suma final. En los campeonatos, lo que se define por sorteo se decide con el número mayor del dado.</li>
+      <li>La app lo aplica así: cada empatado tira un dado y gana el más alto.</li>
+    </ul></div>
+  <div class="rule"><h3>Por parejas</h3>
+    <ul>
+      <li>Se juega por parejas cuando son 6 o más. Cada pareja comparte una matriz y tiene 2 intentos por turno.</li>
+      <li>Después del primer intento puedes anotar o guardar "sobre" una jugada, por ejemplo "sobre 10 a la quina".</li>
+      <li>Si guardaste, tira tu pareja: si saca algo mejor se anota eso, y si no, se anota lo guardado.</li>
+      <li>Si ya anotaste en el primer intento, el segundo es opcional y puede anotar otra casilla.</li>
     </ul></div>
   <div class="rule"><h3>Respetar juego</h3>
     <ul>
       <li>Si en la misma ronda sacas exactamente la misma jugada que otro ya anotó (misma casilla y mismo puntaje), se respeta: tu anotación queda encerrada en un círculo.</li>
-      <li>El juego vale sus puntos normales. El círculo marca que esa jugada ya salió en la ronda.</li>
-      <li>La app lo encierra sola. Se apaga en Reglas de la mesa.</li>
+      <li>El juego vale sus puntos normales. La app lo encierra sola.</li>
     </ul>
-    <p class="note">Es una regla de mesa: no aparece en los reglamentos publicados del Cacho Alalay.</p></div>
-  <div class="rule"><h3>Cuatro formas de ganar</h3>
-    <ul>
-      <li>Dormida: 5 iguales en un solo tiro de los 5 dados. Gana al instante.</li>
-      <li>Panza de oro (Alalay 1): Escalera, Full House y Poker de mano, más la Grande.</li>
-      <li>Alalay 2: la meta gris o más en los 6 números, más la Grande.</li>
-      <li>Si nadie lo logra, cuando todos llenan sus 11 casillas gana el que suma más.</li>
-    </ul>
-    <p class="note">La app detecta las cuatro sola. Si tu mesa pide las 2 Grandes, actívalo en Reglas de la mesa.</p></div>
+    <p class="note">Es una regla de mesa: no aparece en los reglamentos publicados.</p></div>
   <p class="credit">Un juego de mesa de <a href="/">The Marketographers</a>.</p>
 </section>
 
@@ -327,33 +385,46 @@ const SL='<svg class="sl" aria-hidden="true"><line x1="0" y1="100%" x2="100%" y2
 const XS='<span class="xx"><svg viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></span>';
 const XI='<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 const CROWN='<svg class="ic crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>';
+const DICEI='<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
+const SAVEI='<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
 const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
 const MOON='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>';
 const PIPS={1:[[2,2]],2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[3,1],[1,3],[3,3]],5:[[1,1],[3,1],[2,2],[1,3],[3,3]],6:[[1,1],[3,1],[1,2],[3,2],[1,3],[3,3]]};
 const die=n=>`<svg class="die" viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" rx="4"/>${PIPS[n].map(([x,y])=>`<circle cx="${x*5}" cy="${y*5}" r="1.7"/>`).join('')}</svg>`;
-const SKEY='cacho-anotador-v2',DEF=/^Jugador \d+$/;
+const SKEY='cacho-anotador-v2',NKEY='cacho-noche',DEF=/^Jugador \d+$/;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wide=()=>matchMedia('(min-width:1100px)').matches;
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 let S=null;
-const fresh=names=>({players:names.map((n,i)=>({id:Date.now()+i,name:n,s:{}})),turn:0,end:null,two:S?S.two:false,e3:S?S.e3:false,resp:S&&S.resp!=null?S.resp:true});
+const fresh=(players,mode)=>({players:players.map((p,i)=>({id:Date.now()+i,name:p.name,members:p.members||null,s:{}})),turn:0,end:null,
+  mode:mode||(S&&S.mode)||'solo',att:1,pend:null,tn:0,
+  two:S&&S.two!=null?S.two:true,e3:S&&S.e3!=null?S.e3:true,resp:S&&S.resp!=null?S.resp:true});
 try{S=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
-if(!S||!S.players||!S.players.length)S=fresh(['Jugador 1','Jugador 2','Jugador 3']);
-if(S.resp==null)S.resp=true;
-let hist=[],view=S.turn,xmode=false,tt=null,adv=null,last='',shown={};
-const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
+if(!S||!S.players||!S.players.length)S=fresh([{name:'Jugador 1'},{name:'Jugador 2'},{name:'Jugador 3'}],'solo');
+['resp','e3','two'].forEach(k=>{if(S[k]==null)S[k]=true});
+if(!S.mode)S.mode='solo';if(!S.att)S.att=1;if(S.tn==null)S.tn=0;
+let night={};try{night=JSON.parse(localStorage.getItem(NKEY))||{}}catch(e){}
+let hist=[],view=S.turn,xmode=false,saving=false,tt=null,adv=null,last='',shown={};
+const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S));localStorage.setItem(NKEY,JSON.stringify(night))}catch(e){}};
 const snap=()=>{hist.push(JSON.stringify(S));if(hist.length>80)hist.shift()};
 const total=p=>Object.values(p.s).reduce((a,c)=>a+(c.v||0),0);
 const filled=p=>Object.keys(p.s).length;
 const allDone=()=>S.players.every(p=>filled(p)===KEYS.length);
 const $=id=>document.getElementById(id);
 const track=$('track'),back=$('back'),sheet=$('sheet');
+const label=(k,v)=>k in NUMS?`${v.v} en ${NAME[k]}`:`${NAME[k]} ${v.t==='dormida'?'dormida':v.v}`;
+
+/* pantalla encendida mientras se juega */
+let lock=null;
+const wake=async()=>{try{if('wakeLock' in navigator&&!lock&&document.visibilityState==='visible'){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}}catch(e){}};
+addEventListener('pointerdown',wake,{once:true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&hist.length)wake()});
 
 /* tema */
 const root=document.documentElement;
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-const paintTheme=()=>{$('themeIc').innerHTML=isDark()?SUN:MOON};
-$('theme').onclick=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('cacho-tema',t)}catch(e){}paintTheme()};
-paintTheme();
+const toggleTheme=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('cacho-tema',t)}catch(e){}};
 
 function special(p){
   const s=p.s,gs=['g1','g2'].filter(k=>s[k]&&s[k].v===50).length,g=S.two?gs===2:gs>=1;
@@ -362,8 +433,9 @@ function special(p){
   if(g&&[1,2,3,4,5,6].every(n=>s['n'+n]&&s['n'+n].v>=4*n))return 'cuatro';
   return null;
 }
-const WHY={dormida:'ganó con Dormida: 5 iguales en un solo tiro.',panza:'ganó con Panza de oro: Escalera, Full House y Poker de mano más la Grande.',cuatro:'ganó con Alalay 2: la meta o más en los 6 números más la Grande.'};
+const WHY={dormida:'ganó con Dormida: 5 iguales en un solo tiro.',panza:'ganó con Panza de oro: Escalera, Full House y Poker de mano, más '+'la Grande.',cuatro:'ganó con Alalay: la meta o más en los 6 números, más la Grande.'};
 
+/* matriz */
 function numCell(p,i,k,side){
   const n=NUMS[k],c=p.s[k];
   let v='';
@@ -384,13 +456,28 @@ function grCell(p,i,k,a){
   const c=p.s[k];
   let v='<span class="meta">50</span>',cls='gr'+(a?' a':'')+(last===i+k?' pop':'');
   if(c){if(c.t==='x')v=XS;else{v=`<span class="wv ${c.c?'ring':''}">${c.t==='dormida'?'Dormida':50}</span>`;if(c.t==='dormida')cls+=' dor'}}
-  return `<button class="${cls}" data-p="${i}" data-k="${k}">${SL}<span class="tag">Grande</span>${v}</button>`;
+  return `<button class="${cls}" data-p="${i}" data-k="${k}" aria-label="Grande${c?', '+(c.t==='x'?'tachada':c.v):''}">${SL}<span class="tag">Grande</span>${v}</button>`;
+}
+function foot(){
+  const par=S.mode==='parejas';
+  if(xmode)return `<div class="foot"><button class="xbtn press on" data-act="x">${XI}Toca la casilla que quieres tachar</button></div>`;
+  if(par&&S.att===2){
+    return `${S.pend?`<div class="pend">${SAVEI}Sobre ${esc(label(S.pend.k,S.pend))}</div>`:''}<div class="foot">
+      <button class="cta press" data-act="dice">${DICEI}Segundo intento</button>
+      ${S.pend?`<button class="cta ghost press" data-act="usepend">Anotar lo guardado</button>`:''}
+      ${S.tn>0?`<button class="cta ghost press" data-act="endturn">Terminar turno</button>`:''}
+      <button class="xbtn press" data-act="x">${XI}Tachar</button></div>`;
+  }
+  return `<div class="foot"><button class="cta press" data-act="dice">${DICEI}Anotar con dados</button>
+    ${par?`<button class="cta ghost press" data-act="save">${SAVEI}Guardar sobre</button>`:''}
+    <button class="xbtn press" data-act="x">${XI}Tachar</button></div>`;
 }
 function card(p,i){
   const turn=i===S.turn&&!S.end;
+  const st=S.end?'Partida cerrada':turn?(S.mode==='parejas'?(S.att===1?'Primer intento':'Segundo intento'):'Te toca'):'Espera su turno';
   return `<article class="slide ${turn?'turn':''} ${turn&&xmode?'xmode':''}" id="s${i}">
-   <div class="head"><div class="who"><div class="nm">${esc(p.name)}</div><span class="state">${S.end?'Partida cerrada':turn?'Te toca':'Espera su turno'}</span></div><div class="tt"><span data-tt="${p.id}">${shown[p.id]??total(p)}</span><small>${filled(p)} de 11</small></div></div>
-   ${turn&&filled(p)===0&&S.players.every(q=>filled(q)===0)?'<div class="helper">Toca la casilla donde quieres anotar. En la panza, toca directo el puntaje.</div>':''}
+   <div class="head"><div class="who"><div class="nm">${esc(p.name)}</div><span class="state">${st}</span></div><div class="tt"><span data-tt="${p.id}">${shown[p.id]??total(p)}</span><small>${filled(p)} de 11</small></div></div>
+   ${turn&&S.players.every(q=>filled(q)===0)&&!S.pend?'<div class="helper">Toca Anotar con dados y marca lo que salió, o toca directo la casilla. En la panza, el puntaje se anota con un toque.</div>':''}
    <div class="mx">
      <div></div><div class="colh m">Mano<span>sin voltear</span></div><div class="colh">Huevo<span>con volteo</span></div><div></div>
      ${numCell(p,i,'n1','l')}${comboCell(p,i,'esc')}${numCell(p,i,'n4','r')}
@@ -398,7 +485,7 @@ function card(p,i){
      ${numCell(p,i,'n3','l')}${comboCell(p,i,'poker')}${numCell(p,i,'n6','r')}
      ${grCell(p,i,'g1',true)}${grCell(p,i,'g2',false)}
    </div>
-   ${turn?`<div class="foot"><button class="xbtn press ${xmode?'on':''}" data-x="1">${XI}${xmode?'Toca la casilla que quieres tachar':'Tachar una casilla'}</button></div>`:''}
+   ${turn?foot():''}
   </article>`;
 }
 function countUp(){
@@ -428,6 +515,7 @@ function render(){
 function goTo(i,smooth){
   const s=$('s'+i);if(!s)return;
   view=i;
+  if(wide()){s.scrollIntoView({block:'nearest',behavior:smooth&&!reduce?'smooth':'auto'});return}
   track.scrollTo({left:s.offsetLeft-(track.clientWidth-s.offsetWidth)/2,behavior:smooth&&!reduce?'smooth':'auto'});
 }
 track.addEventListener('scroll',()=>{
@@ -439,7 +527,7 @@ track.addEventListener('scroll',()=>{
 function nextTurn(){
   let i=S.turn;
   for(let k=0;k<S.players.length;k++){i=(i+1)%S.players.length;if(filled(S.players[i])<KEYS.length)break}
-  S.turn=i;
+  S.turn=i;S.att=1;S.pend=null;S.tn=0;
 }
 function toast(msg){
   $('tmsg').textContent=msg;$('toast').classList.add('on');
@@ -450,9 +538,15 @@ function handoff(name){
   clearTimeout(adv);adv=setTimeout(()=>h.classList.remove('on'),1500);
 }
 $('handoff').onclick=()=>{clearTimeout(adv);$('handoff').classList.remove('on')};
+function passTurn(){
+  nextTurn();render();
+  if(S.players.length>1)setTimeout(()=>{handoff(S.players[S.turn].name);goTo(S.turn,true)},650);
+}
 
+/* anotar */
 function record(pi,k,val){
-  snap();close();xmode=false;
+  if(saving&&val){saving=false;snap();close();S.pend={k,v:val.v,t:val.t};S.att=2;render();buzz(12);toast(`Guardado: sobre ${label(k,val)}. Ahora tira tu pareja.`);return}
+  saving=false;snap();close();xmode=false;
   const p=S.players[pi];
   const prev=p.s[k];
   let resp=null;
@@ -465,28 +559,50 @@ function record(pi,k,val){
   }
   if(val===null)delete p.s[k];else p.s[k]=val;
   last=val?pi+k:'';
+  if(val)buzz(val.t==='x'?[20,40,20]:15);
   const sp=special(p);
-  if(sp){S.end={w:pi,why:sp};render();setTimeout(showEnd,450);return}
-  const wasTurn=pi===S.turn&&!!val;
-  if(wasTurn)nextTurn();
+  if(sp){S.end={w:pi,why:sp};render();buzz([60,40,60,40,120]);setTimeout(showEnd,450);return}
+  const isTurn=pi===S.turn&&!!val&&!prev;
+  let advance=false;
+  if(isTurn){
+    if(S.mode==='parejas'&&S.att===1&&filled(p)<KEYS.length){S.att=2;S.tn++}
+    else advance=true;
+  }
   if(allDone())S.end={w:-1};
+  if(advance&&!S.end){toast(resp?`${p.name} respetó el juego de ${resp}: ${label(k,val)}, encerrado.`:`${p.name}: ${val.t==='x'?'tachó '+NAME[k]:label(k,val)}.`);passTurn();return}
   render();
   if(S.end){setTimeout(showEnd,450);return}
-  if(val)toast(resp?`${p.name} respetó el juego de ${resp}: ${val.v} en ${NAME[k]}, encerrado.`:`${p.name}: ${val.t==='x'?'tachó':val.v+' en'} ${NAME[k]}.`);
-  if(wasTurn&&S.players.length>1){
-    setTimeout(()=>{handoff(S.players[S.turn].name);goTo(S.turn,true)},650);
-  }
+  if(val)toast(resp?`${p.name} respetó el juego de ${resp}: ${label(k,val)}, encerrado.`:isTurn?'Anotado. Tu pareja puede tirar el segundo intento o terminar el turno.':`${p.name}: ${val.t==='x'?'tachó '+NAME[k]:label(k,val)}.`);
 }
 function openSheet(html){
   sheet.innerHTML='<div class="grab"></div>'+html;
   sheet.querySelectorAll('.opt').forEach((o,i)=>o.style.setProperty('--i',i));
   back.classList.add('on');
-  const f=sheet.querySelector('.opt,input,.btn');if(f)f.focus({preventScroll:true});
+  const f=sheet.querySelector('.opt,input,.btn,.face');if(f)f.focus({preventScroll:true});
 }
 function close(){back.classList.remove('on')}
-back.addEventListener('click',e=>{if(e.target===back)close()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(back.classList.contains('on'))return;if(e.key==='ArrowRight')goTo(Math.min(view+1,S.players.length-1),true);if(e.key==='ArrowLeft')goTo(Math.max(view-1,0),true)});
+back.addEventListener('click',e=>{if(e.target===back){saving=false;close()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){saving=false;close()}if(back.classList.contains('on'))return;if(e.key==='ArrowRight')goTo(Math.min(view+1,S.players.length-1),true);if(e.key==='ArrowLeft')goTo(Math.max(view-1,0),true)});
 
+/* botón de mantener apretado para confirmar */
+function holdBtn(id,text,done){
+  return {html:`<button class="hold" id="${id}"><i></i><span>${text}</span></button>`,bind(){
+    const b=$(id);let t=null;
+    const start=e=>{e.preventDefault();b.classList.add('on');buzz(10);t=setTimeout(()=>{b.classList.remove('on');done()},1000)};
+    const stop=()=>{clearTimeout(t);b.classList.remove('on')};
+    b.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));
+    b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(!t||!b.classList.contains('on'))start(e)}});
+    b.addEventListener('keyup',stop);
+  }};
+}
+function confirmDormida(pi,k){
+  const h=holdBtn('holdD','Mantén apretado para confirmar',()=>record(pi,k,{v:50,t:'dormida'}));
+  openSheet(`<h2>¿Dormida de verdad?</h2><p>5 iguales en un solo tiro de los 5 dados, sin voltear. Termina la partida en el acto.</p>${h.html}<div class="rowbtns"><button class="btn press" id="cn">Cancelar</button></div>`);
+  h.bind();$('cn').onclick=()=>{saving=false;close()};
+}
+function freeGrande(p){return ['g1','g2'].find(k=>!p.s[k])}
+
+/* hoja manual por casilla */
 function cellSheet(pi,k){
   const p=S.players[pi],cur=p.s[k];
   let o='',title=NAME[k];
@@ -498,19 +614,69 @@ function cellSheet(pi,k){
     o+=`<button class="opt pri" data-v="${C.m}" data-t="mano"><b>${C.m}</b><small>Mano, sin voltear</small></button><button class="opt" data-v="${C.h}" data-t="huevo"><b>${C.h}</b><small>Huevo, con volteo</small></button>`;
   }else{
     title='Grande';
-    o+=`<button class="opt" data-v="50" data-t="huevo"><span class="dice">${die(6).repeat(5)}</span><b>50</b><small>Huevo, con volteo</small></button><button class="opt pri" data-v="50" data-t="dormida"><span class="dice">${die(6).repeat(5)}</span><b>Dormida</b><small>Sin voltear, gana al instante</small></button>`;
+    o+=`<button class="opt pri" data-v="50" data-t="huevo"><span class="dice">${die(6).repeat(5)}</span><b>50</b><small>Huevo, con volteo</small></button><button class="opt" data-dor="1"><span class="dice">${die(6).repeat(5)}</span><b>Dormida</b><small>Sin voltear, gana al instante</small></button>`;
   }
-  o+=`<button class="opt zero" data-v="0" data-t="x">${XI}<b>0</b><small>Tachar esta casilla</small></button>`;
-  openSheet(`<h2>${esc(p.name)}: ${title}</h2><p>${cur?'Ya está anotada. Elige otra opción para corregirla.':'Toca lo que sacó.'}</p><div class="grid">${o}</div><div class="rowbtns">${cur?'<button class="btn press" id="clr">Vaciar casilla</button>':''}<button class="btn press" id="cn">Cancelar</button></div>`);
-  sheet.querySelectorAll('.opt').forEach(b=>b.onclick=()=>record(pi,k,{v:+b.dataset.v,t:b.dataset.t}));
-  $('cn').onclick=close;
-  if(cur)$('clr').onclick=()=>record(pi,k,null);
+  if(!saving)o+=`<button class="opt zero" data-v="0" data-t="x">${XI}<b>0</b><small>Tachar esta casilla</small></button>`;
+  openSheet(`<h2>${saving?'Guardar sobre: ':esc(p.name)+': '}${title}</h2><p>${cur?'Ya está anotada. Elige otra opción para corregirla.':'Toca lo que sacó.'}</p><div class="grid">${o}</div><div class="rowbtns">${cur&&!saving?'<button class="btn press" id="clr">Vaciar casilla</button>':''}<button class="btn press" id="cn">Cancelar</button></div>`);
+  sheet.querySelectorAll('.opt').forEach(b=>b.onclick=()=>b.dataset.dor?confirmDormida(pi,k):record(pi,k,{v:+b.dataset.v,t:b.dataset.t}));
+  $('cn').onclick=()=>{saving=false;close()};
+  if(cur&&$('clr'))$('clr').onclick=()=>record(pi,k,null);
 }
+
+/* modo dados */
+let dz=[],dmode='mano';
+function options(p,dice,mode){
+  const c=[0,0,0,0,0,0,0];dice.forEach(d=>c[d]++);
+  const set=new Set(dice),out=[];
+  const isSeq=a=>a.every(x=>set.has(x))&&set.size===5;
+  const escOK=isSeq([1,2,3,4,5])||isSeq([2,3,4,5,6])||(S.e3&&isSeq([3,4,5,6,1]));
+  const five=c.some(x=>x===5),four=c.some(x=>x>=4),full=c.includes(3)&&c.includes(2);
+  const free=k=>!p.s[k];
+  if(five){const g=freeGrande(p);if(g){if(mode==='mano')out.push({k:g,v:50,t:'dormida',lab:'Dormida',sub:'Gana la partida'});else out.push({k:g,v:50,t:'huevo',lab:'Grande',sub:'50 de huevo'})}}
+  [['poker',four],['full',full],['esc',escOK]].forEach(([k,ok])=>{if(ok&&free(k)){const C=COMBOS[k];out.push({k,v:mode==='mano'?C.m:C.h,t:mode,lab:C.name,sub:mode==='mano'?'Mano':'Huevo'})}});
+  for(let n=1;n<=6;n++)if(c[n]&&free('n'+n))out.push({k:'n'+n,v:n*c[n],t:'num',lab:`${c[n]} × ${n}`,sub:NAME['n'+n],meta:c[n]>=4});
+  return out.sort((a,b)=>(b.t==='dormida')-(a.t==='dormida')||b.v-a.v);
+}
+function diceSheet(pi){
+  const p=S.players[pi];
+  const draw=()=>{
+    const full=dz.length===5;
+    let res='';
+    if(full){
+      const ops=options(p,dz,dmode);
+      res=ops.length?ops.map(o=>`<button class="opt ${o.t==='dormida'?'pri':''}" data-k="${o.k}" data-v="${o.v}" data-t="${o.t}"><span><b>${o.lab}</b><br><small>${o.sub}${o.meta?', meta cumplida':''}</small></span><b>${o.t==='dormida'?'':o.v}</b></button>`).join('')
+        :(saving?`<p class="empty">Con estos dados no entra nada en tus casillas libres.</p>`:`<p class="empty">Con estos dados no entra nada en tus casillas libres, así que toca tachar una.</p>${KEYS.filter(k=>!p.s[k]).map(k=>`<button class="opt zero" data-k="${k}" data-v="0" data-t="x"><span><b>Tachar ${NAME[k]}</b></span>${XI}</button>`).join('')}`);
+    }
+    openSheet(`<h2>${saving?'Guardar sobre':'¿Qué dados quedaron?'}</h2><p>${full?'Toca dónde anotar. Arriba va lo que más suma.':'Marca los 5 dados como quedaron en la mesa, ya volteados. Toca un dado de arriba para sacarlo.'}</p>
+      <div class="slots">${[0,1,2,3,4].map(i=>`<button class="slot ${dz[i]?'full':''}" data-rm="${i}" aria-label="${dz[i]?'Quitar '+dz[i]:'Vacío'}">${dz[i]?die(dz[i]):''}</button>`).join('')}</div>
+      <div class="faces">${[1,2,3,4,5,6].map(n=>`<button class="face press" data-add="${n}" ${full?'disabled':''} aria-label="Agregar ${n}">${die(n)}<span class="bdot b${n}"></span></button>`).join('')}</div>
+      <div class="seg" role="group" aria-label="Cómo salió"><button data-m="mano" aria-pressed="${dmode==='mano'}">Mano<small>salió sin voltear</small></button><button data-m="huevo" aria-pressed="${dmode==='huevo'}">Huevo<small>volteaste</small></button></div>
+      <div class="res">${res}</div>
+      <div class="rowbtns">${dz.length?'<button class="btn press" id="clrD">Borrar dados</button>':''}<button class="btn press" id="cn">Cerrar</button></div>`);
+    sheet.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{if(dz.length<5){dz.push(+b.dataset.add);dz.sort((a,b)=>a-b);buzz(8);draw()}});
+    sheet.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rm;if(dz[i]){dz.splice(i,1);draw()}});
+    sheet.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{dmode=b.dataset.m;draw()});
+    sheet.querySelectorAll('.res .opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k,t=b.dataset.t;if(t==='dormida'){confirmDormida(pi,k);return}record(pi,k,{v:+b.dataset.v,t})});
+    if($('clrD'))$('clrD').onclick=()=>{dz=[];draw()};
+    $('cn').onclick=()=>{saving=false;close()};
+  };
+  draw();
+}
+
+/* toques en las tarjetas */
 track.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.x){xmode=!xmode;render();return}
+  const act=b.dataset.act;
+  if(act){
+    if(act==='x'){xmode=!xmode;render();return}
+    if(act==='dice'){dz=[];dmode='mano';diceSheet(S.turn);return}
+    if(act==='save'){saving=true;dz=[];dmode='mano';diceSheet(S.turn);return}
+    if(act==='usepend'){const pd=S.pend;if(S.players[S.turn].s[pd.k]){toast('Esa casilla ya se llenó. Elige otra jugada.');return}if(pd.t==='dormida'){confirmDormida(S.turn,pd.k);return}record(S.turn,pd.k,{v:pd.v,t:pd.t});return}
+    if(act==='endturn'){snap();passTurn();return}
+    return;
+  }
   const pi=+b.dataset.p,k=b.dataset.k;if(!k)return;
-  if(pi!==view&&!S.end){goTo(pi,true);return}
+  if(pi!==view&&!S.end&&!wide()){goTo(pi,true);return}
   if(S.end){cellSheet(pi,k);return}
   const cur=S.players[pi].s[k];
   if(xmode&&pi===S.turn&&!cur){record(pi,k,{v:0,t:'x'});return}
@@ -521,9 +687,10 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if
 $('prev').onclick=()=>goTo(Math.max(view-1,0),true);
 $('next').onclick=()=>goTo(Math.min(view+1,S.players.length-1),true);
 $('goTurn').onclick=()=>goTo(S.turn,true);
-function undo(){if(!hist.length)return;clearTimeout(adv);$('handoff').classList.remove('on');S=JSON.parse(hist.pop());xmode=false;render();$('toast').classList.remove('on');goTo(S.turn,true)}
+function undo(){if(!hist.length)return;clearTimeout(adv);$('handoff').classList.remove('on');S=JSON.parse(hist.pop());xmode=false;saving=false;render();$('toast').classList.remove('on');goTo(S.turn,true)}
 $('undo').onclick=undo;$('tundo').onclick=undo;
 
+/* final, desempate, noche, compartir */
 function confetti(){
   if(reduce)return;
   const c=$('fx'),x=c.getContext('2d');c.hidden=false;
@@ -534,52 +701,114 @@ function confetti(){
   const f=t=>{x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=H*.0009;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);x.restore()});if(t-t0<2600)requestAnimationFrame(f);else c.hidden=true};
   requestAnimationFrame(f);
 }
+const ranking=()=>{const w=S.end&&S.end.w>=0?S.players[S.end.w].name:null;return S.players.map(p=>({n:p.name,t:total(p)})).sort((a,b)=>b.t-a.t||(b.n===w)-(a.n===w))};
 function showEnd(){
-  const r=S.players.map(p=>({n:p.name,t:total(p)})).sort((a,b)=>b.t-a.t);
-  let body;
-  if(S.end.w>=0)body=`<h2>${esc(S.players[S.end.w].name)} ganó</h2><p>${esc(S.players[S.end.w].name)} ${WHY[S.end.why]}</p>`;
-  else body=`<h2>Ganó ${esc(r[0].n)}</h2><p>Terminaron las 11 rondas.</p>`;
+  const r=ranking();
+  if(S.end.w===-1){
+    const top=r.filter(x=>x.t===r[0].t);
+    if(top.length>1){
+      openSheet(`<h2>Empate con ${r[0].t}</h2><p>Desempate: cada uno tira un dado y gana el número más alto. Si vuelven a empatar, tiran de nuevo. Toca quién ganó.</p><div class="grid">${top.map(x=>`<button class="opt pri" data-w="${esc(x.n)}"><b>${esc(x.n)}</b><small>Ganó el desempate</small></button>`).join('')}</div>`);
+      sheet.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{S.end.w=S.players.findIndex(p=>p.name===b.dataset.w);S.end.tie=1;save();showEnd()});
+      return;
+    }
+    S.end.w=S.players.findIndex(p=>p.name===r[0].n);
+  }
+  const W=S.players[S.end.w];r.sort((a,b)=>b.t-a.t||(b.n===W.name)-(a.n===W.name));
+  if(!S.end.counted){S.end.counted=1;night[W.name]=(night[W.name]||0)+1;save()}
+  let body=S.end.why?`<h2>${esc(W.name)} ganó</h2><p>${esc(W.name)} ${WHY[S.end.why]}</p>`:`<h2>Ganó ${esc(W.name)}</h2><p>${S.end.tie?'Ganó el desempate.':'Terminaron las 11 rondas.'}</p>`;
   body+=`<div class="podium">${r.map(x=>`<div><span>${esc(x.n)}</span><b>${x.t}</b></div>`).join('')}</div>`;
-  openSheet(body+`<div class="rowbtns"><button class="btn dark press" id="again">Revancha</button><button class="btn press" id="cn">Ver tarjetas</button></div><p class="note">Si fue un error al anotar, cierra y usa Deshacer.</p>`);
-  $('again').onclick=()=>{snap();S=fresh(S.players.map(p=>p.name));shown={};close();render();goTo(0,true)};
+  openSheet(body+`<div class="rowbtns"><button class="btn dark press" id="again">Revancha</button><button class="btn press" id="share">Compartir resultado</button><button class="btn press" id="cn">Ver tarjetas</button></div><p class="note">Si fue un error al anotar, cierra y usa Deshacer.</p>`);
+  $('again').onclick=()=>{snap();S=fresh(S.players,S.mode);shown={};close();render();goTo(0,true)};
+  $('share').onclick=shareImg;
   $('cn').onclick=close;
   confetti();
 }
+async function shareImg(){
+  try{await document.fonts.ready}catch(e){}
+  const c=document.createElement('canvas'),W=1080,H=1350;c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#0c0c0c';x.fillRect(0,0,W,H);
+  const r=ranking(),win=S.end&&S.end.w>=0?S.players[S.end.w].name:r[0].n;
+  x.fillStyle='#fddc5b';x.font='400 64px Working, Poppins, sans-serif';x.fillText('Cacho',80,140);
+  x.fillStyle='#a9a9a9';x.font='500 34px Poppins, sans-serif';x.fillText(S.end&&S.end.why?{dormida:'Ganó con Dormida',panza:'Ganó con Panza de oro',cuatro:'Ganó con Alalay'}[S.end.why]:'Ganó la partida',80,330);
+  x.fillStyle='#f8f8f8';let fs=120;x.font=`400 ${fs}px Working, Poppins, sans-serif`;while(x.measureText(win).width>W-160&&fs>50){fs-=6;x.font=`400 ${fs}px Working, Poppins, sans-serif`}x.fillText(win,80,460);
+  let y=600;r.slice(0,8).forEach((it,i)=>{x.fillStyle=i===0?'#fddc5b':'#1d1d1d';x.beginPath();x.roundRect(80,y,W-160,92,24);x.fill();x.fillStyle=i===0?'#181818':'#f8f8f8';x.font='600 38px Poppins, sans-serif';x.fillText(it.n.slice(0,22),116,y+60);x.textAlign='right';x.fillText(String(it.t),W-116,y+60);x.textAlign='left';y+=110});
+  x.fillStyle='#a9a9a9';x.font='500 30px Poppins, sans-serif';x.fillText('Anotado en marketographers.com/juegos/cacho',80,H-80);
+  const blob=await new Promise(res=>c.toBlob(res,'image/png'));if(!blob)return;
+  const file=new File([blob],'cacho-resultado.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:`${win} ganó el cacho`});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cacho-resultado.png';document.body.appendChild(a);a.click();a.remove();
+  toast('Imagen descargada. Mándala por WhatsApp desde tus fotos o archivos.');
+}
+function nightSheet(){
+  const rows=Object.entries(night).sort((a,b)=>b[1]-a[1]);
+  openSheet(`<h2>Tabla de la noche</h2><p>Partidas ganadas desde que la reiniciaste.</p>${rows.length?`<div class="podium">${rows.map(([n,w])=>`<div><span>${esc(n)}</span><b>${w}</b></div>`).join('')}</div>`:'<p class="note">Todavía nadie ganó una partida.</p>'}<div class="rowbtns">${rows.length?'<button class="btn press" id="rst">Reiniciar la noche</button>':''}<button class="btn dark press" id="cn">Listo</button></div>`);
+  if($('rst'))$('rst').onclick=()=>{night={};save();nightSheet()};
+  $('cn').onclick=close;
+}
+function histSheet(){
+  const rounds={};
+  S.players.forEach(p=>Object.entries(p.s).forEach(([k,c])=>{const r=c.r||0;(rounds[r]=rounds[r]||[]).push({p:p.name,k,c})}));
+  const rs=Object.keys(rounds).map(Number).sort((a,b)=>b-a);
+  openSheet(`<h2>Historial</h2><p>Lo que anotó cada uno, de la ronda más reciente a la primera.</p>${rs.length?`<div class="hist">${rs.map(r=>`<div><h4>Ronda ${r||'sin dato'}</h4>${rounds[r].map(e=>`<div><span><b>${esc(e.p)}</b> · ${NAME[e.k].replace(/^el /,'')}</span><span>${e.c.t==='x'?'tachado':`<span class="${e.c.c?'rg':''}">${e.c.t==='dormida'?'Dormida':e.c.v}</span>${e.c.t==='mano'||e.c.t==='huevo'?' '+e.c.t:''}`}</span></div>`).join('')}</div>`).join('')}</div>`:'<p class="note">Todavía no hay jugadas.</p>'}<div class="rowbtns"><button class="btn dark press" id="cn">Listo</button></div>`);
+  $('cn').onclick=close;
+}
 function playersSheet(first){
-  let names=S.players.map(p=>DEF.test(p.name)&&first?'':p.name);
-  const draw=()=>{
-    openSheet(`<h2>${first?'¿Quiénes juegan?':'Jugadores'}</h2><p>Escribe los nombres en el orden en que se pasan el cacho.</p><div class="plist">${names.map((n,i)=>`<div class="prow"><span class="n">${i+1}</span><input class="field" data-i="${i}" value="${esc(n)}" placeholder="Jugador ${i+1}" maxlength="18" aria-label="Jugador ${i+1}" enterkeyhint="next"><button class="xb press" data-r="${i}" aria-label="Quitar">${XI}</button></div>`).join('')}</div><div class="rowbtns"><button class="btn press" id="add">Agregar jugador</button><button class="btn dark press" id="ok">${first?'Empezar':'Listo'}</button>${first?'':'<button class="btn press" id="cn">Cancelar</button>'}</div><p class="note">Agregar o quitar jugadores reinicia la partida. Cambiar nombres la mantiene.</p>`);
+  let mode=S.mode;
+  let names=S.mode==='parejas'?S.players.flatMap(p=>p.members||[p.name]):S.players.map(p=>p.name);
+  if(first)names=names.map(n=>DEF.test(n)?'':n);
+  const draw=(err)=>{
+    const par=mode==='parejas';
+    const rows=names.map((n,i)=>`${par&&i%2===0?`<div class="pairlab">Pareja ${i/2+1}</div>`:''}<div class="prow"><span class="n">${i+1}</span><input class="field" data-i="${i}" value="${esc(n)}" placeholder="Jugador ${i+1}" maxlength="16" aria-label="Jugador ${i+1}" enterkeyhint="next"><button class="xb press" data-r="${i}" aria-label="Quitar">${XI}</button></div>`).join('');
+    openSheet(`<h2>${first?'¿Quiénes juegan?':'Jugadores'}</h2>
+      <div class="seg" role="group" aria-label="Modalidad"><button data-md="solo" aria-pressed="${!par}">Individual<small>cada uno su matriz</small></button><button data-md="parejas" aria-pressed="${par}">Por parejas<small>2 intentos por turno</small></button></div>
+      <p>${par?'Escribe los nombres de 2 en 2: cada par es una pareja. Las parejas se turnan en ese orden.':'Escribe los nombres en el orden en que se pasan el cacho.'}</p>
+      <div class="plist">${rows}</div><p class="err">${err||''}</p>
+      <div class="rowbtns"><button class="btn press" id="add">Agregar jugador</button><button class="btn dark press" id="ok">${first?'Empezar':'Listo'}</button>${first?'':'<button class="btn press" id="cn">Cancelar</button>'}</div>
+      <p class="note">Cambiar la modalidad o la cantidad de jugadores reinicia la partida. Cambiar nombres la mantiene.</p>`);
     sheet.querySelectorAll('input').forEach(inp=>{inp.oninput=()=>names[+inp.dataset.i]=inp.value;inp.onkeydown=e=>{if(e.key==='Enter'){const nx=sheet.querySelector(`input[data-i="${+inp.dataset.i+1}"]`);nx?nx.focus():$('ok').click()}}});
     sheet.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(names.length>1){names.splice(+b.dataset.r,1);draw()}});
-    $('add').onclick=()=>{if(names.length<10){names.push('');draw();const l=sheet.querySelectorAll('input');l[l.length-1].focus()}};
+    sheet.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{mode=b.dataset.md;if(mode==='parejas'&&names.length<4)while(names.length<4)names.push('');draw()});
+    $('add').onclick=()=>{if(names.length<12){names.push('');if(mode==='parejas'&&names.length%2)names.push('');draw();const l=sheet.querySelectorAll('input');l[l.length-(mode==='parejas'?2:1)].focus()}};
     if($('cn'))$('cn').onclick=close;
     $('ok').onclick=()=>{
       names=names.map((n,i)=>n.trim()||'Jugador '+(i+1));
+      if(mode==='parejas'&&(names.length<4||names.length%2)){draw('Por parejas hacen falta 4 jugadores o más, en número par.');return}
+      const teams=mode==='parejas'?Array.from({length:names.length/2},(_,i)=>({name:names[2*i]+' y '+names[2*i+1],members:[names[2*i],names[2*i+1]]})):names.map(n=>({name:n}));
       snap();
-      if(names.length===S.players.length)S.players.forEach((p,i)=>p.name=names[i]);
-      else{S=fresh(names);shown={}}
+      if(mode===S.mode&&teams.length===S.players.length)S.players.forEach((p,i)=>{p.name=teams[i].name;p.members=teams[i].members||null});
+      else{S.mode=mode;S=fresh(teams,mode);shown={}}
       close();render();goTo(S.turn,false);
     };
   };
   draw();
 }
-$('players').onclick=()=>playersSheet(false);
-$('rulesBtn').onclick=()=>{
+function rulesSheet(){
   openSheet(`<h2>Reglas de la mesa</h2><p>Cada mesa juega un poco distinto. Acuerden esto antes de empezar.</p>
-   <label class="sw"><input type="checkbox" id="two" ${S.two?'checked':''}><div><b>Piden las 2 Grandes</b><span>Para Panza de oro y Alalay 2 hace falta llenar las dos Grandes. Apagado, basta con una.</span></div></label>
-   <label class="sw"><input type="checkbox" id="e3" ${S.e3?'checked':''}><div><b>Vale la escalera 3 4 5 6 1</b><span>Algunas mesas la aceptan además de 1 2 3 4 5 y 2 3 4 5 6.</span></div></label>
+   <label class="sw"><input type="checkbox" id="two" ${S.two?'checked':''}><div><b>Alalay pide las 2 Grandes</b><span>Para Panza de oro y Alalay hace falta llenar las dos Grandes, como en los torneos. Apagado, basta con una.</span></div></label>
+   <label class="sw"><input type="checkbox" id="e3" ${S.e3?'checked':''}><div><b>Vale la escalera 3 4 5 6 1</b><span>Se acepta en Cochabamba. Algunas mesas solo cuentan 1 2 3 4 5 y 2 3 4 5 6.</span></div></label>
    <label class="sw"><input type="checkbox" id="rs" ${S.resp?'checked':''}><div><b>Respetar juego</b><span>Si en la misma ronda sacas exactamente la jugada que otro ya anotó, se encierra en un círculo. Vale sus puntos normales.</span></div></label>
    <div class="rowbtns"><button class="btn dark press" id="cn">Listo</button></div>`);
-  $('rs').onchange=e=>{snap();S.resp=e.target.checked;render()};
-  $('two').onchange=e=>{snap();S.two=e.target.checked;render()};
-  $('e3').onchange=e=>{snap();S.e3=e.target.checked;render()};
+  [['two','two'],['e3','e3'],['rs','resp']].forEach(([id,k])=>$(id).onchange=e=>{snap();S[k]=e.target.checked;render()});
   $('cn').onclick=close;
-};
-$('newg').onclick=()=>{
+}
+function newGame(){
   openSheet(`<h2>¿Nueva partida?</h2><p>Se borran los puntos y quedan los mismos jugadores. Puedes volver con Deshacer.</p><div class="rowbtns"><button class="btn dark press" id="ok">Empezar de cero</button><button class="btn press" id="cn">Cancelar</button></div>`);
-  $('ok').onclick=()=>{snap();S=fresh(S.players.map(p=>p.name));shown={};close();render();goTo(0,true)};
+  $('ok').onclick=()=>{snap();S=fresh(S.players,S.mode);shown={};close();render();goTo(0,true)};
   $('cn').onclick=close;
-};
+}
+function menuSheet(){
+  const n=Object.values(night).reduce((a,b)=>a+b,0);
+  openSheet(`<h2>Menú</h2><div class="menu">
+    <button data-m="players">Jugadores y modalidad<span>${S.mode==='parejas'?'Por parejas':'Individual'}</span></button>
+    <button data-m="rules">Reglas de la mesa</button>
+    <button data-m="night">Tabla de la noche<span>${n} ${n===1?'partida':'partidas'}</span></button>
+    ${S.end?'<button data-m="share">Compartir resultado</button>':''}
+    <button data-m="theme">Tema ${isDark()?'claro':'oscuro'}</button>
+    <button data-m="new">Nueva partida</button></div>`);
+  sheet.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>({players:()=>playersSheet(false),rules:rulesSheet,night:nightSheet,share:shareImg,theme:()=>{toggleTheme();close()},new:newGame})[b.dataset.m]());
+}
+$('menu').onclick=menuSheet;
+$('history').onclick=histSheet;
 render();
 requestAnimationFrame(()=>goTo(S.turn,false));
 addEventListener('resize',()=>goTo(view,false));

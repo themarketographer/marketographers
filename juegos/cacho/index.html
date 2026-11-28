@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anotador de Cacho</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Anotador de Cacho Alalay para jugar desde el celu: una matriz por jugador, suma sola y detecta Dormida, Panza de oro y Alalay 2.">
+<meta property="og:title" content="Anotador de Cacho">
+<meta property="og:description" content="Pasa el celu, anota tu jugada y la matriz suma sola.">
+<meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="preload" href="/assets/fonts/Working-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_png,w_48,h_48/v1755314905/Marketographers_Negro_S_F_tgh9z2.png">
+<script>
+/* Tema antes de pintar, para que no parpadee */
+try{var t=localStorage.getItem('cacho-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}
+</script>
+<style>
+@font-face{font-family:'Working';src:url('/assets/fonts/Working-400.woff2') format('woff2'),url('/assets/fonts/Working-400.otf') format('opentype');font-weight:400 800;font-display:swap}
+/* Identidad marketographers.com: Working + Poppins, acento amarillo, negro o blanco papel */
+:root{
+  --accent:#fddc5b;--accent-ink:#181818;
+  --c16:#fddc5b;--c25:#7db4ff;--c34:#3dbb84;
+  --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --font:"Poppins",system-ui,sans-serif;--fd:"Working","Poppins",system-ui,sans-serif;
+  /* oscuro por defecto */
+  --bg:#0c0c0c;--card:#151515;--s2:#1d1d1d;--ink:#f8f8f8;--muted:#a9a9a9;
+  --grid:rgba(255,255,255,.2);--line:rgba(255,255,255,.12);
+  --accent-soft:rgba(253,220,91,.14);--accent-text:#fddc5b;
+  --danger:#ff6b6b;--danger-soft:rgba(255,107,107,.14);
+  --chip:#f8f8f8;--chip-ink:#0c0c0c;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.9);
+  --glow:0 0 0 2px var(--accent),0 18px 50px -14px rgba(253,220,91,.35);
+  color-scheme:dark;
+}
+:root[data-theme=light]{
+  --bg:#ffffff;--card:#ffffff;--s2:#f4f3ef;--ink:#141414;--muted:#5c5c5c;
+  --grid:#141414;--line:rgba(0,0,0,.12);
+  --accent-soft:#fff4c2;--accent-text:#7a5c00;
+  --danger:#d63b3b;--danger-soft:#fde8e8;
+  --chip:#141414;--chip-ink:#ffffff;
+  --shadow:0 18px 40px -20px rgba(0,0,0,.28);
+  --glow:0 0 0 2px #141414,0 18px 44px -16px rgba(0,0,0,.3);
+  color-scheme:light;
+}
+@media(prefers-color-scheme:light){:root:not([data-theme]){
+  --bg:#ffffff;--card:#ffffff;--s2:#f4f3ef;--ink:#141414;--muted:#5c5c5c;
+  --grid:#141414;--line:rgba(0,0,0,.12);
+  --accent-soft:#fff4c2;--accent-text:#7a5c00;
+  --danger:#d63b3b;--danger-soft:#fde8e8;
+  --chip:#141414;--chip-ink:#ffffff;
+  --shadow:0 18px 40px -20px rgba(0,0,0,.28);
+  --glow:0 0 0 2px #141414,0 18px 44px -16px rgba(0,0,0,.3);
+  color-scheme:light}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background .3s var(--ease),color .3s var(--ease)}
+::selection{background:var(--accent);color:var(--accent-ink)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.press{transition:transform .16s var(--ease),background .2s}
+.press:active{transform:scale(.95)}
+
+/* barra */
+.top{max-width:1100px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(4vw,14px) 4px}
+.bar{display:flex;align-items:center;gap:10px}
+h1{font:400 clamp(24px,5vw,32px)/1 var(--fd);margin:0;letter-spacing:-.02em}
+.round{font-weight:600;font-size:13px;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.tools{display:flex;gap:6px;margin-left:auto}
+.ib{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.ib:hover{background:var(--s2)}
+.ib:disabled{opacity:.3;cursor:default}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar,.track::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;display:flex;align-items:center;gap:8px;font-weight:500;font-size:14px}
+.chip b{font:600 15px var(--font);font-variant-numeric:tabular-nums}
+.chip.cur{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip .crown{width:14px;height:14px;color:var(--accent-text)}
+.chip.cur .crown{color:var(--accent-ink)}
+
+/* carrusel de tarjetas */
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px calc(50vw - min(215px,45.5vw)) 18px;overscroll-behavior-x:contain}
+.slide{flex:0 0 min(430px,91vw);scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);transition:opacity .35s var(--ease),transform .45s var(--ease),box-shadow .35s var(--ease)}
+.slide:not(.turn){opacity:.45;transform:scale(.95)}
+.slide.turn{box-shadow:var(--glow)}
+.slide.xmode{box-shadow:0 0 0 2px var(--danger),0 18px 44px -16px rgba(214,59,59,.35)}
+.head{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 12px}
+.who{flex:1;overflow:hidden}
+.who .nm{font:400 26px/1.05 var(--fd);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.state{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px 3px 8px;background:var(--s2);color:var(--muted)}
+.turn .state{background:var(--accent);color:var(--accent-ink)}
+.turn .state::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:beat 1.6s var(--ease) infinite}
+@keyframes beat{50%{transform:scale(.55);opacity:.5}}
+.tt{text-align:right;font:600 36px/1 var(--font);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tt small{display:block;font:500 12px var(--font);color:var(--muted);margin-top:4px}
+.helper{padding:0 16px 10px;font-size:13px;color:var(--muted)}
+
+/* matriz */
+.mx{display:grid;grid-template-columns:1fr .64fr .64fr 1fr;border-top:2px solid var(--grid)}
+.colh{text-align:center;padding:7px 2px 6px;font-weight:600;font-size:13px;line-height:1.15}
+.colh span{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.colh.m{border-right:2px dashed var(--grid)}
+.num,.gr{position:relative;height:94px;border-top:2px solid var(--grid);transition:background .2s}
+.num.l{border-right:2px solid var(--grid)}.num.r{border-left:2px solid var(--grid)}
+.num:hover,.half:hover,.gr:hover{background:var(--s2)}
+.badge{position:absolute;left:7px;top:7px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#141414;font-weight:700;font-size:15px}
+.b1,.b6{background:var(--c16)}.b2,.b5{background:var(--c25)}.b3,.b4{background:var(--c34)}
+.sl{position:absolute;inset:auto 0 0 auto;width:72%;height:74%;pointer-events:none}
+.sl line{stroke:var(--grid);stroke-width:1.5;opacity:.45;vector-effect:non-scaling-stroke}
+.meta{position:absolute;right:7px;bottom:3px;font:400 22px var(--fd);opacity:.28;font-variant-numeric:tabular-nums}
+.wv{position:absolute;left:42px;top:17px;font:400 34px/1 var(--fd);font-variant-numeric:tabular-nums}
+.wv.ok{color:var(--accent-text)}
+.combo{grid-column:span 2;border-top:2px solid var(--grid);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;height:94px;position:relative}
+.cl{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:6px 7px 0}
+.tag{background:var(--chip);color:var(--chip-ink);border-radius:6px;padding:2px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.sub{font-size:12px;color:var(--muted);font-weight:600;display:flex;align-items:center}
+.sub .ic{width:24px;height:16px}
+.half{position:relative;transition:background .2s}
+.half.m{border-right:2px dashed var(--grid)}
+.half .sl{width:78%;height:80%}
+.half .ghost{position:absolute;right:6px;bottom:2px;font:400 18px var(--fd);opacity:.32}
+.half.off .ghost{opacity:.1}
+.half.pick{background:var(--accent-soft)}
+.half.pick .ghost{opacity:.2}
+.hv{position:absolute;left:8px;top:1px;font:400 26px var(--fd);color:var(--accent-text)}
+.xx{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.combo .xx{top:24px}
+.xx svg{width:42px;height:42px;stroke:var(--danger);stroke-width:2.2;fill:none;stroke-linecap:round}
+.gr{grid-column:span 2;height:82px;border-top:2px solid var(--grid)}
+.gr.a{border-right:2px solid var(--grid)}
+.gr .tag{position:absolute;left:8px;top:8px}
+.gr .sl{width:44%;height:86%}
+.gr .meta{font-size:26px}
+.gr .wv{left:14px;top:38px;font-size:30px}
+.gr.dor{background:var(--accent);color:var(--accent-ink)}
+.gr.dor .tag{background:var(--accent-ink);color:var(--accent)}
+.foot{padding:10px;border-top:2px solid var(--grid)}
+.xbtn{width:100%;min-height:46px;border-radius:12px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;color:var(--muted)}
+.xbtn:hover{background:var(--s2)}
+.xbtn.on{background:var(--danger);border:1px solid var(--danger);color:#fff}
+.nav{display:flex;justify-content:center;align-items:center;gap:10px;margin:0 0 6px}
+.pill{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+
+/* animaciones de anotación */
+.pop .wv,.pop .hv{animation:stamp .5s var(--spring)}
+@keyframes stamp{from{transform:scale(1.8) rotate(-6deg);opacity:0;filter:blur(6px)}}
+.pop.half.pick,.pop.num,.pop.gr{animation:flash .7s var(--ease)}
+@keyframes flash{from{background:var(--accent)}}
+.pop .xx path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .35s var(--ease) forwards}
+.pop .xx path+path{animation-delay:.15s}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* traspaso de turno */
+.handoff{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.handoff.on{opacity:1;pointer-events:auto}
+.handoff .box{text-align:center;transform:translateY(16px) scale(.94);transition:transform .45s var(--spring)}
+.handoff.on .box{transform:none}
+.handoff p{margin:0;color:var(--muted);font-weight:500}
+.handoff .who2{font:400 clamp(44px,13vw,84px)/1 var(--fd);margin:8px 0 14px;letter-spacing:-.02em}
+.handoff .who2 span{background:var(--accent);color:var(--accent-ink);padding:0 .18em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.handoff small{color:var(--muted);font-size:13px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,140%);background:var(--chip);color:var(--chip-ink);border-radius:16px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:12px;z-index:30;width:min(430px,92vw);font-weight:500;font-size:14px;transition:transform .45s var(--spring)}
+.toast.on{transform:translate(-50%,0)}
+.toast span{flex:1}
+.toast button{min-height:38px;border-radius:10px;background:var(--accent);color:var(--accent-ink);padding:0 14px;font-weight:600}
+
+/* hoja inferior */
+.back{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.back.on{opacity:1;pointer-events:auto}
+.sheet{background:var(--card);width:min(520px,100%);border-radius:24px 24px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;transform:translateY(100%);transition:transform .45s var(--ease)}
+.back.on .sheet{transform:none}
+@media(min-width:700px){.back{align-items:center}.sheet{border-radius:24px;transform:translateY(30px) scale(.96)}}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
+.sheet h2{margin:0 0 4px;font:400 26px/1.1 var(--fd)}
+.sheet p{margin:0 0 14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.opt{min-height:70px;border:1px solid var(--line);border-radius:14px;background:var(--s2);text-align:left;padding:10px 12px;display:flex;flex-direction:column;gap:4px;opacity:0;transform:translateY(10px)}
+.back.on .opt{animation:rise .4s var(--ease) forwards;animation-delay:calc(var(--i)*35ms + 60ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.opt b{font:600 24px/1 var(--font);letter-spacing:-.02em}
+.opt small{font-size:12.5px;color:var(--muted)}
+.opt:hover{border-color:var(--ink)}
+.opt.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.opt.pri small{color:#3d3200}
+.opt.zero{border-style:dashed;background:none;color:var(--danger)}
+.opt.zero small{color:var(--danger)}
+.opt.zero .ic{width:24px;height:24px}
+.dice{display:flex;gap:3px;flex-wrap:wrap}
+.die{width:17px;height:17px}
+.die rect{fill:var(--card);stroke:currentColor;stroke-width:1.4}
+.die circle{fill:currentColor}
+.opt.pri .die rect{fill:#fff6cf}
+.rowbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.dark{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.field{width:100%;min-height:48px;font:inherit;font-size:16px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--ink)}
+.plist{display:grid;gap:8px;margin-bottom:12px}
+.prow{display:flex;gap:8px;align-items:center}
+.prow .n{width:22px;text-align:center;font:400 18px var(--fd);color:var(--muted)}
+.prow .field{flex:1}
+.xb{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center}
+.sw{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--accent);flex:none;margin-top:2px}
+.sw b{display:block;font-weight:600}.sw span{color:var(--muted);font-size:13.5px}
+.podium{display:grid;gap:8px;margin:6px 0 10px}
+.podium div{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-weight:500}
+.podium div b{font:600 22px var(--font)}
+.podium div:first-child{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+/* reglas */
+.rules{max-width:1100px;margin:28px auto 0;padding:0 max(4vw,14px) 110px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px 44px}
+.rules h2{grid-column:1/-1;font:400 clamp(28px,5vw,40px)/1.05 var(--fd);margin:0;letter-spacing:-.02em}
+.rule{border-top:1px solid var(--line);padding-top:16px}
+.rule.big{grid-column:1/-1;border-top:2px solid var(--accent)}
+.rule h3{margin:0 0 8px;font:400 22px/1.15 var(--fd)}
+.rule ul{margin:0;padding-left:18px;color:var(--ink)}.rule li{margin:6px 0}
+.rule table{border-collapse:collapse;width:100%;font-size:14.5px}
+.rule td,.rule th{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left}
+.rule th{font-weight:600;color:var(--muted);font-size:13px}
+.rule .r{text-align:right;white-space:nowrap}.rule td.r{font:400 18px var(--fd)}
+.mini{display:inline-grid;width:22px;height:22px;border-radius:6px;place-items:center;color:#141414;font-weight:700;font-size:13px;vertical-align:-4px}
+.credit{grid-column:1/-1;color:var(--muted);font-size:13px}
+.credit a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:400px){h1{font-size:22px}.round{display:none}.ib{width:40px;height:40px}.tools{gap:4px}.wv{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.opt{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="bar">
+    <h1>Cacho</h1>
+    <span class="round" id="round"></span>
+    <div class="tools">
+      <button class="ib press" id="undo" aria-label="Deshacer" title="Deshacer"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button class="ib press" id="players" aria-label="Jugadores" title="Jugadores"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5a6.5 6.5 0 0 1 3 5.5"/></svg></button>
+      <button class="ib press" id="rulesBtn" aria-label="Reglas de la mesa" title="Reglas de la mesa"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+      <button class="ib press" id="theme" aria-label="Cambiar tema" title="Tema claro u oscuro"><svg class="ic" viewBox="0 0 24 24" id="themeIc"></svg></button>
+      <button class="ib press" id="newg" aria-label="Nueva partida" title="Nueva partida"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+<div class="track" id="track"></div>
+<div class="nav">
+  <button class="ib press" id="prev" aria-label="Tarjeta anterior"><svg class="ic" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+  <button class="pill press" id="goTurn">Volver al turno</button>
+  <button class="ib press" id="next" aria-label="Tarjeta siguiente"><svg class="ic" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+
+<section class="rules">
+  <h2>Cómo se juega el Cacho Alalay</h2>
+  <div class="rule big"><h3>La matriz para memorizar</h3>
+    <ul>
+      <li>Izquierda 1, 2 y 3. Derecha 4, 5 y 6. Al centro la panza: Escalera, Full House y Poker. Abajo, Grande y Pareja.</li>
+      <li>Los colores son caras opuestas del dado, que suman 7: <span class="mini b1">1</span> <span class="mini b6">6</span> amarillo, <span class="mini b2">2</span> <span class="mini b5">5</span> celeste, <span class="mini b3">3</span> <span class="mini b4">4</span> verde. Es justo lo que haces al voltear.</li>
+      <li>La panza sube de 10 en 10: 20, 30, 40, y la Grande 50. Mano suma 5.</li>
+      <li>Full House 3:2 son tres iguales y dos iguales. Poker 4:1 son cuatro iguales y uno suelto.</li>
+      <li>El número gris de cada casilla es la meta: 4 dados de ese número.</li>
+    </ul></div>
+  <div class="rule"><h3>El turno</h3>
+    <ul>
+      <li>Tiras los 5 dados. Si te sirve, anotas.</li>
+      <li>Si no, guardas los que quieras y tiras el resto una segunda vez.</li>
+      <li>Después del segundo tiro volteas un dado a su cara opuesta, obligado. Puedes voltear un segundo dado si te conviene.</li>
+      <li>Si en el segundo tiro vuelves a tirar los 5 dados y sale jugada, cuenta como de mano.</li>
+      <li>Anotas en una sola casilla y pasas el cacho.</li>
+    </ul></div>
+  <div class="rule"><h3>Mano y Huevo</h3>
+    <table><tbody>
+      <tr><th>Panza</th><th class="r">Huevo</th><th class="r">Mano</th></tr>
+      <tr><td>Escalera</td><td class="r">20</td><td class="r">25</td></tr>
+      <tr><td>Full House 3:2</td><td class="r">30</td><td class="r">35</td></tr>
+      <tr><td>Poker 4:1</td><td class="r">40</td><td class="r">45</td></tr>
+      <tr><td>Grande</td><td class="r">50</td><td class="r">Dormida</td></tr>
+    </tbody></table>
+    <p class="note">Mano: la jugada salió tal cual en un tiro de los 5 dados. Huevo: necesitaste voltear.</p>
+    <p class="note" id="escNote"></p></div>
+  <div class="rule"><h3>Números y tachar</h3>
+    <ul>
+      <li>Sumas los dados de ese número: tres cuatros en el 4 son 12.</li>
+      <li>Nombres de mesa: Balas, Tontos, Trenes, Cuadras, Quinas y Senas.</li>
+      <li>Solo puedes tachar cuando, ya volteado, nada de lo que tienes entra en una casilla libre. La tachada vale 0.</li>
+    </ul></div>
+  <div class="rule"><h3>Cuatro formas de ganar</h3>
+    <ul>
+      <li>Dormida: 5 iguales en un solo tiro de los 5 dados. Gana al instante.</li>
+      <li>Panza de oro (Alalay 1): Escalera, Full House y Poker de mano, más la Grande.</li>
+      <li>Alalay 2: la meta gris o más en los 6 números, más la Grande.</li>
+      <li>Si nadie lo logra, cuando todos llenan sus 11 casillas gana el que suma más.</li>
+    </ul>
+    <p class="note">La app detecta las cuatro sola. Si tu mesa pide las 2 Grandes, actívalo en Reglas de la mesa.</p></div>
+  <p class="credit">Un juego de mesa de <a href="/">The Marketographers</a>.</p>
+</section>
+
+<div class="handoff" id="handoff" role="status" aria-live="polite"><div class="box"><p>Pasa el celu a</p><div class="who2"><span id="hname"></span></div><small>Toca para seguir</small></div></div>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tundo" class="press">Deshacer</button></div>
+<div class="back" id="back"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<canvas id="fx" hidden></canvas>
+
+<script>
+{
+const NUMS={n1:1,n2:2,n3:3,n4:4,n5:5,n6:6};
+const COMBOS={esc:{name:'Escalera',h:20,m:25,sub:'stairs'},full:{name:'Full House',h:30,m:35,sub:'3:2'},poker:{name:'Poker',h:40,m:45,sub:'4:1'}};
+const NAME={n1:'el 1',n2:'el 2',n3:'el 3',n4:'el 4',n5:'el 5',n6:'el 6',esc:'Escalera',full:'Full House',poker:'Poker',g1:'Grande',g2:'Pareja'};
+const KEYS=['n1','n2','n3','n4','n5','n6','esc','full','poker','g1','g2'];
+const STAIRS='<svg class="ic" viewBox="0 0 26 16"><path d="M1 15h6v-5h6V5h6V1h6"/></svg>';
+const SL='<svg class="sl" aria-hidden="true"><line x1="0" y1="100%" x2="100%" y2="0"/></svg>';
+const XS='<span class="xx"><svg viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></span>';
+const XI='<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const CROWN='<svg class="ic crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>';
+const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const MOON='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>';
+const PIPS={1:[[2,2]],2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[3,1],[1,3],[3,3]],5:[[1,1],[3,1],[2,2],[1,3],[3,3]],6:[[1,1],[3,1],[1,2],[3,2],[1,3],[3,3]]};
+const die=n=>`<svg class="die" viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" rx="4"/>${PIPS[n].map(([x,y])=>`<circle cx="${x*5}" cy="${y*5}" r="1.7"/>`).join('')}</svg>`;
+const SKEY='cacho-anotador-v2',DEF=/^Jugador \d+$/;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let S=null;
+const fresh=names=>({players:names.map((n,i)=>({id:Date.now()+i,name:n,s:{}})),turn:0,end:null,two:S?S.two:false,e3:S?S.e3:false});
+try{S=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
+if(!S||!S.players||!S.players.length)S=fresh(['Jugador 1','Jugador 2','Jugador 3']);
+let hist=[],view=S.turn,xmode=false,tt=null,adv=null,last='',shown={};
+const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
+const snap=()=>{hist.push(JSON.stringify(S));if(hist.length>80)hist.shift()};
+const total=p=>Object.values(p.s).reduce((a,c)=>a+(c.v||0),0);
+const filled=p=>Object.keys(p.s).length;
+const allDone=()=>S.players.every(p=>filled(p)===KEYS.length);
+const $=id=>document.getElementById(id);
+const track=$('track'),back=$('back'),sheet=$('sheet');
+
+/* tema */
+const root=document.documentElement;
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const paintTheme=()=>{$('themeIc').innerHTML=isDark()?SUN:MOON};
+$('theme').onclick=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('cacho-tema',t)}catch(e){}paintTheme()};
+paintTheme();
+
+function special(p){
+  const s=p.s,gs=['g1','g2'].filter(k=>s[k]&&s[k].v===50).length,g=S.two?gs===2:gs>=1;
+  if(['g1','g2'].some(k=>s[k]&&s[k].t==='dormida'))return 'dormida';
+  if(g&&['esc','full','poker'].every(k=>s[k]&&s[k].t==='mano'))return 'panza';
+  if(g&&[1,2,3,4,5,6].every(n=>s['n'+n]&&s['n'+n].v>=4*n))return 'cuatro';
+  return null;
+}
+const WHY={dormida:'ganó con Dormida: 5 iguales en un solo tiro.',panza:'ganó con Panza de oro: Escalera, Full House y Poker de mano más la Grande.',cuatro:'ganó con Alalay 2: la meta o más en los 6 números más la Grande.'};
+
+function numCell(p,i,k,side){
+  const n=NUMS[k],c=p.s[k];
+  let v='';
+  if(c)v=c.t==='x'?XS:`<span class="wv ${c.v>=4*n?'ok':''}">${c.v}</span>`;
+  return `<button class="num ${side} ${last===i+k?'pop':''}" data-p="${i}" data-k="${k}" aria-label="Número ${n}${c?', '+(c.t==='x'?'tachado':c.v):''}"><span class="badge b${n}">${n}</span>${SL}<span class="meta">${4*n}</span>${v}</button>`;
+}
+function comboCell(p,i,k){
+  const C=COMBOS[k],c=p.s[k];
+  const half=(t,val)=>{
+    let cls='half'+(t==='mano'?' m':''),inner=`${SL}<span class="ghost">${val}</span>`;
+    if(c&&c.t===t){cls+=' pick'+(last===i+k?' pop':'');inner+=`<span class="hv">${val}</span>`}
+    else if(c)cls+=' off';
+    return `<button class="${cls}" data-p="${i}" data-k="${k}" data-t="${t}" aria-label="${C.name} de ${t}, ${val}">${inner}</button>`;
+  };
+  return `<div class="combo ${last===i+k?'pop':''}"><div class="cl"><span class="tag">${C.name}</span><span class="sub">${C.sub==='stairs'?STAIRS:C.sub}</span></div>${half('mano',C.m)}${half('huevo',C.h)}${c&&c.t==='x'?XS:''}</div>`;
+}
+function grCell(p,i,k,a){
+  const c=p.s[k];
+  let v='<span class="meta">50</span>',cls='gr'+(a?' a':'')+(last===i+k?' pop':'');
+  if(c){if(c.t==='x')v=XS;else{v=`<span class="wv">${c.t==='dormida'?'Dormida':50}</span>`;if(c.t==='dormida')cls+=' dor'}}
+  return `<button class="${cls}" data-p="${i}" data-k="${k}">${SL}<span class="tag">${a?'Grande':'Pareja'}</span>${v}</button>`;
+}
+function card(p,i){
+  const turn=i===S.turn&&!S.end;
+  return `<article class="slide ${turn?'turn':''} ${turn&&xmode?'xmode':''}" id="s${i}">
+   <div class="head"><div class="who"><div class="nm">${esc(p.name)}</div><span class="state">${S.end?'Partida cerrada':turn?'Te toca':'Espera su turno'}</span></div><div class="tt"><span data-tt="${p.id}">${shown[p.id]??total(p)}</span><small>${filled(p)} de 11</small></div></div>
+   ${turn&&filled(p)===0&&S.players.every(q=>filled(q)===0)?'<div class="helper">Toca la casilla donde quieres anotar. En la panza, toca directo el puntaje.</div>':''}
+   <div class="mx">
+     <div></div><div class="colh m">Mano<span>sin voltear</span></div><div class="colh">Huevo<span>con volteo</span></div><div></div>
+     ${numCell(p,i,'n1','l')}${comboCell(p,i,'esc')}${numCell(p,i,'n4','r')}
+     ${numCell(p,i,'n2','l')}${comboCell(p,i,'full')}${numCell(p,i,'n5','r')}
+     ${numCell(p,i,'n3','l')}${comboCell(p,i,'poker')}${numCell(p,i,'n6','r')}
+     ${grCell(p,i,'g1',true)}${grCell(p,i,'g2',false)}
+   </div>
+   ${turn?`<div class="foot"><button class="xbtn press ${xmode?'on':''}" data-x="1">${XI}${xmode?'Toca la casilla que quieres tachar':'Tachar una casilla'}</button></div>`:''}
+  </article>`;
+}
+function countUp(){
+  document.querySelectorAll('[data-tt]').forEach(el=>{
+    const p=S.players.find(q=>String(q.id)===el.dataset.tt);if(!p)return;
+    const to=total(p),from=shown[p.id]??to;shown[p.id]=to;
+    if(from===to||reduce){el.textContent=to;return}
+    const t0=performance.now(),d=600;
+    const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,4);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+}
+function render(){
+  const P=S.players,tots=P.map(total),max=Math.max(...tots);
+  const r=Math.min(11,Math.min(...P.map(filled))+1);
+  $('round').textContent=S.end?'Fin':'Ronda '+r+' de 11';
+  $('chips').innerHTML=P.map((p,i)=>`<button class="chip press ${i===S.turn&&!S.end?'cur':''}" data-go="${i}">${tots[i]===max&&max>0?CROWN:''}${esc(p.name)} <b>${tots[i]}</b></button>`).join('');
+  const keep=track.scrollLeft;
+  track.innerHTML=P.map(card).join('');
+  track.scrollLeft=keep;
+  countUp();
+  $('undo').disabled=!hist.length;
+  $('escNote').textContent='Escaleras válidas en tu mesa: 1 2 3 4 5 y 2 3 4 5 6'+(S.e3?', y también 3 4 5 6 1.':'.');
+  last='';
+  save();
+}
+function goTo(i,smooth){
+  const s=$('s'+i);if(!s)return;
+  view=i;
+  track.scrollTo({left:s.offsetLeft-(track.clientWidth-s.offsetWidth)/2,behavior:smooth&&!reduce?'smooth':'auto'});
+}
+track.addEventListener('scroll',()=>{
+  const mid=track.scrollLeft+track.clientWidth/2;let best=0,d=1e9;
+  [...track.children].forEach((s,i)=>{const x=Math.abs(s.offsetLeft+s.offsetWidth/2-mid);if(x<d){d=x;best=i}});
+  view=best;
+},{passive:true});
+
+function nextTurn(){
+  let i=S.turn;
+  for(let k=0;k<S.players.length;k++){i=(i+1)%S.players.length;if(filled(S.players[i])<KEYS.length)break}
+  S.turn=i;
+}
+function toast(msg){
+  $('tmsg').textContent=msg;$('toast').classList.add('on');
+  clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),4200);
+}
+function handoff(name){
+  const h=$('handoff');$('hname').textContent=name;h.classList.add('on');
+  clearTimeout(adv);adv=setTimeout(()=>h.classList.remove('on'),1500);
+}
+$('handoff').onclick=()=>{clearTimeout(adv);$('handoff').classList.remove('on')};
+
+function record(pi,k,val){
+  snap();close();xmode=false;
+  const p=S.players[pi];
+  if(val===null)delete p.s[k];else p.s[k]=val;
+  last=val?pi+k:'';
+  const sp=special(p);
+  if(sp){S.end={w:pi,why:sp};render();setTimeout(showEnd,450);return}
+  const wasTurn=pi===S.turn&&!!val;
+  if(wasTurn)nextTurn();
+  if(allDone())S.end={w:-1};
+  render();
+  if(S.end){setTimeout(showEnd,450);return}
+  if(val)toast(`${p.name}: ${val.t==='x'?'tachó':val.v+' en'} ${NAME[k]}.`);
+  if(wasTurn&&S.players.length>1){
+    setTimeout(()=>{handoff(S.players[S.turn].name);goTo(S.turn,true)},650);
+  }
+}
+function openSheet(html){
+  sheet.innerHTML='<div class="grab"></div>'+html;
+  sheet.querySelectorAll('.opt').forEach((o,i)=>o.style.setProperty('--i',i));
+  back.classList.add('on');
+  const f=sheet.querySelector('.opt,input,.btn');if(f)f.focus({preventScroll:true});
+}
+function close(){back.classList.remove('on')}
+back.addEventListener('click',e=>{if(e.target===back)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(back.classList.contains('on'))return;if(e.key==='ArrowRight')goTo(Math.min(view+1,S.players.length-1),true);if(e.key==='ArrowLeft')goTo(Math.max(view-1,0),true)});
+
+function cellSheet(pi,k){
+  const p=S.players[pi],cur=p.s[k];
+  let o='',title=NAME[k];
+  if(NUMS[k]){
+    const n=NUMS[k];title='¿Cuántos '+n+' tienes?';
+    for(let d=1;d<=5;d++)o+=`<button class="opt ${d===4?'pri':''}" data-v="${d*n}" data-t="num"><span class="dice">${die(n).repeat(d)}</span><b>${d*n}</b><small>${d} dado${d>1?'s':''}${d===4?', meta':''}</small></button>`;
+  }else if(COMBOS[k]){
+    const C=COMBOS[k];title=C.name;
+    o+=`<button class="opt pri" data-v="${C.m}" data-t="mano"><b>${C.m}</b><small>Mano, sin voltear</small></button><button class="opt" data-v="${C.h}" data-t="huevo"><b>${C.h}</b><small>Huevo, con volteo</small></button>`;
+  }else{
+    title=k==='g1'?'Grande':'Pareja';
+    o+=`<button class="opt" data-v="50" data-t="huevo"><span class="dice">${die(6).repeat(5)}</span><b>50</b><small>Huevo, con volteo</small></button><button class="opt pri" data-v="50" data-t="dormida"><span class="dice">${die(6).repeat(5)}</span><b>Dormida</b><small>Sin voltear, gana al instante</small></button>`;
+  }
+  o+=`<button class="opt zero" data-v="0" data-t="x">${XI}<b>0</b><small>Tachar esta casilla</small></button>`;
+  openSheet(`<h2>${esc(p.name)}: ${title}</h2><p>${cur?'Ya está anotada. Elige otra opción para corregirla.':'Toca lo que sacó.'}</p><div class="grid">${o}</div><div class="rowbtns">${cur?'<button class="btn press" id="clr">Vaciar casilla</button>':''}<button class="btn press" id="cn">Cancelar</button></div>`);
+  sheet.querySelectorAll('.opt').forEach(b=>b.onclick=()=>record(pi,k,{v:+b.dataset.v,t:b.dataset.t}));
+  $('cn').onclick=close;
+  if(cur)$('clr').onclick=()=>record(pi,k,null);
+}
+track.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.x){xmode=!xmode;render();return}
+  const pi=+b.dataset.p,k=b.dataset.k;if(!k)return;
+  if(pi!==view&&!S.end){goTo(pi,true);return}
+  if(S.end){cellSheet(pi,k);return}
+  const cur=S.players[pi].s[k];
+  if(xmode&&pi===S.turn&&!cur){record(pi,k,{v:0,t:'x'});return}
+  if(COMBOS[k]&&b.dataset.t&&!cur){const C=COMBOS[k];record(pi,k,{v:b.dataset.t==='mano'?C.m:C.h,t:b.dataset.t});return}
+  cellSheet(pi,k);
+});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goTo(+b.dataset.go,true)});
+$('prev').onclick=()=>goTo(Math.max(view-1,0),true);
+$('next').onclick=()=>goTo(Math.min(view+1,S.players.length-1),true);
+$('goTurn').onclick=()=>goTo(S.turn,true);
+function undo(){if(!hist.length)return;clearTimeout(adv);$('handoff').classList.remove('on');S=JSON.parse(hist.pop());xmode=false;render();$('toast').classList.remove('on');goTo(S.turn,true)}
+$('undo').onclick=undo;$('tundo').onclick=undo;
+
+function confetti(){
+  if(reduce)return;
+  const c=$('fx'),x=c.getContext('2d');c.hidden=false;
+  const W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio;
+  const cols=['#fddc5b','#7db4ff','#3dbb84','#ffffff'];
+  const ps=Array.from({length:140},()=>({x:W/2,y:H*.35,vx:(Math.random()-.5)*W*.03,vy:-Math.random()*H*.025-H*.008,r:(4+Math.random()*6)*devicePixelRatio,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[Math.random()*4|0]}));
+  const t0=performance.now();
+  const f=t=>{x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=H*.0009;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);x.restore()});if(t-t0<2600)requestAnimationFrame(f);else c.hidden=true};
+  requestAnimationFrame(f);
+}
+function showEnd(){
+  const r=S.players.map(p=>({n:p.name,t:total(p)})).sort((a,b)=>b.t-a.t);
+  let body;
+  if(S.end.w>=0)body=`<h2>${esc(S.players[S.end.w].name)} ganó</h2><p>${esc(S.players[S.end.w].name)} ${WHY[S.end.why]}</p>`;
+  else body=`<h2>Ganó ${esc(r[0].n)}</h2><p>Terminaron las 11 rondas.</p>`;
+  body+=`<div class="podium">${r.map(x=>`<div><span>${esc(x.n)}</span><b>${x.t}</b></div>`).join('')}</div>`;
+  openSheet(body+`<div class="rowbtns"><button class="btn dark press" id="again">Revancha</button><button class="btn press" id="cn">Ver tarjetas</button></div><p class="note">Si fue un error al anotar, cierra y usa Deshacer.</p>`);
+  $('again').onclick=()=>{snap();S=fresh(S.players.map(p=>p.name));shown={};close();render();goTo(0,true)};
+  $('cn').onclick=close;
+  confetti();
+}
+function playersSheet(first){
+  let names=S.players.map(p=>DEF.test(p.name)&&first?'':p.name);
+  const draw=()=>{
+    openSheet(`<h2>${first?'¿Quiénes juegan?':'Jugadores'}</h2><p>Escribe los nombres en el orden en que se pasan el cacho.</p><div class="plist">${names.map((n,i)=>`<div class="prow"><span class="n">${i+1}</span><input class="field" data-i="${i}" value="${esc(n)}" placeholder="Jugador ${i+1}" maxlength="18" aria-label="Jugador ${i+1}" enterkeyhint="next"><button class="xb press" data-r="${i}" aria-label="Quitar">${XI}</button></div>`).join('')}</div><div class="rowbtns"><button class="btn press" id="add">Agregar jugador</button><button class="btn dark press" id="ok">${first?'Empezar':'Listo'}</button>${first?'':'<button class="btn press" id="cn">Cancelar</button>'}</div><p class="note">Agregar o quitar jugadores reinicia la partida. Cambiar nombres la mantiene.</p>`);
+    sheet.querySelectorAll('input').forEach(inp=>{inp.oninput=()=>names[+inp.dataset.i]=inp.value;inp.onkeydown=e=>{if(e.key==='Enter'){const nx=sheet.querySelector(`input[data-i="${+inp.dataset.i+1}"]`);nx?nx.focus():$('ok').click()}}});
+    sheet.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(names.length>1){names.splice(+b.dataset.r,1);draw()}});
+    $('add').onclick=()=>{if(names.length<10){names.push('');draw();const l=sheet.querySelectorAll('input');l[l.length-1].focus()}};
+    if($('cn'))$('cn').onclick=close;
+    $('ok').onclick=()=>{
+      names=names.map((n,i)=>n.trim()||'Jugador '+(i+1));
+      snap();
+      if(names.length===S.players.length)S.players.forEach((p,i)=>p.name=names[i]);
+      else{S=fresh(names);shown={}}
+      close();render();goTo(S.turn,false);
+    };
+  };
+  draw();
+}
+$('players').onclick=()=>playersSheet(false);
+$('rulesBtn').onclick=()=>{
+  openSheet(`<h2>Reglas de la mesa</h2><p>Cada mesa juega un poco distinto. Acuerden esto antes de empezar.</p>
+   <label class="sw"><input type="checkbox" id="two" ${S.two?'checked':''}><div><b>Piden las 2 Grandes</b><span>Para Panza de oro y Alalay 2 hace falta llenar Grande y Pareja. Apagado, basta con una.</span></div></label>
+   <label class="sw"><input type="checkbox" id="e3" ${S.e3?'checked':''}><div><b>Vale la escalera 3 4 5 6 1</b><span>Algunas mesas la aceptan además de 1 2 3 4 5 y 2 3 4 5 6.</span></div></label>
+   <div class="rowbtns"><button class="btn dark press" id="cn">Listo</button></div>`);
+  $('two').onchange=e=>{snap();S.two=e.target.checked;render()};
+  $('e3').onchange=e=>{snap();S.e3=e.target.checked;render()};
+  $('cn').onclick=close;
+};
+$('newg').onclick=()=>{
+  openSheet(`<h2>¿Nueva partida?</h2><p>Se borran los puntos y quedan los mismos jugadores. Puedes volver con Deshacer.</p><div class="rowbtns"><button class="btn dark press" id="ok">Empezar de cero</button><button class="btn press" id="cn">Cancelar</button></div>`);
+  $('ok').onclick=()=>{snap();S=fresh(S.players.map(p=>p.name));shown={};close();render();goTo(0,true)};
+  $('cn').onclick=close;
+};
+render();
+requestAnimationFrame(()=>goTo(S.turn,false));
+addEventListener('resize',()=>goTo(view,false));
+if(S.players.every(p=>DEF.test(p.name)&&filled(p)===0))setTimeout(()=>playersSheet(true),350);
+}
+</script>
+</body>
+</html>

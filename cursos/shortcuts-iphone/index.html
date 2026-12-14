@@ -34,7 +34,7 @@
 <script>window.MKT_PAGE = {"tipo":"curso","curso":"shortcuts-iphone","estado":"disponible","precio":19,"moneda":"USD","nombre":"Shortcuts de iPhone"};</script>
 <script src="/cursos/assets/cursos-tracking.js"></script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=467504537642622&ev=PageView&noscript=1" alt=""/></noscript>
-<script>try{if(localStorage.getItem("mk-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script><link rel="stylesheet" href="/assets/fx.css"></head>
+<link rel="stylesheet" href="/assets/fx.css"><script id="tema-fijo">document.documentElement.setAttribute("data-fixed-theme","1");document.documentElement.removeAttribute("data-theme")</script></head>
 <body class="tema t-slate claro">
 <div class="bar" id="bar"></div><header>
   <div class="nav wrap">
@@ -58,7 +58,7 @@
         <span class="pill">Acceso de por vida</span>
       </div>
     </div>
-    <div class="fade-in d2 stage" aria-hidden="true"><img class="obj o-main" src="/cursos/assets/objetos/celular.webp" alt="" decoding="async"><img class="obj o-a" src="/cursos/assets/objetos/engranajes.webp" alt="" decoding="async"><img class="obj o-b" src="/cursos/assets/objetos/ventana.webp" alt="" decoding="async"></div>
+    <div class="fade-in portada-wrap"><figure class="portada"><img src="/cursos/assets/portadas/shortcuts-iphone.webp" width="1920" height="1080" alt="Portada del curso Shortcuts de iPhone" fetchpriority="high"></figure></div>
   </div>
 </section>
 <section class="bg-alt">
@@ -152,5 +152,9 @@
     <p>© 2026 The Marketographers · <a href="/privacidad/">Privacidad</a></p>
   </div>
 </footer>
-<script src="/assets/fx.js"></script><script>mkFx({"reveal":[".prob .eyebrow",".prob .wl",".pc2",".vs > div",".c-hero h1",".c-hero .eyebrow",".c-hero .lead",".hero-cta",".facts",".c-hero .cv",".story p","section .eyebrow","section h2",".pq",".res",".mod",".logros",".about > *",".price-card",".faq",".final .wrap > *"],"tilt":[".pq",".res",".price-card",".pc2"]})</script></body>
+<script src="/assets/fx.js"></script><script>mkFx({"reveal":[".prob .eyebrow",".prob .wl",".pc2",".vs > div",".c-hero h1",".c-hero .eyebrow",".c-hero .lead",".hero-cta",".facts",".c-hero .cv",".story p","section .eyebrow","section h2",".pq",".res",".mod",".logros",".about > *",".price-card",".faq",".final .wrap > *"],"tilt":[".pq",".res",".price-card",".pc2"]})</script><script id="tema-fijo-fin">document.documentElement.removeAttribute("data-theme")</script><script id="portada-js">(function(){var f=document.querySelector('.portada');if(!f||matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(pointer:fine)').matches)return;
+var rx=0,ry=0,tx=0,ty=0,raf=0;function loop(){rx+=(tx-rx)*.12;ry+=(ty-ry)*.12;f.style.setProperty('--rx',rx.toFixed(2)+'deg');f.style.setProperty('--ry',ry.toFixed(2)+'deg');raf=(Math.abs(tx-rx)>.01||Math.abs(ty-ry)>.01)?requestAnimationFrame(loop):0}
+function go(){if(!raf)raf=requestAnimationFrame(loop)}
+f.addEventListener('pointermove',function(e){var r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ty=x*7;tx=-y*5;f.style.setProperty('--sx',(x+.5)*100+'%');go()});
+f.addEventListener('pointerleave',function(){tx=0;ty=0;go()})})()</script></body>
 </html>

@@ -227,3 +227,86 @@ body.tema.claro{
 .hub-page .ccard:active{transform:scale(.985)}
 .hub-page ::selection{background:#fddc5b;color:#111}
 @media(max-width:600px){.tema .facts .pill+.pill::before{display:none}.tema .facts{gap:4px 14px}.tema .stage{max-width:300px}}
+
+/* =========================================================
+   Ronda anti plantilla de IA
+   Quito lo que delata a una web generada: manchas difuminadas,
+   resplandores, tarjetas redondeadas iguales con sombra y glifos
+   unicode como íconos. Queda color plano, esquinas rectas y un
+   objeto que se sale del recuadro.
+   ========================================================= */
+.blobs,.hub-blobs{display:none!important}
+.tema .c-hero::after{display:none}
+.stage::before{display:none}
+
+/* Hero del curso: bloque de color plano y el objeto rompiendo el marco */
+.tema .c-hero .stage{aspect-ratio:5/4;max-width:560px;background:var(--c1);border-radius:6px;overflow:visible}
+.tema.claro .c-hero .stage{background:var(--c1)}
+.stage .obj{filter:drop-shadow(0 18px 14px rgba(0,0,0,.28))}
+.stage .o-main{width:68%;left:16%;top:-12%;z-index:3}
+.stage .o-a{width:28%;left:-6%;top:58%;animation:none;--r:-12deg}
+.stage .o-b{width:24%;right:-5%;top:62%;animation:none;--r:10deg;z-index:3}
+.tema .c-hero-grid{align-items:center}
+@media(max-width:900px){.tema .c-hero .stage{max-width:360px;margin-top:40px}.stage .o-main{top:-14%}}
+
+/* Cajas: esquinas casi rectas, sin sombra */
+.tema .card-glass,.tema .vs>div,.tema .price-card,.tema .about img{border-radius:6px}
+.tema .btn{border-radius:6px}
+.tema .btn-gold,.tema .btn-dark,.tema .btn-outline{border-radius:6px}
+.tema .price-card{border-radius:8px}
+
+/* Check dibujado, sin glifo unicode */
+.tema .pq .chk{font-size:0;width:22px;height:22px;background:var(--acc);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* ---------- Landing de cursos: catálogo en filas, no cuadrícula de tarjetas ---------- */
+.hub-page .hub-hero{padding:clamp(56px,8vw,110px) 0}
+.hub-page .hub-hero>.wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center;text-align:left}
+.hub-page .hub-hero h1{margin:0 0 20px;max-width:12em;font-size:clamp(40px,5.4vw,72px);line-height:1.02;text-wrap:balance}
+.hub-page .hub-hero .lead{margin:0 0 28px;max-width:30em}
+.hub-page .hub-hero .cat-nav{justify-content:flex-start}
+.hub-page .hub-hero .hub-objs{position:relative;inset:auto;grid-column:2;grid-row:1/span 4;aspect-ratio:5/4;background:#fddc5b;border-radius:6px;opacity:1;z-index:1}
+.hub-page .hub-hero .hub-objs img{filter:drop-shadow(0 18px 14px rgba(0,0,0,.28));animation:none}
+.hub-page .hub-hero .hub-objs .h1{width:44%;left:6%;top:-8%;right:auto}
+.hub-page .hub-hero .hub-objs .h2{width:36%;right:5%;top:6%;left:auto}
+.hub-page .hub-hero .hub-objs .h3{width:26%;left:12%;bottom:-6%;top:auto}
+.hub-page .hub-hero .hub-objs .h4{width:30%;right:8%;bottom:6%;left:auto;top:auto}
+.hub-page .hub-hero .wrap>*:not(.hub-objs){grid-column:1}
+@media(max-width:900px){.hub-page .hub-hero>.wrap{display:block}.hub-page .hub-hero .hub-objs{margin-top:44px;opacity:1}}
+
+.hub-page .cgrid{display:block;max-width:980px;margin-inline:auto}
+.hub-page .ccard{display:grid;grid-template-columns:minmax(200px,36%) 1fr;background:none;border-radius:0;border-top:1px solid rgba(255,255,255,.14);overflow:visible;transition:none}
+.hub-page .ccard:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.hub-page .ccard:hover{transform:none}
+.hub-page .board{aspect-ratio:4/3;background:var(--c1);margin:22px 0;border-radius:6px;overflow:visible}
+.hub-page .board::after{display:none}
+.hub-page .board .btitle{display:none}
+.hub-page .board .o-main{height:auto;width:62%;max-width:none;max-height:92%;right:19%;top:-10%;object-fit:contain}
+.hub-page .board .o-a{width:24%;left:-4%;top:54%;animation:none}
+.hub-page .board .o-b{width:20%;right:-4%;top:58%;animation:none}
+.hub-page .ccard-body{padding:26px 0 26px clamp(20px,4vw,48px);justify-content:center;gap:10px}
+.hub-page .ccard-body h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.025em;line-height:1.08}
+.hub-page .ccard-body p{font-size:16px;max-width:34em;flex:0}
+.hub-page .ccard-foot{justify-content:flex-start;gap:28px;margin-top:10px}
+.hub-page .ccard .go{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;font-weight:600}
+.hub-page .ccard:hover .go{text-decoration-thickness:2px}
+.hub-page .ccard:hover .board .o-main{transform:rotate(4deg) scale(1.04)}
+@media(max-width:700px){.hub-page .ccard{grid-template-columns:1fr}.hub-page .board{aspect-ratio:16/10;margin:22px 0 4px}.hub-page .ccard-body{padding:18px 0 28px}}
+
+/* Un solo momento de movimiento: el objeto del hero se desplaza al bajar.
+   Mejora progresiva: sin soporte o con movimiento reducido, queda quieto. */
+@supports (animation-timeline:scroll()){
+  @media(prefers-reduced-motion:no-preference){
+    .tema .stage .o-main{animation:deriva linear both;animation-timeline:scroll(root);animation-range:0 70vh}
+    .tema .stage .o-a{animation:deriva-a linear both;animation-timeline:scroll(root);animation-range:0 70vh}
+    @keyframes deriva{to{transform:translateY(70px) rotate(calc(var(--r,0deg) + 5deg))}}
+    @keyframes deriva-a{to{transform:translateY(-40px) rotate(calc(var(--r,0deg) - 8deg))}}
+  }
+}
+.hub-page .hub-hero .eyebrow{display:none}
+.hub-page .hub-hero>.wrap{row-gap:0;align-content:center}
+.hub-page .hub-hero .hub-objs{grid-row:1/span 3;align-self:center}
+.hub-page .cgrid{max-width:none}
+.hub-page .board{margin-left:18px}
+@media(max-width:900px){.hub-page .hub-hero .hub-objs{margin-top:40px}}

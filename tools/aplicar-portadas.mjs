@@ -22,7 +22,8 @@ const TEMAS = {
 // Cursos con fondo blanco (el resto va en negro)
 const CLAROS = new Set(['fotografia-con-iphone','landing-pages-con-ia','agenda-automatica-cal-iphone','shortcuts-iphone']);
 const DEFECTO = ['t-slate', 'ventana', ['engranajes', 'laptop']];
-const BLOBS = '<span class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
+const BLOBS = ''; // sin manchas difuminadas: era una de las marcas típicas de web hecha con IA
+const sinManchas = (h) => h.replace(/<span class="blobs"[^>]*>(<i><\/i>)+<\/span>/g, '').replace(/<div class="hub-blobs"[^>]*>(<i><\/i>)+<\/div>/g, '');
 const img = (n, c) => `<img class="obj ${c}" src="${O}${n}.webp" alt="" decoding="async">`;
 const tema = (slug) => TEMAS[slug] || DEFECTO;
 
@@ -34,7 +35,7 @@ function base(html) {
 }
 function curso(html, slug) {
   const [t, main, sats] = tema(slug);
-  html = base(html);
+  html = sinManchas(base(html));
   html = html.replace(/<body( class="[^"]*")?>/, `<body class="tema ${t}${CLAROS.has(slug) ? ' claro' : ''}">`);
   if (!html.includes('class="stage"')) {
     html = html.replace(/<div class="fade-in d2"><div class="cv[^"]*">[\s\S]*?<\/div><\/div>/,
@@ -44,14 +45,13 @@ function curso(html, slug) {
   return html;
 }
 function hub(html, data) {
-  html = base(html);
+  html = sinManchas(base(html));
   html = html.replace(/<body( class="[^"]*")?>/, '<body class="hub-page">');
-  if (!html.includes('hub-blobs')) {
-    html = html.replace(/(<section class="c-hero hub-hero">)/,
-      `$1<div class="hub-blobs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>` +
-      `<div class="hub-objs" aria-hidden="true">` +
-      ['camara','megafono','celular','diana'].map((n,i)=>img(n,'h'+(i+1))).join('') + `</div>`);
-  }
+  // Collage de objetos dentro del contenedor del hero (se rehace cada vez)
+  html = html.replace(/<div class="hub-objs"[^>]*>(?:<img[^>]*>)+<\/div>/g, '');
+  const objs = `<div class="hub-objs" aria-hidden="true">` +
+    ['camara','megafono','celular','diana'].map((n,i)=>img(n,'h'+(i+1))).join('') + `</div>`;
+  html = html.replace(/(<section class="c-hero hub-hero">[\s\S]*?<div class="wrap[^"]*">[\s\S]*?<div class="cat-nav">[\s\S]*?<\/div>)/, `$1${objs}`);
   html = html.replace(/<a class="ccard card-glass"([^>]*?)data-curso="([^"]+)">\s*<div class="cv[^"]*">[\s\S]*?<\/div>\s*(<div class="ccard-body">)/g,
     (m, pre, slug, body) => {
       const [t, main, sats] = tema(slug);

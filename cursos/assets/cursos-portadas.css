@@ -1,0 +1,133 @@
+/* =========================================================
+   Portadas: cada curso con la identidad de su portada.
+   Receta de la portada: degradado de 172deg en 3 tonos, 5 manchas
+   difuminadas, un objeto 3D flotando, título en Working y pastilla
+   superior en Poppins 600 mayúsculas. Se carga DESPUÉS de cursos.css.
+   Cada tema solo define variables; el resto de reglas las lee.
+   ========================================================= */
+
+/* ---------- Temas (colores sacados de las portadas) ---------- */
+.t-brown  {--c1:#7A5240;--c2:#523427;--c3:#2B170F;--fill:#4F352A;--b1:rgba(128,101,73,.85);--b2:rgba(118,73,68,.8);--b3:rgba(55,36,23,.85);--b4:rgba(177,130,103,.5);--b5:rgba(117,84,69,.6);--gold:#F2C9A8;--gold-text:#F2C9A8;--ink-on-gold:#2B170F}
+.t-red    {--c1:#D2463B;--c2:#AE2B22;--c3:#6A1612;--fill:#A6322A;--b1:rgba(203,114,81,.85);--b2:rgba(199,70,86,.8);--b3:rgba(116,41,28,.85);--b4:rgba(229,129,109,.5);--b5:rgba(198,80,71,.6);--gold:#FFC2B8;--gold-text:#FFC2B8;--ink-on-gold:#4A0E0B}
+.t-purple {--c1:#8B5CD6;--c2:#6A3EB2;--c3:#3A1F78;--fill:#6C45AB;--b1:rgba(169,112,209,.85);--b2:rgba(120,101,205,.8);--b3:rgba(77,42,129,.85);--b4:rgba(179,149,236,.5);--b5:rgba(141,102,204,.6);--gold:#DCC8FF;--gold-text:#DCC8FF;--ink-on-gold:#27124F}
+.t-indigo {--c1:#5B5FC9;--c2:#3F43A5;--c3:#25286B;--fill:#45499F;--b1:rgba(124,110,198,.85);--b2:rgba(99,121,193,.8);--b3:rgba(52,48,116,.85);--b4:rgba(147,152,236,.5);--b5:rgba(100,103,192,.6);--gold:#C9CCFF;--gold-text:#C9CCFF;--ink-on-gold:#191B4A}
+.t-blue   {--c1:#4DA9DC;--c2:#2C84BA;--c3:#164E78;--fill:#3582B1;--b1:rgba(99,150,214,.85);--b2:rgba(87,191,210,.8);--b3:rgba(33,78,129,.85);--b4:rgba(148,200,236,.5);--b5:rgba(88,166,209,.6);--gold:#C4EAFF;--gold-text:#C4EAFF;--ink-on-gold:#0D3555}
+.t-orange {--c1:#EE8A3A;--c2:#CC6A1D;--c3:#85390A;--fill:#C26B28;--b1:rgba(227,177,84,.85);--b2:rgba(225,108,71,.8);--b3:rgba(142,79,21,.85);--b4:rgba(231,175,117,.5);--b5:rgba(224,140,72,.6);--gold:#FFD9A8;--gold-text:#FFD9A8;--ink-on-gold:#5A2603}
+.t-navy   {--c1:#33508F;--c2:#223869;--c3:#111F44;--fill:#263A65;--b1:rgba(62,71,147,.85);--b2:rgba(57,98,137,.8);--b3:rgba(25,35,80,.85);--b4:rgba(116,141,200,.5);--b5:rgba(58,83,136,.6);--gold:#BDCEFF;--gold-text:#BDCEFF;--ink-on-gold:#0C1636}
+.t-slate  {--c1:#6F8397;--c2:#4B5E72;--c3:#2A3846;--fill:#4D5E70;--b1:rgba(123,132,154,.85);--b2:rgba(114,138,148,.8);--b3:rgba(52,63,81,.85);--b4:rgba(168,185,203,.5);--b5:rgba(58,83,136,.6);--gold:#D6E1EC;--gold-text:#D6E1EC;--ink-on-gold:#1A2530}
+.t-magenta{--c1:#D0488F;--c2:#A82F70;--c3:#6A1648;--fill:#A1366F;--b1:rgba(202,93,128,.85);--b2:rgba(198,82,166,.8);--b3:rgba(116,33,74,.85);--b4:rgba(234,138,185,.5);--b5:rgba(197,83,143,.6);--gold:#FFC4E1;--gold-text:#FFC4E1;--ink-on-gold:#4B0D31}
+
+/* ---------- Página del curso: fondo negro, toques del color de su portada ---------- */
+body.tema{
+  --cream:#0c0c0c;--cream-alt:#141414;--surface-2:#1b1b1b;--surface-3:#242424;--white:#181818;
+  --ink:#fff;--muted:#b3b3b3;
+  --border:color-mix(in srgb,var(--c1) 40%,transparent);
+  --line:rgba(255,255,255,.1);
+  --glass:rgba(255,255,255,.05);
+  --glass-b:color-mix(in srgb,var(--c1) 45%,transparent);
+  background:var(--cream);color:var(--ink);
+}
+.tema .ring{border-color:color-mix(in srgb,var(--c1) 55%,transparent)}
+.tema .ccard::before,.tema .price-card::before{border-color:color-mix(in srgb,var(--c1) 45%,transparent)}
+.tema .bar{background:var(--c1)}
+
+/* Manchas difuminadas */
+.blobs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.blobs i{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
+.blobs i:nth-child(1){width:46%;aspect-ratio:1;left:-8%;top:-18%;background:radial-gradient(circle,var(--b1),transparent 68%)}
+.blobs i:nth-child(2){width:40%;aspect-ratio:1;right:-6%;top:-10%;background:radial-gradient(circle,var(--b2),transparent 68%)}
+.blobs i:nth-child(3){width:50%;aspect-ratio:1;left:20%;bottom:-30%;background:radial-gradient(circle,var(--b3),transparent 68%)}
+.blobs i:nth-child(4){width:34%;aspect-ratio:1;right:10%;top:30%;background:radial-gradient(circle,var(--b4),transparent 68%)}
+.blobs i:nth-child(5){width:30%;aspect-ratio:1;left:6%;top:38%;background:radial-gradient(circle,var(--b5),transparent 68%)}
+
+/* ---------- Hero del curso: la portada hecha página ---------- */
+.tema .c-hero{background:var(--cream);padding:92px 0 96px}
+.tema .c-hero .blobs{opacity:.75}
+.tema .c-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(to bottom,transparent,var(--cream));pointer-events:none;z-index:0}
+.tema .c-hero .eyebrow{
+  display:inline-block;font-family:'Poppins',system-ui,sans-serif;font-weight:600;font-size:12px;
+  text-transform:uppercase;letter-spacing:.2em;color:#fff;border:2px solid var(--c1);
+  border-radius:999px;padding:9px 18px;margin-bottom:18px;background:color-mix(in srgb,var(--c1) 25%,transparent);
+}
+.tema .c-hero h1{line-height:1.02;font-size:clamp(38px,5.6vw,68px);color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.18)}
+.tema .c-hero h1 mark{background:none;color:var(--gold);padding:0}
+.tema .c-hero .lead{color:rgba(255,255,255,.88)}
+.tema .btn-gold{background:#fff;color:#111;box-shadow:0 14px 34px -10px rgba(0,0,0,.45)}
+.tema .btn-gold:hover{background:var(--gold)}
+.tema .btn-outline{border-color:var(--c1);color:#fff}
+.tema .btn-outline:hover{background:rgba(255,255,255,.14)}
+.tema .btn-dark{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.tema .pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#fff}
+.tema .pill-ok{background:var(--c1);color:#fff;border-color:var(--c1)}
+
+/* Escenario con los objetos flotando */
+.stage{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin-inline:auto}
+.stage .obj{position:absolute;height:auto;filter:drop-shadow(0 26px 34px rgba(0,0,0,.38));animation:flota 7s ease-in-out infinite;will-change:transform}
+.stage .o-main{width:74%;left:13%;top:12%;--r:-6deg;z-index:2}
+.stage .o-a{width:34%;left:-2%;top:62%;--r:-14deg;animation-delay:-2.3s;animation-duration:8.5s;z-index:3}
+.stage .o-b{width:30%;right:-1%;top:2%;--r:12deg;animation-delay:-4.1s;animation-duration:9s;z-index:1}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-16px) rotate(calc(var(--r,0deg) + 2.5deg))}}
+.stage::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 66%);filter:blur(30px)}
+
+/* ---------- Secciones ---------- */
+.tema .prob .wl{color:#fff}
+.tema .prob .wl em,.tema .prob .wl mark{color:var(--gold)}
+.tema .pc2{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--c1)}
+.tema .pc2 .n{color:var(--gold)}
+.tema .vs .before{background:var(--white);border:1px solid var(--line)}
+.tema .vs .after{background:var(--white);border:1px solid var(--c1);box-shadow:0 0 60px -20px var(--c1)}
+.tema .bg-alt{background:var(--cream-alt)}
+.tema .card-glass{background:var(--white);border:1px solid var(--line)}
+.tema .pq .chk{background:var(--c1);color:#fff;border:none}
+.tema .mod summary .n{color:var(--gold)}
+.tema .price-card{background:var(--white);border:1px solid var(--c1);box-shadow:0 40px 100px -40px var(--c1)}
+.tema .price-card::after{content:"";position:absolute;width:70%;aspect-ratio:1;right:-25%;top:-35%;border-radius:50%;background:radial-gradient(circle,var(--b1),transparent 68%);filter:blur(60px);pointer-events:none}
+.tema .price-card>*{position:relative;z-index:1}
+.tema .price-card .upsell{background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.tema .final{background:linear-gradient(180deg,var(--cream),color-mix(in srgb,var(--c3) 70%,#0c0c0c))}
+.tema .sticky-buy{background:rgba(12,12,12,.9);border-top:1px solid var(--c1)}
+.tema footer{border-top:1px solid var(--line)}
+
+/* ---------- Landing de cursos ---------- */
+.hub-page .hub-hero{background:var(--cream)}
+.hub-page .hub-hero::after{display:none}
+.hub-hero .hub-blobs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hub-hero .hub-blobs i{position:absolute;border-radius:50%;filter:blur(100px)}
+.hub-hero .hub-blobs i:nth-child(1){width:38%;aspect-ratio:1;left:-8%;top:-20%;background:radial-gradient(circle,rgba(203,114,81,.8),transparent 68%)}
+.hub-hero .hub-blobs i:nth-child(2){width:36%;aspect-ratio:1;right:-6%;top:-16%;background:radial-gradient(circle,rgba(120,101,205,.8),transparent 68%)}
+.hub-hero .hub-blobs i:nth-child(3){width:32%;aspect-ratio:1;left:30%;bottom:-34%;background:radial-gradient(circle,rgba(87,191,210,.7),transparent 68%)}
+.hub-hero .hub-blobs i:nth-child(4){width:26%;aspect-ratio:1;right:12%;bottom:-20%;background:radial-gradient(circle,rgba(227,177,84,.7),transparent 68%)}
+.hub-hero .hub-blobs i:nth-child(5){width:24%;aspect-ratio:1;left:4%;bottom:-10%;background:radial-gradient(circle,rgba(198,82,166,.65),transparent 68%)}
+.hub-hero .hub-objs{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hub-hero .hub-objs img{position:absolute;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45));animation:flota 8s ease-in-out infinite;opacity:.95}
+.hub-hero .hub-objs .h1{width:clamp(90px,13vw,190px);left:3%;top:14%;--r:-12deg}
+.hub-hero .hub-objs .h2{width:clamp(80px,11vw,170px);right:4%;top:10%;--r:10deg;animation-delay:-2s}
+.hub-hero .hub-objs .h3{width:clamp(70px,9vw,140px);left:9%;bottom:8%;--r:8deg;animation-delay:-4s}
+.hub-hero .hub-objs .h4{width:clamp(80px,10vw,160px);right:8%;bottom:6%;--r:-8deg;animation-delay:-5.5s}
+@media(max-width:900px){.hub-hero .hub-objs{opacity:.4}}
+.hub-page .hub-hero .eyebrow{display:inline-block;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:999px;padding:9px 18px}
+.hub-page .hub-hero h1 mark{background:none;color:#fddc5b}
+.hub-page .btn-dark{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
+
+/* Tarjeta = la portada del curso */
+.ccard{border:1px solid color-mix(in srgb,var(--gold,#fff) 22%,transparent);background:linear-gradient(170deg,color-mix(in srgb,var(--c2) 30%,#141414),color-mix(in srgb,var(--c3) 60%,#0f0f0f))}
+.ccard:hover{border-color:var(--gold)}
+.ccard::before{border-color:color-mix(in srgb,var(--gold) 28%,transparent)}
+.board{position:relative;aspect-ratio:16/11;overflow:hidden;isolation:isolate;
+  background:linear-gradient(172deg,var(--c1) 0%,var(--c2) 55%,var(--c3) 100%)}
+.board .blobs i{filter:blur(46px)}
+.board::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.42));z-index:1}
+.board .obj{position:absolute;height:auto;z-index:2;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));transition:transform .8s var(--ease);animation:flota 7s ease-in-out infinite}
+.board .o-main{height:60%;width:auto;max-width:40%;object-fit:contain;right:8%;top:11%;--r:8deg}
+.board .o-a{width:15%;left:6%;top:24%;--r:-14deg;animation-delay:-2.4s;animation-duration:9s}
+.board .o-b{width:13%;right:38%;top:6%;--r:12deg;animation-delay:-4.2s;animation-duration:10s}
+.ccard:hover .board .o-main{transform:scale(1.07) rotate(3deg)}
+.board .bpill{position:absolute;z-index:3;left:16px;top:14px;font:600 10px/1 'Poppins',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:#fff;border:2px solid rgba(255,255,255,.85);border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.08)}
+.board .btitle{position:absolute;z-index:3;left:16px;right:16px;bottom:14px;font-family:var(--font-display);font-weight:500;font-size:clamp(20px,2vw,27px);line-height:1;letter-spacing:-.03em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.ccard .pill{align-self:flex-start}
+.ccard .pill-ok{background:var(--gold);color:var(--ink-on-gold);border:none}
+.ccard .price .now{color:#fff}
+.ccard .go{color:var(--gold)}
+
+@media(max-width:900px){.tema .c-hero{padding:56px 0 60px}.stage{max-width:340px}}
+@media(prefers-reduced-motion:reduce){.stage .obj,.board .obj,.hub-hero .hub-objs img{animation:none}}

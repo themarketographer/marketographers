@@ -19,6 +19,8 @@ const TEMAS = {
   'shortcuts-iphone':                     ['t-slate',  'celular',    ['engranajes','ventana']],
   'fotografia-con-iphone-para-restaurantes': ['t-magenta','camara',  ['etiqueta','celular']],
 };
+// Cursos con fondo blanco (el resto va en negro)
+const CLAROS = new Set(['fotografia-con-iphone','landing-pages-con-ia','agenda-automatica-cal-iphone','shortcuts-iphone']);
 const DEFECTO = ['t-slate', 'ventana', ['engranajes', 'laptop']];
 const BLOBS = '<span class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
 const img = (n, c) => `<img class="obj ${c}" src="${O}${n}.webp" alt="" decoding="async">`;
@@ -33,7 +35,7 @@ function base(html) {
 function curso(html, slug) {
   const [t, main, sats] = tema(slug);
   html = base(html);
-  html = html.replace(/<body( class="[^"]*")?>/, `<body class="tema ${t}">`);
+  html = html.replace(/<body( class="[^"]*")?>/, `<body class="tema ${t}${CLAROS.has(slug) ? ' claro' : ''}">`);
   if (!html.includes('class="stage"')) {
     html = html.replace(/<div class="fade-in d2"><div class="cv[^"]*">[\s\S]*?<\/div><\/div>/,
       `<div class="fade-in d2 stage" aria-hidden="true">${img(main,'o-main')}${img(sats[0],'o-a')}${img(sats[1],'o-b')}</div>`);

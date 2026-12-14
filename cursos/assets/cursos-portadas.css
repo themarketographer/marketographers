@@ -17,19 +17,33 @@
 .t-slate  {--c1:#6F8397;--c2:#4B5E72;--c3:#2A3846;--fill:#4D5E70;--b1:rgba(123,132,154,.85);--b2:rgba(114,138,148,.8);--b3:rgba(52,63,81,.85);--b4:rgba(168,185,203,.5);--b5:rgba(58,83,136,.6);--gold:#D6E1EC;--gold-text:#D6E1EC;--ink-on-gold:#1A2530}
 .t-magenta{--c1:#D0488F;--c2:#A82F70;--c3:#6A1648;--fill:#A1366F;--b1:rgba(202,93,128,.85);--b2:rgba(198,82,166,.8);--b3:rgba(116,33,74,.85);--b4:rgba(234,138,185,.5);--b5:rgba(197,83,143,.6);--gold:#FFC4E1;--gold-text:#FFC4E1;--ink-on-gold:#4B0D31}
 
-/* ---------- Página del curso: fondo negro, toques del color de su portada ---------- */
+/* ---------- Página del curso ----------
+   Fondo negro o blanco (según el curso) y el color de la portada solo en
+   pocos puntos: manchas del hero, objeto, palabra resaltada, botón y bloque de precio.
+   Sin bordes, sin pastillas, sin sobretítulos. */
 body.tema{
   --cream:#0c0c0c;--cream-alt:#141414;--surface-2:#1b1b1b;--surface-3:#242424;--white:#181818;
-  --ink:#fff;--muted:#b3b3b3;
-  --border:color-mix(in srgb,var(--c1) 40%,transparent);
-  --line:rgba(255,255,255,.1);
-  --glass:rgba(255,255,255,.05);
-  --glass-b:color-mix(in srgb,var(--c1) 45%,transparent);
+  --ink:#fff;--muted:#b3b3b3;--line:rgba(255,255,255,.1);--glass:#181818;--glass-b:transparent;
+  --border:transparent;--acc:var(--gold);--btn:#fff;--btn-ink:#111;
   background:var(--cream);color:var(--ink);
 }
-.tema .ring{border-color:color-mix(in srgb,var(--c1) 55%,transparent)}
-.tema .ccard::before,.tema .price-card::before{border-color:color-mix(in srgb,var(--c1) 45%,transparent)}
+body.tema.claro{
+  --cream:#fff;--cream-alt:#f6f5f2;--surface-2:#f1f0ec;--surface-3:#e9e8e3;--white:#f6f5f2;
+  --ink:#14141a;--muted:#5b5b66;--line:rgba(0,0,0,.1);--glass:#f6f5f2;
+  --acc:var(--c2);--btn:var(--c2);--btn-ink:#fff;
+  --gold:var(--c2);--gold-text:var(--c2);
+}
+.tema .ring,.tema .ccard::before,.tema .price-card::before{display:none}
 .tema .bar{background:var(--c1)}
+.tema header .nav.is-scrolled{background:color-mix(in srgb,var(--cream) 80%,transparent)}
+.tema.claro header .nav{background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.08);box-shadow:0 8px 30px -14px rgba(0,0,0,.2)}
+.tema.claro header .nav.is-scrolled{background:rgba(255,255,255,.92)}
+.tema.claro .logo{color:var(--ink)}
+.tema.claro .nav-actions .btn-dark{background:var(--ink);color:#fff}
+.tema .sol-ico{display:none}
+.tema .sol-p span,.tema .sol-s span{display:block;font:600 12px/1 'Poppins',sans-serif;text-transform:none;letter-spacing:0;color:var(--acc);margin-bottom:4px}
+.tema .sol-p span{color:var(--muted)}
+.tema .pc2 .fix{color:var(--acc);background:none;border:0;padding:0}
 
 /* Manchas difuminadas */
 .blobs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
@@ -40,53 +54,60 @@ body.tema{
 .blobs i:nth-child(4){width:34%;aspect-ratio:1;right:10%;top:30%;background:radial-gradient(circle,var(--b4),transparent 68%)}
 .blobs i:nth-child(5){width:30%;aspect-ratio:1;left:6%;top:38%;background:radial-gradient(circle,var(--b5),transparent 68%)}
 
-/* ---------- Hero del curso: la portada hecha página ---------- */
-.tema .c-hero{background:var(--cream);padding:92px 0 96px}
-.tema .c-hero .blobs{opacity:.75}
+/* Hero */
+.tema .c-hero{background:var(--cream);padding:88px 0 92px}
+.tema .c-hero .blobs{opacity:.7}
+.tema.claro .c-hero .blobs{opacity:.28}
 .tema .c-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(to bottom,transparent,var(--cream));pointer-events:none;z-index:0}
-.tema .c-hero .eyebrow{
-  display:inline-block;font-family:'Poppins',system-ui,sans-serif;font-weight:600;font-size:12px;
-  text-transform:uppercase;letter-spacing:.2em;color:#fff;border:2px solid var(--c1);
-  border-radius:999px;padding:9px 18px;margin-bottom:18px;background:color-mix(in srgb,var(--c1) 25%,transparent);
-}
-.tema .c-hero h1{line-height:1.02;font-size:clamp(38px,5.6vw,68px);color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.18)}
-.tema .c-hero h1 mark{background:none;color:var(--gold);padding:0}
-.tema .c-hero .lead{color:rgba(255,255,255,.88)}
-.tema .btn-gold{background:#fff;color:#111;box-shadow:0 14px 34px -10px rgba(0,0,0,.45)}
-.tema .btn-gold:hover{background:var(--gold)}
-.tema .btn-outline{border-color:var(--c1);color:#fff}
-.tema .btn-outline:hover{background:rgba(255,255,255,.14)}
-.tema .btn-dark{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2)}
-.tema .pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#fff}
-.tema .pill-ok{background:var(--c1);color:#fff;border-color:var(--c1)}
+.tema .c-hero .eyebrow{display:block;font:500 16px/1.4 'Poppins',system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--acc);border:0;padding:0;background:none;margin:0 0 14px}
+.tema .c-hero h1{font-size:clamp(38px,5.6vw,66px);line-height:1.04;color:var(--ink)}
+.tema .c-hero h1 mark{background:none;color:var(--acc);padding:0}
+.tema .c-hero .lead{color:var(--muted)}
+.tema .btn-gold{background:var(--btn);color:var(--btn-ink);box-shadow:none}
+.tema .btn-gold:hover{filter:brightness(1.08)}
+.tema .btn-outline{border:0;color:var(--ink);background:none;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.tema .btn-outline:hover{background:none;text-decoration-thickness:2px}
+.tema .btn-dark{border:0}
+/* Datos del curso: una línea de texto, sin pastillas */
+.tema .facts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+.tema .facts .pill{background:none;border:0;padding:0;border-radius:0;color:var(--muted);font-size:14px;font-weight:500}
+.tema .facts .pill+.pill::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--acc);margin-right:18px;vertical-align:middle}
+.tema .facts .pill-ok{color:var(--acc);font-weight:600}
 
-/* Escenario con los objetos flotando */
+/* Objetos flotando */
 .stage{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin-inline:auto}
-.stage .obj{position:absolute;height:auto;filter:drop-shadow(0 26px 34px rgba(0,0,0,.38));animation:flota 7s ease-in-out infinite;will-change:transform}
+.stage .obj{position:absolute;height:auto;filter:drop-shadow(0 26px 34px rgba(0,0,0,.35));animation:flota 7s ease-in-out infinite;will-change:transform}
 .stage .o-main{width:74%;left:13%;top:12%;--r:-6deg;z-index:2}
 .stage .o-a{width:34%;left:-2%;top:62%;--r:-14deg;animation-delay:-2.3s;animation-duration:8.5s;z-index:3}
 .stage .o-b{width:30%;right:-1%;top:2%;--r:12deg;animation-delay:-4.1s;animation-duration:9s;z-index:1}
 @keyframes flota{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-16px) rotate(calc(var(--r,0deg) + 2.5deg))}}
-.stage::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 66%);filter:blur(30px)}
+.stage::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,var(--b4),transparent 66%);filter:blur(30px);opacity:.8}
 
-/* ---------- Secciones ---------- */
-.tema .prob .wl{color:#fff}
-.tema .prob .wl em,.tema .prob .wl mark{color:var(--gold)}
-.tema .pc2{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--c1)}
-.tema .pc2 .n{color:var(--gold)}
-.tema .vs .before{background:var(--white);border:1px solid var(--line)}
-.tema .vs .after{background:var(--white);border:1px solid var(--c1);box-shadow:0 0 60px -20px var(--c1)}
+/* Secciones: sin sobretítulos, sin bordes */
+.tema section:not(.c-hero) .eyebrow{display:none}
+.tema .prob .wl{color:var(--ink)}
 .tema .bg-alt{background:var(--cream-alt)}
-.tema .card-glass{background:var(--white);border:1px solid var(--line)}
-.tema .pq .chk{background:var(--c1);color:#fff;border:none}
-.tema .mod summary .n{color:var(--gold)}
-.tema .price-card{background:var(--white);border:1px solid var(--c1);box-shadow:0 40px 100px -40px var(--c1)}
-.tema .price-card::after{content:"";position:absolute;width:70%;aspect-ratio:1;right:-25%;top:-35%;border-radius:50%;background:radial-gradient(circle,var(--b1),transparent 68%);filter:blur(60px);pointer-events:none}
-.tema .price-card>*{position:relative;z-index:1}
-.tema .price-card .upsell{background:rgba(255,255,255,.04);border:1px solid var(--line)}
-.tema .final{background:linear-gradient(180deg,var(--cream),color-mix(in srgb,var(--c3) 70%,#0c0c0c))}
-.tema .sticky-buy{background:rgba(12,12,12,.9);border-top:1px solid var(--c1)}
+.tema .card-glass,.tema .pc2,.tema .vs>div{background:var(--white);border:0;box-shadow:none;border-radius:18px}
+.tema.claro .card-glass,.tema.claro .pc2,.tema.claro .vs>div{background:var(--cream-alt)}
+.tema.claro .bg-alt{background:#fff}
+.tema.claro .bg-alt .card-glass{background:var(--cream-alt)}
+.tema .fx-tilt,.tema .fx-tilt:hover{transform:none!important}
+.tema .fx-tilt::after{display:none}
+.tema .pc2 .n{color:var(--acc)}
+.tema .vs .after{background:color-mix(in srgb,var(--c1) 16%,var(--white))}
+.tema .pq .chk{background:none;border:0;color:var(--acc);font-weight:700}
+.tema .mod summary .n{color:var(--muted);background:none}
+.tema .price-card{background:var(--c2);color:#fff;border:0;border-radius:22px;box-shadow:none}
+.tema .price-card h2,.tema .price-card .now,.tema .price-card .cur,.tema .price-card .inc li,.tema .price-card .small,.tema .price-card p{color:#fff}
+.tema .price-card .btn-gold{background:#fff;color:var(--c3)}
+.tema .price-card .upsell{background:rgba(0,0,0,.2);border:0}
+.tema .price-card .pill,.tema .price-card .pill-ok{background:none;border:0;padding:0;color:rgba(255,255,255,.85);font-weight:500}
+.tema .price-card .btn-dark{background:rgba(255,255,255,.16);color:#fff}
+.tema .final{background:var(--cream)}
+.tema.claro .final .btn-gold{background:var(--c2)}
+.tema .sticky-buy{background:var(--cream);border-top:1px solid var(--line);color:var(--ink)}
 .tema footer{border-top:1px solid var(--line)}
+.tema.claro footer,.tema.claro footer a,.tema.claro footer .mark{color:var(--ink)}
 
 /* ---------- Landing de cursos ---------- */
 .hub-page .hub-hero{background:var(--cream)}
@@ -105,13 +126,19 @@ body.tema{
 .hub-hero .hub-objs .h3{width:clamp(70px,9vw,140px);left:9%;bottom:8%;--r:8deg;animation-delay:-4s}
 .hub-hero .hub-objs .h4{width:clamp(80px,10vw,160px);right:8%;bottom:6%;--r:-8deg;animation-delay:-5.5s}
 @media(max-width:900px){.hub-hero .hub-objs{opacity:.4}}
-.hub-page .hub-hero .eyebrow{display:inline-block;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:999px;padding:9px 18px}
+.hub-page .hub-hero .eyebrow{display:block;font:500 16px/1.4 'Poppins',system-ui,sans-serif;text-transform:none;letter-spacing:0;color:#ddd;border:0;padding:0;margin-bottom:14px}
+.hub-page .hub-hero .ring,.hub-page .ccard::before{display:none}
+.hub-page .cat h2::before{display:none}
+.hub-page .cat-nav .btn{border:0}
+.hub-page .ccard .pill-ok{display:none}
+.hub-page .bpill{display:none}
+.hub-page .ccard{border:0}
 .hub-page .hub-hero h1 mark{background:none;color:#fddc5b}
 .hub-page .btn-dark{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
 
 /* Tarjeta = la portada del curso */
-.ccard{border:1px solid color-mix(in srgb,var(--gold,#fff) 22%,transparent);background:linear-gradient(170deg,color-mix(in srgb,var(--c2) 30%,#141414),color-mix(in srgb,var(--c3) 60%,#0f0f0f))}
-.ccard:hover{border-color:var(--gold)}
+.ccard{border:0;background:#181818}
+.ccard:hover{transform:translateY(-4px)}
 .ccard::before{border-color:color-mix(in srgb,var(--gold) 28%,transparent)}
 .board{position:relative;aspect-ratio:16/11;overflow:hidden;isolation:isolate;
   background:linear-gradient(172deg,var(--c1) 0%,var(--c2) 55%,var(--c3) 100%)}

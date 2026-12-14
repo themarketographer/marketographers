@@ -51,12 +51,28 @@ function arte(slug) {
   return `<div class="arte" aria-hidden="true"><img class="a1" src="${O}${main}.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><img class="a2" src="${O}${sec}.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div>`;
 }
 function estructura(html, slug) {
-  html = html.replace(/<div class="arte"[^>]*>(?:<img[^>]*>)+<\/div>/g, '');
-  // "5 módulos · 25 clases" pasa a cifras que cuentan
+  html = html.replace(/<div class="arte"[^>]*>(?:<img[^>]*>)+<\/div>/g, '')
+    .replace(/<div class="cabeza">(<h2[^>]*>[\s\S]*?<\/h2>)<aside class="lado">[\s\S]*?<\/aside><\/div>/g, '$1')
+    .replace(/<div class="cta-fila">[\s\S]*?<\/div>/g, '')
+    .replace(/<span class="prueba">[\s\S]*?<\/span><\/span>(?=<\/div>)/g, '')
+    .replace(/<figure class="producto">[\s\S]*?<\/figure>/g, '')
+    .replace(/<div class="prueba">[\s\S]*?<\/div>/g, '');
+  const btn = (html.match(/<a class="btn btn-gold btn-buy"[^>]*data-checkout="curso"[^>]*>[^<]*<\/a>/) || [''])[0];
+  const precio = (html.match(/<span class="now">([^<]+)<\/span>/) || [])[1] || '';
+  const foto = (html.match(/<img src="(https:\/\/res\.cloudinary\.com[^"]*pablo-villarroel[^"]*)"/) || [])[1] || '';
+  const [, main, [otro]] = tema(slug);
+  const selloDe = (o) => `<img class="sello" src="${O}${o}.webp" alt="" width="640" height="640" loading="lazy" decoding="async">`;
+  const _x = `<img class="sello" src="${O}${main}.webp" alt="" width="640" height="640" loading="lazy" decoding="async">`;
+  // Autoridad junto al botón del héroe: datos que ya están en la sección "Quién enseña"
+  if (foto && /Estudio Graphica/.test(html)) {
+    const av = foto.replace(/w_\d+/, 'w_96');
+    const prueba = `<div class="prueba"><img src="${av}" alt="" width="44" height="44" decoding="async"><span><strong>Pablo Villarroel</strong></span><span><b>+<i data-count="400">400</i></b> clientes en Estudio Graphica</span><span><b>+<i data-count="500">500</i></b> fotógrafos de 17 países</span></div>`;
+    html = html.replace(/(<div class="facts">[\s\S]*?<\/div>)/, `$1${prueba}`);
+  }
   html = html.replace(/<span class="pill">(\d+) (módulos?) · (\d+) (clases?)<\/span>/,
     '<span class="stat"><b data-count="$1">$1</b> $2</span><span class="stat"><b data-count="$3">$3</b> $4</span>');
   html = html.replace(/<section\b([^>]*)>([\s\S]*?)<\/section>/g, (m, attrs, inner) => {
-    let cls = '', conArte = false;
+    let cls = '', conArte = false, lado = '', cta = false;
     if (/class="[^"]*c-hero/.test(attrs)) return m;
     if (/class="[^"]*\bprob\b/.test(attrs)) { cls = 'grain prob-band'; conArte = true; }
     else if (/class="[^"]*\bfinal\b/.test(attrs)) { cls = 'inv grain'; conArte = true; }
@@ -64,16 +80,29 @@ function estructura(html, slug) {
       cls = 'story-band';
       inner = inner.replace(/(<div class="wrap-article story">\s*)<p>([^<]{20,260})<\/p>/, (x, a, t) => x.includes('data-wl') ? x : `${a}<p data-wl="${esc(t)}">${t}</p>`);
     }
-    else if (/class="[^"]*\bgrid-2\b/.test(inner)) cls = 'inv grain split paraquien';
+    else if (/class="[^"]*\bgrid-2\b/.test(inner)) { cls = 'inv grain split paraquien'; lado = selloDe(main); }
     else if (inner.includes('class="mods"')) cls = 'programa';
-    else if (/class="[^"]*\blogros\b/.test(inner)) cls = 'split resultados';
+    else if (/class="[^"]*\blogros\b/.test(inner)) { cls = 'split resultados'; lado = selloDe(otro); cta = true; }
     else if (inner.includes('sol-grid')) cls = 'soluciones';
+    else if (/class="[^"]*\bfaq\b/.test(inner)) { cls = 'split faq-b'; lado = btn ? `<p class="lado-t">${precio} USD, pago único</p>${btn}` : ''; }
+    else if (/id="precio"/.test(attrs) && tieneImg(slug)) {
+      inner = inner.replace(/(<div class="wrap">)/, `$1<figure class="producto"><img src="${P}${slug}.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"></figure>`);
+      cls = 'precio';
+    }
     if (!cls) return m;
-    const a2 = addClass(attrs, cls);
-    let out = `<section${a2}>${inner}</section>`;
+    if (lado) inner = inner.replace(/(<h2[^>]*>[\s\S]*?<\/h2>)/, `<div class="cabeza">$1<aside class="lado">${lado}</aside></div>`);
+    if (cta && btn) inner = inner.replace(/<\/div>\s*$/, `<div class="cta-fila">${btn}<span>${precio} USD, pago único</span></div></div>`);
+    let out = `<section${addClass(attrs, cls)}>${inner}</section>`;
     if (conArte) out = out.replace(/(<section[^>]*>)(?!<div class="arte")/, `$1${arte(slug)}`);
     return out;
   });
+  // Primero lo que vas a tener, después el temario
+  const sec = (c) => html.match(new RegExp(`<section[^>]*class="[^"]*\\b${c}\\b[^"]*"[^>]*>[\\s\\S]*?<\\/section>`));
+  const pg = sec('programa'), rs = sec('resultados');
+  if (pg && rs && pg.index < rs.index) {
+    const tmp = '\u0000R\u0000';
+    html = html.replace(rs[0], tmp).replace(pg[0], rs[0] + '\n' + pg[0]).replace(tmp, '');
+  }
   if (!html.includes('id="cursos-fx"')) html = html.replace('</body>', FX + '</body>');
   return html;
 }

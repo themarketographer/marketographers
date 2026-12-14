@@ -35,6 +35,49 @@ function go(){if(!raf)raf=requestAnimationFrame(loop)}
 f.addEventListener('pointermove',function(e){var r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ty=x*7;tx=-y*5;f.style.setProperty('--sx',(x+.5)*100+'%');go()});
 f.addEventListener('pointerleave',function(){tx=0;ty=0;go()})})()</script>`;
 
+
+// ---- Estructura: ritmo de secciones, cifras vivas, frase que se enciende, objetos como arte ----
+const FX = '<script src="/cursos/assets/cursos-fx.js" defer id="cursos-fx"></script>';
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+function addClass(attrs, c) {
+  const m = attrs.match(/class="([^"]*)"/);
+  if (!m) return `${attrs} class="${c}"`;
+  const have = m[1].split(/\s+/);
+  const nuevos = c.split(' ').filter((x) => !have.includes(x));
+  return nuevos.length ? attrs.replace(m[0], `class="${m[1]} ${nuevos.join(' ')}"`) : attrs;
+}
+function arte(slug) {
+  const [, main, [sec]] = tema(slug);
+  return `<div class="arte" aria-hidden="true"><img class="a1" src="${O}${main}.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><img class="a2" src="${O}${sec}.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div>`;
+}
+function estructura(html, slug) {
+  html = html.replace(/<div class="arte"[^>]*>(?:<img[^>]*>)+<\/div>/g, '');
+  // "5 módulos · 25 clases" pasa a cifras que cuentan
+  html = html.replace(/<span class="pill">(\d+) (módulos?) · (\d+) (clases?)<\/span>/,
+    '<span class="stat"><b data-count="$1">$1</b> $2</span><span class="stat"><b data-count="$3">$3</b> $4</span>');
+  html = html.replace(/<section\b([^>]*)>([\s\S]*?)<\/section>/g, (m, attrs, inner) => {
+    let cls = '', conArte = false;
+    if (/class="[^"]*c-hero/.test(attrs)) return m;
+    if (/class="[^"]*\bprob\b/.test(attrs)) { cls = 'grain prob-band'; conArte = true; }
+    else if (/class="[^"]*\bfinal\b/.test(attrs)) { cls = 'inv grain'; conArte = true; }
+    else if (inner.includes('wrap-article story')) {
+      cls = 'story-band';
+      inner = inner.replace(/(<div class="wrap-article story">\s*)<p>([^<]{20,260})<\/p>/, (x, a, t) => x.includes('data-wl') ? x : `${a}<p data-wl="${esc(t)}">${t}</p>`);
+    }
+    else if (/class="[^"]*\bgrid-2\b/.test(inner)) cls = 'inv grain split paraquien';
+    else if (inner.includes('class="mods"')) cls = 'programa';
+    else if (/class="[^"]*\blogros\b/.test(inner)) cls = 'split resultados';
+    else if (inner.includes('sol-grid')) cls = 'soluciones';
+    if (!cls) return m;
+    const a2 = addClass(attrs, cls);
+    let out = `<section${a2}>${inner}</section>`;
+    if (conArte) out = out.replace(/(<section[^>]*>)(?!<div class="arte")/, `$1${arte(slug)}`);
+    return out;
+  });
+  if (!html.includes('id="cursos-fx"')) html = html.replace('</body>', FX + '</body>');
+  return html;
+}
+
 function base(html) {
   html = html.replace(/<span class="blobs"[^>]*>(<i><\/i>)+<\/span>/g, '').replace(/<div class="hub-blobs"[^>]*>(<i><\/i>)+<\/div>/g, '');
   if (!html.includes('cursos-portadas.css'))
@@ -57,7 +100,7 @@ function curso(html, slug, nombre) {
     html = html.replace(/<div class="fade-in d2"><div class="cv[^"]*">[\s\S]*?<\/div><\/div>/, fig);
   }
   if (!html.includes('id="portada-js"')) html = html.replace('</body>', TILT + '</body>');
-  return html;
+  return estructura(html, slug);
 }
 function hub(html, data) {
   html = base(html);
@@ -75,6 +118,7 @@ function hub(html, data) {
         : `<div class="cover"></div>`;
       return `<a class="ccard card-glass ${t}"${pre}data-curso="${slug}">${cover}${body}`;
     });
+  if (!html.includes('id="cursos-fx"')) html = html.replace('</body>', FX + '</body>');
   return html;
 }
 function escribir(rel, contenido) {

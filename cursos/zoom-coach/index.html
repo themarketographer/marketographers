@@ -54,20 +54,20 @@
       <div class="hero-cta"><a class="btn btn-gold btn-buy" href="https://nas.com/checkout-global?communityId=651b8edf31cdf8bd41bbf336&amp;communityCode=MARKETOGRAPHERS__2&amp;sourceInfoType=challenge&amp;sourceInfoOrigin=6ac669450256ef9779da8a13&amp;tierId=690025802c8123e0f9b762ee" target="_blank" rel="noopener" data-checkout="curso">Quiero el curso · $34</a><a class="btn btn-outline" href="#programa">Ver el programa</a></div>
       <div class="facts">
         <span class="pill pill-ok">Disponible ya</span>
-        <span class="pill">4 módulos · 16 clases</span>
+        <span class="stat"><b data-count="4">4</b> módulos</span><span class="stat"><b data-count="16">16</b> clases</span>
         <span class="pill">Acceso de por vida</span>
       </div>
     </div>
     <div class="fade-in portada-wrap"><figure class="portada"><img src="/cursos/assets/portadas/zoom-coach.webp" width="1920" height="1080" alt="Portada del curso Zoom Coach" fetchpriority="high"></figure></div>
   </div>
 </section>
-<section class="bg-alt">
+<section class="bg-alt story-band">
   <div class="wrap-article story">
-<p>Si cobras por enseñar o asesorar online, tu cliente pasa una hora mirando tu cara y escuchando tu micrófono. El curso arregla las dos cosas con lo que ya tienes en casa o con poca plata.</p>
+<p data-wl="Si cobras por enseñar o asesorar online, tu cliente pasa una hora mirando tu cara y escuchando tu micrófono. El curso arregla las dos cosas con lo que ya tienes en casa o con poca plata.">Si cobras por enseñar o asesorar online, tu cliente pasa una hora mirando tu cara y escuchando tu micrófono. El curso arregla las dos cosas con lo que ya tienes en casa o con poca plata.</p>
 <p>También vemos lo que casi nadie configura en Zoom, como la grabación en la nube, la transcripción, las salas y las diapositivas de fondo. Es el mismo set que uso para dar clases dos veces por semana a fotógrafos de 17 países.</p>
   </div>
 </section>
-<section>
+<section class="inv grain split paraquien">
   <div class="wrap">
     <p class="eyebrow center">Para quién es</p>
     <h2 class="center">Este curso es para ti si…</h2>
@@ -77,7 +77,7 @@
 <div class="card-glass pq"><span class="chk">✓</span><p>Quieres grabar tus sesiones y convertirlas en cursos.</p></div></div>
   </div>
 </section>
-<section class="bg-alt" id="programa">
+<section class="bg-alt programa" id="programa">
   <div class="wrap-article">
     <p class="eyebrow center">Programa</p>
     <h2 class="center">Lo que vas a ver, clase por clase</h2>
@@ -97,7 +97,7 @@
     
   </div>
 </section>
-<section>
+<section class="split resultados">
   <div class="wrap">
     <p class="eyebrow center">Al terminar</p>
     <h2 class="center">Qué vas a tener hecho</h2>
@@ -137,7 +137,7 @@
     <details class="faq"><summary>¿Tengo que comprar equipo caro?</summary><p>Cada lección tiene tres opciones: una gratis con lo que ya tienes en casa, una barata y una pro.</p></details><details class="faq"><summary>¿Sirve para Google Meet o Teams?</summary><p>El set y las diapositivas sirven igual. La configuración detallada es de Zoom.</p></details><details class="faq"><summary>¿Cómo accedo después de pagar?</summary><p>El pago se hace en Nas.io, la plataforma de mi comunidad. Creas tu cuenta gratis con tu correo y el curso aparece en tu panel.</p></details><details class="faq"><summary>¿Qué medios de pago aceptan?</summary><p>Tarjeta de crédito o débito. En algunos países Nas.io también acepta transferencia bancaria.</p></details>
   </div>
 </section>
-<section class="final">
+<section class="final inv grain"><div class="arte" aria-hidden="true"><img class="a1" src="/cursos/assets/objetos/laptop.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><img class="a2" src="/cursos/assets/objetos/megafono.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
   <div class="wrap center">
     <h2>Pago único de $34</h2>
     <p class="lead">El curso queda en tu cuenta de Nas.io para siempre.</p>
@@ -156,5 +156,5 @@
 var rx=0,ry=0,tx=0,ty=0,raf=0;function loop(){rx+=(tx-rx)*.12;ry+=(ty-ry)*.12;f.style.setProperty('--rx',rx.toFixed(2)+'deg');f.style.setProperty('--ry',ry.toFixed(2)+'deg');raf=(Math.abs(tx-rx)>.01||Math.abs(ty-ry)>.01)?requestAnimationFrame(loop):0}
 function go(){if(!raf)raf=requestAnimationFrame(loop)}
 f.addEventListener('pointermove',function(e){var r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ty=x*7;tx=-y*5;f.style.setProperty('--sx',(x+.5)*100+'%');go()});
-f.addEventListener('pointerleave',function(){tx=0;ty=0;go()})})()</script></body>
+f.addEventListener('pointerleave',function(){tx=0;ty=0;go()})})()</script><script src="/cursos/assets/cursos-fx.js" defer id="cursos-fx"></script></body>
 </html>

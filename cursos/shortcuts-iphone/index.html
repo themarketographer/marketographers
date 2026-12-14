@@ -54,20 +54,20 @@
       <div class="hero-cta"><a class="btn btn-gold btn-buy" href="https://nas.com/checkout-global?communityId=651b8edf31cdf8bd41bbf336&amp;communityCode=MARKETOGRAPHERS__2&amp;sourceInfoType=challenge&amp;sourceInfoOrigin=6ac669880256ef9779da9299&amp;tierId=690025802c8123e0f9b762ee" target="_blank" rel="noopener" data-checkout="curso">Quiero el curso · $19</a><a class="btn btn-outline" href="#programa">Ver el programa</a></div>
       <div class="facts">
         <span class="pill pill-ok">Disponible ya</span>
-        <span class="pill">4 módulos · 14 clases</span>
+        <span class="stat"><b data-count="4">4</b> módulos</span><span class="stat"><b data-count="14">14</b> clases</span>
         <span class="pill">Acceso de por vida</span>
       </div>
     </div>
     <div class="fade-in portada-wrap"><figure class="portada"><img src="/cursos/assets/portadas/shortcuts-iphone.webp" width="1920" height="1080" alt="Portada del curso Shortcuts de iPhone" fetchpriority="high"></figure></div>
   </div>
 </section>
-<section class="bg-alt">
+<section class="bg-alt story-band">
   <div class="wrap-article story">
-<p>La app Atajos viene en todos los iPhone y casi nadie la usa. Con ella el teléfono hace cosas solo, como mandar un mensaje a cierta hora, avisarte algo cuando llegas a un lugar o pasar información de una app a otra.</p>
+<p data-wl="La app Atajos viene en todos los iPhone y casi nadie la usa. Con ella el teléfono hace cosas solo, como mandar un mensaje a cierta hora, avisarte algo cuando llegas a un lugar o pasar información de una app a otra.">La app Atajos viene en todos los iPhone y casi nadie la usa. Con ella el teléfono hace cosas solo, como mandar un mensaje a cierta hora, avisarte algo cuando llegas a un lugar o pasar información de una app a otra.</p>
 <p>Yo tengo un atajo que toma el correo de Zoom de cada clase y manda el link al grupo de WhatsApp de mis alumnos. Lo armé una vez y desde entonces no lo toco. En el curso armas los tuyos y te llevas los míos para instalar.</p>
   </div>
 </section>
-<section>
+<section class="inv grain split paraquien">
   <div class="wrap">
     <p class="eyebrow center">Para quién es</p>
     <h2 class="center">Este curso es para ti si…</h2>
@@ -77,7 +77,7 @@
 <div class="card-glass pq"><span class="chk">✓</span><p>Nunca abriste la app Atajos o la abriste y la cerraste asustado.</p></div></div>
   </div>
 </section>
-<section class="bg-alt" id="programa">
+<section class="bg-alt programa" id="programa">
   <div class="wrap-article">
     <p class="eyebrow center">Programa</p>
     <h2 class="center">Lo que vas a ver, clase por clase</h2>
@@ -97,7 +97,7 @@
     
   </div>
 </section>
-<section>
+<section class="split resultados">
   <div class="wrap">
     <p class="eyebrow center">Al terminar</p>
     <h2 class="center">Qué vas a tener hecho</h2>
@@ -137,7 +137,7 @@
     <details class="faq"><summary>¿Necesito saber programar?</summary><p>Atajos funciona con bloques que se arrastran: eliges una acción, la sueltas en su lugar y listo.</p></details><details class="faq"><summary>¿Qué iPhone necesito?</summary><p>Cualquiera con iOS 17 o superior.</p></details><details class="faq"><summary>¿Cómo accedo después de pagar?</summary><p>El pago se hace en Nas.io, la plataforma de mi comunidad. Creas tu cuenta gratis con tu correo y el curso aparece en tu panel.</p></details><details class="faq"><summary>¿Qué medios de pago aceptan?</summary><p>Tarjeta de crédito o débito. En algunos países Nas.io también acepta transferencia bancaria.</p></details>
   </div>
 </section>
-<section class="final">
+<section class="final inv grain"><div class="arte" aria-hidden="true"><img class="a1" src="/cursos/assets/objetos/celular.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><img class="a2" src="/cursos/assets/objetos/engranajes.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
   <div class="wrap center">
     <h2>Pago único de $19</h2>
     <p class="lead">El curso queda en tu cuenta de Nas.io para siempre.</p>
@@ -156,5 +156,5 @@
 var rx=0,ry=0,tx=0,ty=0,raf=0;function loop(){rx+=(tx-rx)*.12;ry+=(ty-ry)*.12;f.style.setProperty('--rx',rx.toFixed(2)+'deg');f.style.setProperty('--ry',ry.toFixed(2)+'deg');raf=(Math.abs(tx-rx)>.01||Math.abs(ty-ry)>.01)?requestAnimationFrame(loop):0}
 function go(){if(!raf)raf=requestAnimationFrame(loop)}
 f.addEventListener('pointermove',function(e){var r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ty=x*7;tx=-y*5;f.style.setProperty('--sx',(x+.5)*100+'%');go()});
-f.addEventListener('pointerleave',function(){tx=0;ty=0;go()})})()</script></body>
+f.addEventListener('pointerleave',function(){tx=0;ty=0;go()})})()</script><script src="/cursos/assets/cursos-fx.js" defer id="cursos-fx"></script></body>
 </html>

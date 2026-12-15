@@ -35,9 +35,12 @@ const nav = (links, cta, ctaAttrs = '', tone = '') => `<header class="nav ${tone
 const footer = `<footer class="ft"><div class="w"><a class="mark" href="/">the marketo<i>g</i>raphers</a><span>© 2026 The Marketographers · <a href="/privacidad/">Privacidad</a></span></div></footer>`;
 const wa = `<a class="wa" href="${WA}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.500l1.700-5.100A8.400 8.400 0 1 1 21 11.500Z"/></svg></a>`;
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const camSlab = (extra = '') => `<div class="slab vf" role="button" tabindex="0" aria-label="Tocar para sacar una foto" ${extra}>
-  <div class="fig"><img src="/assets/nueva/xt5-senala.webp" width="537" height="1500" alt="Pablo Villarroel con una cámara Fujifilm X-T5 en lugar de cabeza, señalando al lector" fetchpriority="high"><span class="lens" aria-hidden="true"></span></div>
-  <span class="ro mono" aria-hidden="true">Fotos <b>00</b> / 36</span></div>`;
+const camSlab = () => `<button type="button" class="cam3" aria-label="Tocar para sacar una foto">
+  <span class="ro" aria-hidden="true">Fotos <b>00</b> / 36</span><span class="hint" aria-hidden="true">Toca para disparar</span>
+  <span class="fig"><img src="/assets/nueva/xt5-senala.webp" width="537" height="1500" alt="Pablo Villarroel con una cámara Fujifilm X-T5 en lugar de cabeza, señalando al lector" fetchpriority="high"><span class="lens" aria-hidden="true"></span></span></button>`;
+const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const rail = (cards, { cols = 3, grid = true } = {}) => `<div class="railw" data-rail><div class="rail${grid ? ' grid' : ''}" style="--cols:${cols}">${cards}</div><div class="rctl"><span class="bar"><i></i></span><button class="prev" type="button" aria-label="Anterior">${chev}</button><button class="next" type="button" aria-label="Siguiente">${chev}</button></div></div>`;
 const script = '<script src="/assets/nueva/nueva.js" defer></script>';
 const sp = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean);
 
@@ -60,90 +63,7 @@ function home() {
     ['“No sé nada de marketing”', 'Mejor. Nadie te enseñó malas mañas todavía. Empezamos desde cero, con un paso a paso con orden, y la primera tarea la haces hoy.'],
   ];
 
-  const html = `<!DOCTYPE html>
-<html lang="es">
-${headOf(src)}<body>
-${nav([['#problema', 'El problema'], ['#incluye', 'Qué incluye'], ['#casos', 'Casos'], ['#planes', 'Precio'], ['#faq', 'Preguntas']], ['#planes', 'Entrar'], 'data-mid="1"', 'on-paper')}
-<main>
-<section class="band paper grain hero" id="inicio"><div class="w">
-  <div>
-    <h1 class="d d-xl">Tu cliente ideal ya eligió. <mark>Eligió al fotógrafo que sí sabe venderse.</mark></h1>
-    <p class="lead">Dale 90 segundos al video. Si no te interesa, no perdiste nada. Si te interesa, te espero más abajo.</p>
-    <div class="acts"><a class="btn lg halo" href="#planes" data-mid="1">Ya estoy listo para entrar <span class="ar">→</span></a><a class="btn lg ghost" href="#video">Ver el video</a></div>
-    <div class="facts"><div><strong data-count="500" data-pre="+">+500</strong><span>fotógrafos adentro</span></div><div><strong data-count="17">17</strong><span>países</span></div><div><strong>2 x semana</strong><span>clases en vivo por Zoom</span></div></div>
-  </div>
-  ${camSlab()}
-</div></section>
-
-<section class="band ink grain" id="video"><div class="w">
-  <h2 class="d d-m rv">Tu PDF con precios sigue en “leído”. ¿Quieres saber por qué?</h2>
-  <div class="vid vf rv"><button type="button" data-yt="FE5oEd88x98" aria-label="Reproducir el video de Pablo"><img src="${THUMB}" alt="Pablo Villarroel frente a la cámara" width="1400" height="788" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.500z"/></svg></span></button></div>
-  <p class="cap">Con sonido. Sí, digo groserías.</p>
-</div></section>
-
-<section class="band yel grain" id="escenas"><div class="w">
-  <h2 class="d d-l rv" style="max-width:15ch">Si una de estas escenas te suena, <mark>tu problema se llama ventas.</mark></h2>
-  <div class="scenes">
-    <article class="sc rv" style="--i:0"><time>Viernes, 10:47 pm</time><div class="bub"><p>Hola, ¿cuánto cobras por una sesión?</p><p class="me">¿$50?</p><p>Uy, otro me cobra $30</p><p class="me">Te la dejo en $35</p><p class="sys">Visto 10:52 pm</p></div><h3>Negociaste contra ti</h3><p class="t">Pusiste el precio mirando al vecino y lo bajaste antes de que te lo pidieran.</p></article>
-    <article class="sc rv" style="--i:1"><time>Domingo, 8:15 pm</time><div class="big">2.300</div><div class="bub"><p class="sys">me gusta · 0 consultas</p></div><h3>El reel que se hizo viral</h3><p class="t">Los likes se sienten como aplausos, y los aplausos no pagan el alquiler.</p></article>
-    <article class="sc rv" style="--i:2"><time>Lunes, 9:02 am</time><div class="bub"><p>Semana 1: Boda de la prima</p><p>Semana 2: Libre</p><p>Semana 3: Libre</p><p>Semana 4: ¿Alguna recomendación?</p></div><h3>Cada mes es una ruleta</h3><p class="t">Vives del boca a boca, y el boca a boca no responde mensajes.</p></article>
-  </div>
-  <p class="lead" style="margin-top:34px">Las tres tienen arreglo, y el arreglo se enseña en clase, con tarea para ese mismo día.</p>
-</div></section>
-
-<section class="band ink grain" id="problema"><div class="w stat95">
-  <div class="big rv" data-count="95" data-suf="%">95%</div>
-  <div><h2 class="d d-l rv">de los fotógrafos fracasan en sus primeros 3 años</h2>
-  <p class="lead rv" style="margin-top:22px">Nadie les enseñó a vender, a posicionarse ni a crear una marca que atraiga clientes que paguen. Mientras tú editas hasta las 3am, otro está cerrando la venta que debía ser tuya.</p></div>
-</div></section>
-
-<section class="band paper grain" id="incluye"><div class="w">
-  <h2 class="d d-l rv" style="max-width:16ch">Todo lo que necesitas para <mark>vivir de tu arte</mark></h2>
-  <div class="rows">${incl.map((c, i) => `<article class="row rv" style="--i:${i % 3}" tabindex="0"><h3>${esc(c.t)}</h3><p>${esc(c.p)}</p><span class="ic">${icons[0]}</span></article>`).join('')}</div>
-  <div class="acts" style="margin-top:44px"><a class="btn lg dark" href="#planes" data-mid="1">Quiero entrar a la comunidad <span class="ar">→</span></a></div>
-</div></section>
-
-<section class="band ink grain about" id="pablo"><div class="w">
-  <div class="arch vf rv"><img src="${PAB}" alt="Pablo Villarroel" width="600" height="600" loading="lazy"></div>
-  <div><h2 class="d d-l rv">¿Quién te está hablando?</h2>
-  <p class="lead rv" style="margin-top:24px"><strong>Pablo Villarroel</strong>, @themarketographer. Lic. en Marketing y Publicidad, TEDx speaker, especialista en StorySelling y persuasión.</p>
-  <p class="lead rv" style="margin-top:14px">Lo único importante sobre mí es que no voy a dormir hasta que tú consigas dormir tranquilo. Por eso tengo esas ojeras.</p></div>
-</div></section>
-
-<section class="band paper grain" id="casos"><div class="w">
-  <h2 class="d d-l rv" style="max-width:15ch">Marketographers que ya <mark>la están rompiendo</mark></h2>
-  <div class="tes">${tes.map((t, i) => `<article class="tc rv" style="--i:${i % 3}"><div class="who"><img src="${t.img}" alt="${esc(t.n)}" width="48" height="48" loading="lazy"><div><strong>${esc(t.n)}</strong><span>${esc(t.t)}</span></div></div><q>${esc(t.q)}</q></article>`).join('')}</div>
-</div></section>
-
-<section class="band ink grain" id="dudas"><div class="w">
-  <h2 class="d d-l rv" style="max-width:17ch">Lo que ya te dijiste en la ducha, <mark>con su respuesta</mark></h2>
-  <div class="dudas">${dudas.map((d, i) => `<div class="dd rv" style="--i:${i % 2}"><q>${d[0]}</q><p>${d[1]}</p></div>`).join('')}</div>
-</div></section>
-
-<section class="band yel grain" id="planes"><div class="w price">
-  <div><h2 class="d d-l rv">Una sola decisión. <mark>La que te faltaba tomar.</mark></h2>
-  <p class="lead rv" style="margin-top:22px">Cuesta menos que una entrada al cine y tiene mejor función: llenar tu agenda.</p>
-  <div class="pimg vf rv" style="margin-top:30px;max-width:420px"><img src="${CLASE}" alt="Captura de una clase en vivo por Zoom con fotógrafos de la comunidad" width="1000" height="1000" loading="lazy"></div></div>
-  <div class="pcard rv"><p class="mono" style="opacity:.7">Precio de fundador</p>
-    <div style="display:flex;align-items:flex-end;gap:16px;margin-top:10px"><div class="num">$33<small>/mes</small></div><span class="old" style="margin-bottom:.6rem">$49</span></div>
-    <ul>${feat.map((f) => `<li><span><strong>${esc(f.t)}.</strong> ${esc(f.p)}</span></li>`).join('')}</ul>
-    <a class="btn lg" href="${MEMBRESIA}" target="_blank" rel="noopener" data-membresia="1">Quiero entrar a la comunidad <span class="ar">→</span></a>
-    <p class="fine">Menos de $1.10 al día. Cancela cuando quieras. También hay plan anual: $330 una vez al año, pagas 10 meses y recibes 2 gratis.</p></div>
-</div></section>
-
-<section class="band paper grain" id="faq"><div class="w faq">
-  <h2 class="d d-l rv" style="margin-bottom:40px">Preguntas frecuentes</h2>
-  ${faqs.map((f) => `<details class="rv"><summary>${esc(f.q)}</summary><div class="ans"><div><p>${esc(f.a)}</p></div></div></details>`).join('')}
-</div></section>
-
-<section class="band yel grain final"><div class="w">
-  <div><h2 class="d d-xl rv">¿Vas a seguir editando solito hasta las 3am o vas a <mark>aprender a venderte</mark>?</h2>
-  <div class="acts"><a class="btn lg dark" href="#planes" data-mid="1">Únete a la comunidad <span class="ar">→</span></a><a class="btn lg ghost" href="${WA}" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></div>
-  <p class="cap">+200 fotógrafos ya están adentro. ¿Y tú?</p></div>
-  <div class="cam rv"><img src="/assets/nueva/xt5-senala.webp" alt="" width="537" height="1500" loading="lazy"></div>
-</div></section>
-</main>
-${footer}
+  const tail = `${footer}
 ${wa}
 ${trk}
 <script>
@@ -160,7 +80,70 @@ ${trk}
   });
 })();
 </script>
-${script}
+${script}`;
+  const acc = (arr, name, open) => arr.map(([q, a], i) => `<details name="${name}"${open && i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><div class="ans">${a}</div></details>`).join('');
+  const html = `<!DOCTYPE html>
+<html lang="es">
+${headOf(src)}<body>
+${nav([['#escenas', 'El problema'], ['#incluye', 'Qué incluye'], ['#casos', 'Casos'], ['#planes', 'Precio'], ['#faq', 'Preguntas']], ['#planes', 'Entrar'], 'data-mid="1"')}
+<main>
+<section class="band ink hero" id="inicio"><div class="w">
+  <div class="txt">
+    <h1 class="d d-xl">Tu cliente ideal ya eligió. <mark>Eligió al fotógrafo que sí sabe venderse.</mark></h1>
+    <p class="lead">Mira el video de 90 segundos. Si no te sirve, no perdiste nada. Si te sirve, abajo está todo lo demás.</p>
+    <div class="acts"><a class="btn lg halo" href="#planes" data-mid="1">Ya estoy listo para entrar <span class="ar">→</span></a><a class="btn lg ghost" href="#video">Ver el video</a></div>
+    <div class="facts"><div><strong data-count="500" data-pre="+">+500</strong><span>fotógrafos adentro</span></div><div><strong data-count="17">17</strong><span>países</span></div><div><strong>2 por semana</strong><span>clases en vivo por Zoom</span></div></div>
+  </div>
+  ${camSlab()}
+</div></section>
+
+<section class="band paper" id="video"><div class="w split" style="align-items:center">
+  <div><h2 class="d d-l rv">Tu PDF con precios sigue en “leído”. ¿Quieres saber por qué?</h2><p class="cap rv">Con sonido. Sí, digo groserías.</p></div>
+  <div class="vid rv"><button type="button" data-yt="FE5oEd88x98" aria-label="Reproducir el video de Pablo"><img src="${THUMB}" alt="Pablo Villarroel frente a la cámara" width="1400" height="788" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.500z"/></svg></span></button></div>
+</div></section>
+
+<section class="band ink" id="escenas"><div class="w">
+  <h2 class="d d-l rv" style="max-width:20ch">Si una de estas escenas te suena, <mark>tu problema se llama ventas</mark></h2>
+  ${rail(`<article class="sc"><time>Viernes, 10:47 pm</time><div class="bub"><p>Hola, ¿cuánto cobras por una sesión?</p><p class="me">¿$50?</p><p>Uy, otro me cobra $30</p><p class="me">Te la dejo en $35</p><p class="sys">Visto 10:52 pm</p></div><h3>Negociaste contra ti</h3><p class="t">Pusiste el precio mirando al vecino y lo bajaste antes de que te lo pidieran.</p></article>
+    <article class="sc"><time>Domingo, 8:15 pm</time><div class="big">2.300</div><div class="bub"><p class="sys">me gusta · 0 consultas</p></div><h3>El reel que se hizo viral</h3><p class="t">Los likes se sienten como aplausos, y los aplausos no pagan el alquiler.</p></article>
+    <article class="sc"><time>Lunes, 9:02 am</time><div class="bub"><p>Semana 1: Boda de la prima</p><p>Semana 2: Libre</p><p>Semana 3: Libre</p><p>Semana 4: ¿Alguna recomendación?</p></div><h3>Cada mes es una ruleta</h3><p class="t">Vives del boca a boca, y el boca a boca no responde mensajes.</p></article>`)}
+  <div class="stat rv"><div class="big" data-count="95" data-suf="%">95%</div><div><h3>de los fotógrafos fracasan en sus primeros 3 años</h3><p>Nadie les enseñó a vender, a posicionarse ni a crear una marca que atraiga clientes que paguen. Las tres escenas de arriba tienen arreglo, y el arreglo se enseña en clase, con tarea para ese mismo día.</p></div></div>
+</div></section>
+
+<section class="band paper" id="incluye"><div class="w split">
+  <div class="stk"><h2 class="d d-l rv">Todo lo que necesitas para <mark>vivir de tu arte</mark></h2><div class="acts"><a class="btn lg dark" href="#planes" data-mid="1">Quiero entrar a la comunidad <span class="ar">→</span></a></div></div>
+  <div class="acc rv">${acc(incl.map((c) => [c.t, esc(c.p)]), 'incl', true)}</div>
+</div></section>
+
+<section class="band soft" id="casos"><div class="w">
+  <h2 class="d d-l rv" style="max-width:18ch">Marketographers que ya la están rompiendo</h2>
+  ${rail(tes.map((t) => `<article class="tc"><div class="who"><img src="${t.img}" alt="${esc(t.n)}" width="44" height="44" loading="lazy"><div><strong>${esc(t.n)}</strong><span>${esc(t.t)}</span></div></div><q>${esc(t.q)}</q></article>`).join(''), { grid: false })}
+  <div class="about rv"><img src="${PAB}" alt="Pablo Villarroel" width="120" height="120" loading="lazy"><div><h3>Pablo Villarroel, @themarketographer</h3><p>Lic. en Marketing y Publicidad, TEDx speaker, especialista en StorySelling y persuasión. No voy a dormir hasta que tú consigas dormir tranquilo. Por eso tengo estas ojeras.</p></div></div>
+</div></section>
+
+<section class="band ink" id="planes"><div class="w price">
+  <div><h2 class="d d-l rv">Una sola decisión. <mark>La que te faltaba tomar.</mark></h2>
+  <p class="lead rv" style="margin-top:14px">Cuesta menos que una entrada al cine y tiene mejor función: llenar tu agenda.</p>
+  <div class="pimg rv"><img src="${CLASE}" alt="Captura de una clase en vivo por Zoom con fotógrafos de la comunidad" width="1000" height="1000" loading="lazy"></div></div>
+  <div class="pcard rv"><p class="mono" style="opacity:.65">Precio de fundador</p>
+    <div style="display:flex;align-items:flex-end;gap:14px;margin-top:8px"><div class="num">$33<small>/mes</small></div><span class="old">$49</span></div>
+    <ul>${feat.map((f) => `<li><span><strong>${esc(f.t)}.</strong> ${esc(f.p)}</span></li>`).join('')}</ul>
+    <a class="btn lg halo" href="${MEMBRESIA}" target="_blank" rel="noopener" data-membresia="1">Quiero entrar a la comunidad <span class="ar">→</span></a>
+    <p class="fine">Menos de $1.10 al día. Cancela cuando quieras. También hay plan anual: $330 una vez al año, pagas 10 meses y recibes 2 gratis.</p></div>
+</div></section>
+
+<section class="band paper" id="faq"><div class="w split">
+  <div class="stk"><h2 class="d d-l rv">Lo que ya te dijiste en la ducha, con su respuesta</h2><p class="lead rv">Y si algo sigue sin cuadrar, me escribes.</p><div class="acts"><a class="btn ghost" href="${WA}" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></div></div>
+  <div class="acc rv"><h3 class="grp">Lo que te dices</h3>${acc(dudas.map(([q, a]) => [q, esc(a)]), 'faq', false)}<h3 class="grp">Preguntas frecuentes</h3>${acc(faqs.map((f) => [f.q, esc(f.a)]), 'faq', false)}</div>
+</div></section>
+
+<section class="band ink final"><div class="w">
+  <h2 class="d d-xl rv">¿Vas a seguir editando solito hasta las 3am o vas a <mark>aprender a venderte</mark>?</h2>
+  <div class="acts"><a class="btn lg halo" href="#planes" data-mid="1">Únete a la comunidad <span class="ar">→</span></a></div>
+  <p class="cap">+200 fotógrafos ya están adentro. ¿Y tú?</p>
+</div></section>
+</main>
+${tail}
 </body>
 </html>
 `;
@@ -184,7 +167,7 @@ function curso(c) {
   const src = fromMain(`cursos/${c.slug}/index.html`);
   const buy = (src.match(/<a [^>]*href="([^"]+)"[^>]*data-checkout="curso"/) || [])[1];
   if (!buy) throw new Error('sin enlace de compra: ' + c.slug);
-  const clara = CLAROS.has(c.slug), acc = ACC[c.slug] || '#fddc5b', tone = clara ? 'paper' : 'ink';
+  const clara = CLAROS.has(c.slug), acc_ = ACC[c.slug] || '#fddc5b', tone = clara ? 'paper' : 'ink';
   const mods = parseMods(c.modulos), nl = mods.reduce((a, m) => a + m.l.length, 0);
   const hist = sp(c.historia), res = sp(c.resultados), para = sp(c.paraQuien), faq = parseFaq(c.faq);
   const frase = (c.problemaFrase || '').trim() || hist[0];
@@ -193,62 +176,47 @@ function curso(c) {
   const reg = c.precioRegular ? `<span class="old">${fmtP(c.precioRegular)}</span>` : '';
   const buyBtn = (cls = '', t = `Quiero el curso · ${P}`) => `<a class="btn lg ${cls}" href="${buy}" target="_blank" rel="noopener" data-checkout="curso">${t} <span class="ar">→</span></a>`;
   const portada = `/cursos/assets/portadas/${c.slug}.webp`;
+  const acc = (arr, name, open) => arr.map(([q, a, n], i) => `<details name="${name}"${open && i === 0 ? ' open' : ''}><summary>${esc(q)}${n ? `<span class="n">${n}</span>` : ''}</summary><div class="ans">${a}</div></details>`).join('');
   const html = `<!DOCTYPE html>
 <html lang="es">
-${headOf(src)}<body style="--acc:${acc}">
+${headOf(src)}<body style="--acc:${acc_}">
 ${nav([['/cursos/', 'Todos los cursos'], ['#programa', 'Programa'], ['#precio', 'Precio']], [buy, `Comprar · ${P}`], 'data-checkout="curso"', clara ? 'on-paper' : '')}
 <main>
-<section class="band ${tone} grain c-hero hero"><div class="w">
+<section class="band ${tone} c-hero hero"><div class="w">
   <div>
     <p class="crumb"><a href="/cursos/">Cursos</a><span aria-hidden="true">/</span><span>${esc(c.nombre)}</span></p>
     <h1 class="d">${c.h1}</h1>
     <p class="lead sub">${esc(c.sub)}</p>
     <div class="buy"><div class="pr"><strong>${P}</strong>${reg}<span>USD · pago único</span></div>${buyBtn('halo')}</div>
+    <div class="facts"><div><strong>${mods.length}</strong><span>${mods.length === 1 ? 'módulo' : 'módulos'}</span></div><div><strong>${nl}</strong><span>${nl === 1 ? 'clase' : 'clases'}</span></div><div><strong>Un pago</strong><span>sin mensualidades</span></div><div><strong>De por vida</strong><span>en tu cuenta de Nas.io</span></div></div>
   </div>
-  <div class="coverwrap vf"><div class="cover"><img src="${portada}" alt="Portada del curso ${esc(c.nombre)}" width="1920" height="1080" fetchpriority="high"></div></div>
+  <div class="coverwrap"><div class="cover"><img src="${portada}" alt="Portada del curso ${esc(c.nombre)}" width="1920" height="1080" fetchpriority="high"></div></div>
 </div></section>
 
-<section class="band yel grain proof"><div class="w">
-  <div><strong data-count="${mods.length}">${mods.length}</strong><span>${mods.length === 1 ? 'módulo' : 'módulos'}</span></div>
-  <div><strong data-count="${nl}">${nl}</strong><span>${nl === 1 ? 'clase' : 'clases'}</span></div>
-  <div><strong>1 pago</strong><span>sin mensualidades</span></div>
-  <div><strong>De por vida</strong><span>queda en tu cuenta de Nas.io</span></div>
-</div></section>
-
-<section class="band ink grain story"><div class="w">
-  <p class="d statement wl wide">${esc(frase)}</p>
-  ${resto.map((p) => `<p class="lead rv" style="margin-top:22px;max-width:62ch">${esc(p)}</p>`).join('')}
+<section class="band ${clara ? 'ink' : 'paper'} story"><div class="w cols">
+  <div><p class="d statement wl">${esc(frase)}</p>${resto.map((p) => `<p class="lead rv">${esc(p)}</p>`).join('')}</div>
   ${antes.length && desp.length ? `<div class="ba"><div class="antes rv"><h3>Antes</h3><ul>${antes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="desp rv" style="--i:1"><h3>Después</h3><ul>${desp.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` : ''}
 </div></section>
 
-<section class="band paper grain"><div class="w">
-  <h2 class="d d-l rv" style="max-width:14ch">Al terminar vas a <mark>poder esto</mark></h2>
-  <div class="rows">${res.map((r, i) => `<article class="row s rv" style="--i:${i % 3}" tabindex="0"><h3>${esc(r)}</h3><span class="ic">${arrow}</span></article>`).join('')}</div>
-  <div class="acts" style="margin-top:40px">${buyBtn('dark')}</div>
+<section class="band soft"><div class="w">
+  <h2 class="d d-l rv" style="max-width:20ch">Qué vas a saber hacer al terminar</h2>
+  ${rail(res.map((r) => `<article class="rc"><span class="ok">${check}</span><h3>${esc(r)}</h3></article>`).join(''), { cols: Math.min(res.length, 3) })}
+  ${para.length ? `<div class="para rv"><h3>Este curso es para ti si</h3><ul>${para.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}
+  <div class="acts" style="margin-top:28px">${buyBtn('dark')}</div>
 </div></section>
 
-<section class="band ink grain" id="programa"><div class="w split2">
-  <div class="stk"><h2 class="d d-l rv">Lo que vas a ver, <mark>en orden</mark></h2><p class="lead rv" style="margin-top:20px">${mods.length} ${mods.length === 1 ? 'módulo' : 'módulos'} y ${nl} ${nl === 1 ? 'clase' : 'clases'}. Cada módulo te deja algo que ya puedes aplicar.</p></div>
-  <div class="mods"><span class="prog"></span>${mods.map((m) => `<div class="mod"><h3>${esc(m.t)}</h3><ol>${m.l.map((l) => `<li>${esc(l)}</li>`).join('')}</ol></div>`).join('')}</div>
+<section class="band ink" id="programa"><div class="w split">
+  <div class="stk"><h2 class="d d-l rv">Las clases, módulo por módulo</h2><p class="lead rv">${mods.length} ${mods.length === 1 ? 'módulo' : 'módulos'} y ${nl} ${nl === 1 ? 'clase' : 'clases'}. Cada módulo te deja algo que ya puedes aplicar.</p></div>
+  <div class="acc rv">${acc(mods.map((m) => [m.t, `<ol>${m.l.map((l) => `<li>${esc(l)}</li>`).join('')}</ol>`, `${m.l.length} ${m.l.length === 1 ? 'clase' : 'clases'}`]), 'mod', true)}</div>
 </div></section>
 
-${para.length ? `<section class="band paper grain para"><div class="w">
-  <h2 class="d d-l rv" style="max-width:16ch">Es para ti <mark>si te pasa esto</mark></h2>
-  <ul>${para.map((p, i) => `<li class="rv" style="--i:${i % 3}">${esc(p)}</li>`).join('')}</ul>
-</div></section>` : ''}
-
-<section class="band ink grain" id="precio"><div class="w price">
-  <div class="pcard"><p class="mono" style="opacity:.7">${esc(c.nombre)}</p>
-    <div style="display:flex;align-items:flex-end;gap:16px;margin-top:10px"><div class="num">${P}</div>${reg}</div>
+<section class="band paper" id="precio"><div class="w split" style="align-items:start">
+  <div class="pcard"><p class="mono" style="opacity:.65">${esc(c.nombre)}</p>
+    <div style="display:flex;align-items:flex-end;gap:14px;margin-top:8px"><div class="num">${P}</div>${reg}</div>
     <ul><li><span>${nl} ${nl === 1 ? 'clase' : 'clases'} en ${mods.length} ${mods.length === 1 ? 'módulo' : 'módulos'}</span></li><li><span>Pago único en dólares, sin mensualidades</span></li><li><span>Acceso de por vida desde tu cuenta de Nas.io</span></li></ul>
     ${buyBtn()}
     <p class="fine">¿Quieres todos los cursos? <a href="${MEMBRESIA}" target="_blank" rel="noopener" data-checkout="motion">La membresía Motion los incluye</a>.</p></div>
-  <div class="faq">${faq.length ? `<h2 class="d d-m" style="margin-bottom:26px">Antes de comprar</h2>${faq.map((f) => `<details><summary>${esc(f.q)}</summary><div class="ans"><div><p>${esc(f.a)}</p></div></div></details>`).join('')}` : ''}</div>
-</div></section>
-
-<section class="band yel grain final"><div class="w">
-  <div><h2 class="d d-xl rv">Un pago, y el curso es <mark>tuyo para siempre</mark></h2><div class="acts">${buyBtn('dark')}</div></div>
-  <div class="cam rv"><img src="/assets/nueva/xt5-senala.webp" alt="" width="537" height="1500" loading="lazy"></div>
+  <div>${faq.length ? `<h2 class="d d-m" style="margin-bottom:12px">Antes de comprar</h2><div class="acc">${acc(faq.map((f) => [f.q, esc(f.a)]), 'faq', false)}</div>` : ''}</div>
 </div></section>
 </main>
 ${footer}
@@ -263,29 +231,29 @@ ${script}
 // ---------- HUB ----------
 function hub(lista) {
   const src = fromMain('cursos/index.html');
-  const card = (c) => `<a class="cc rv" href="/cursos/${c.slug}/" data-curso="${c.slug}" style="--acc:${ACC[c.slug] || '#fddc5b'}"><div class="im"><img src="/cursos/assets/portadas/${c.slug}.webp" alt="Portada de ${esc(c.nombre)}" width="1920" height="1080" loading="lazy"></div><div class="bd"><h3>${esc(c.nombre)}</h3><p>${esc(c.corto)}</p><div class="ft2"><span class="pz">${fmtP(c.precio)}</span><span class="go">Ver curso →</span></div></div></a>`;
+  const card = (c) => `<a class="cc" href="/cursos/${c.slug}/" data-curso="${c.slug}" style="--acc:${ACC[c.slug] || '#fddc5b'}"><div class="im"><img src="/cursos/assets/portadas/${c.slug}.webp" alt="Portada de ${esc(c.nombre)}" width="1920" height="1080" loading="lazy"></div><div class="bd"><h3>${esc(c.nombre)}</h3><p>${esc(c.corto)}</p><div class="ft2"><span class="pz">${fmtP(c.precio)}</span><span class="go">Ver curso →</span></div></div></a>`;
   const g1 = lista.filter((c) => c.categoria === 'creativos'), g2 = lista.filter((c) => c.categoria !== 'creativos');
   const html = `<!DOCTYPE html>
 <html lang="es">
 ${headOf(src)}<body>
-${nav([['#creativos', 'Para creativos'], ['#profesionales', 'Para profesionales']], [MEMBRESIA, 'Membresía Motion'], 'target="_blank" rel="noopener" data-checkout="motion"', 'on-paper')}
+${nav([['#creativos', 'Para creativos'], ['#profesionales', 'Para profesionales']], [MEMBRESIA, 'Membresía Motion'], 'target="_blank" rel="noopener" data-checkout="motion"')}
 <main>
-<section class="band paper grain hero hub-h"><div class="w">
-  <div><h1 class="d d-xl">Cursos de fotografía, marketing <mark>y herramientas para tu negocio</mark></h1>
-  <p class="lead" style="margin-top:8px">Cada curso se compra por separado, con pago único y acceso de por vida. Si eres fotógrafo y quieres todos, la membresía Motion los incluye.</p></div>
+<section class="band ink hero hub-h"><div class="w">
+  <div class="txt"><h1 class="d d-xl">Cursos de fotografía, marketing <mark>y herramientas para tu negocio</mark></h1>
+  <p class="lead" style="margin-top:6px">Cada curso se compra por separado, con pago único y acceso de por vida. Si eres fotógrafo y quieres todos, la membresía Motion los incluye.</p></div>
   ${camSlab()}
 </div></section>
-<section class="band paper grain" id="creativos" style="padding-top:0"><div class="w">
-  <h2 class="d d-l rv" style="max-width:14ch">Para fotógrafos y creativos</h2><p class="lead rv" style="margin-top:14px">Técnica fotográfica, marketing, anuncios y páginas web.</p>
-  <div class="sheet">${g1.map(card).join('')}</div>
+<section class="band paper" id="creativos"><div class="w">
+  <div class="hub-head"><div><h2 class="d d-l rv">Para fotógrafos y creativos</h2><p class="lead rv">Técnica fotográfica, marketing, anuncios y páginas web.</p></div></div>
+  ${rail(g1.map(card).join(''), { grid: false })}
 </div></section>
-<section class="band ink grain" id="profesionales"><div class="w">
-  <h2 class="d d-l rv" style="max-width:15ch">Para quienes atienden clientes</h2><p class="lead rv" style="margin-top:14px">Para coaches, profes, psicólogos, tatuadores, médicos y cualquiera que trabaje con citas o videollamadas.</p>
-  <div class="sheet">${g2.map(card).join('')}</div>
+<section class="band ink" id="profesionales"><div class="w">
+  <div class="hub-head"><div><h2 class="d d-l rv">Para quienes atienden clientes</h2><p class="lead rv">Coaches, profes, psicólogos, tatuadores, médicos y cualquiera que trabaje con citas o videollamadas.</p></div></div>
+  ${rail(g2.map(card).join(''))}
 </div></section>
-<section class="band yel grain final"><div class="w">
-  <div><h2 class="d d-xl rv">¿Todos los cursos? <mark>La membresía los incluye.</mark></h2><div class="acts"><a class="btn lg dark" href="${MEMBRESIA}" target="_blank" rel="noopener" data-checkout="motion">Ver la membresía Motion <span class="ar">→</span></a><a class="btn lg ghost" href="https://estudiographica.com/precios/" target="_blank" rel="noopener">Planes de Estudio Gráfica</a></div></div>
-  <div class="cam rv"><img src="/assets/nueva/xt5-senala.webp" alt="" width="537" height="1500" loading="lazy"></div>
+<section class="band soft final"><div class="w">
+  <h2 class="d d-l rv">¿Todos los cursos? La membresía los incluye.</h2>
+  <div class="acts"><a class="btn lg dark" href="${MEMBRESIA}" target="_blank" rel="noopener" data-checkout="motion">Ver la membresía Motion <span class="ar">→</span></a><a class="btn lg ghost" href="https://estudiographica.com/precios/" target="_blank" rel="noopener">Planes de Estudio Gráfica</a></div>
 </div></section>
 </main>
 ${footer}

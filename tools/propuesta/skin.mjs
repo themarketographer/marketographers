@@ -12,7 +12,7 @@ for(const f of files){
   s=s.replace(/<html([^>]*)>/i,(m,a)=>/class=/.test(a)?m.replace(/class="/,`class="skin-${mode} `):`<html${a} class="skin-${mode}">`);
   const link='<link rel="stylesheet" href="/assets/nueva/skin.css">';
   if(/<\/head>/i.test(s)) s=s.replace(/<\/head>/i,link+'\n</head>'); else continue;
-  s=s.replace(/<meta name="theme-color" content="[^"]*">/,`<meta name="theme-color" content="${mode==='ink'?'#0e0e10':'#f2eee4'}">`);
+  s=s.replace(/<meta name="theme-color" content="[^"]*">/,`<meta name="theme-color" content="${mode==='ink'?'#0a0a0b':'#ffffff'}">`);
   fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,s);n++;
 }
 console.log('skin aplicada a',n,'páginas');

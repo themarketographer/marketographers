@@ -79,7 +79,7 @@
   }
 
   // tarjeta de precio con foco de luz
-  $$('.pcard').forEach(function(c){
+  $$('.pcard,.tc,.cc,.sc').forEach(function(c){
     if(!fine||reduce) return;
     c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
   });

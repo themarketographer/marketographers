@@ -28,7 +28,7 @@ function headOf(html, { title, desc } = {}) {
     .replace(/<script>try\{if\(localStorage\.getItem\("mk-theme"\)[\s\S]*?<\/script>/, '')
     .replace(/<link rel="preload" as="font"[^>]*>/g, '')
     .replace(/<meta name="theme-color"[^>]*>/, '');
-  return h + '<meta name="theme-color" content="#0e0e10">\n<link rel="preload" href="/assets/fonts/Working-500.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/assets/nueva/nueva.css">\n</head>\n';
+  return h + '<meta name="theme-color" content="#0a0a0b">\n<link rel="preload" href="/assets/fonts/Working-500.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/assets/nueva/nueva.css">\n</head>\n';
 }
 const WORDMARK = '<a class="mark" href="/" aria-label="The Marketographers">the marketo<i>g</i>raphers</a>';
 const nav = (links, cta, ctaAttrs = '', tone = '') => `<header class="nav ${tone}"><div class="w">${WORDMARK}${links.map(([h, t]) => `<a class="l" href="${h}">${t}</a>`).join('')}<a class="btn" href="${cta[0]}" ${ctaAttrs}>${cta[1]}</a></div></header>`;

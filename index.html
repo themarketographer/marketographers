@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><script>try{if(localStorage.getItem("mk-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<head><script>document.documentElement.setAttribute("data-theme","light")</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Marketographers | Marketing para fotógrafos - Pablo Villarroel</title>
@@ -603,6 +603,211 @@ h1,h2,h3,.wl{text-wrap:balance}
   body::after{bottom:0;height:116px;background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 72%,transparent),transparent);-webkit-mask-image:linear-gradient(0deg,#000 40%,transparent);mask-image:linear-gradient(0deg,#000 40%,transparent)}
 }
 @media(max-width:860px) and (prefers-reduced-transparency:reduce){body::before,body::after{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* ================================================================
+   REDISEÑO CLARO v2
+   Criterios: fondo claro con una sola banda oscura, listas en vez de
+   tarjetas, menos texto, un gesto propio (el hombre cabeza de cámara
+   recortado como sticker) y el amarillo como relleno, no como texto.
+   ================================================================ */
+:root[data-theme="light"]{
+  --bg:#fbfaf7;--s1:#ffffff;--s2:#f1efe9;--s3:#e7e4dc;
+  --ink:#181818;--mut:#5a5a5a;--line:rgba(24,24,24,.14);
+  --accent-t:#181818;--neg:#c92f2f;
+  --r:14px;
+}
+body{font-size:1.02rem}
+.ring,.glow{display:none!important}
+body::before,body::after{display:none!important}
+section{padding-block:clamp(64px,8.5vw,118px)}
+.eyebrow{color:var(--mut);letter-spacing:.12em;font-size:.74rem}
+:root[data-theme="light"] .eyebrow:not(.neg){color:var(--mut)}
+.eyebrow.neg{color:var(--neg)}
+/* subrayado marcador en vez de texto dorado */
+:root[data-theme="light"] mark:not(.neg){color:var(--ink);background:linear-gradient(transparent 62%,#fddc5b 62%);padding:0 .06em}
+:root[data-theme="light"] mark.neg{color:var(--neg);background:none}
+h1,h2,h3{font-weight:400}
+.h-sec{font-size:clamp(2.1rem,4.8vw,3.7rem)}
+/* aparición sobria */
+.js .rv{transform:translateY(12px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0)*50ms)}
+
+/* nav y botones, sin vidrio */
+:root[data-theme="light"] .nav,:root[data-theme="light"] .nav.is-scrolled{background:#fff;border:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 8px 24px -16px rgba(24,24,24,.28)}
+.nav a.l:hover{background:var(--s2)}
+.nav a.l.on{background:var(--s2);color:var(--ink)}
+.btn{translate:none}
+.btn-p{box-shadow:none}
+.btn-p:hover{background:#ffd93a;box-shadow:0 10px 22px -14px rgba(24,24,24,.6)}
+:root[data-theme="light"] .btn-g{background:transparent;border:1.5px solid var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+:root[data-theme="light"] .btn-g:hover{background:var(--ink);color:#fff}
+.bar{background:var(--ink)}
+
+/* personaje recortado: una sombra suave y nada más */
+.hc{display:block;height:auto;filter:drop-shadow(0 14px 18px rgba(24,24,24,.18))}
+
+/* ---------- HERO ---------- */
+.hero{padding:clamp(112px,12vw,150px) 0 clamp(64px,8vw,104px);overflow:visible}
+.hgrid{width:min(1240px,100% - var(--gut)*2);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,5vw,76px);align-items:center}
+.hero .head{text-align:left}
+.hero .h-hero{font-size:clamp(2.35rem,5vw,4.3rem);line-height:1.04}
+.hero .lead{margin:22px 0 0;max-width:30ch;color:var(--mut)}
+.hero .cta{margin-top:30px;display:flex;gap:14px 22px;align-items:center;flex-wrap:wrap;text-align:left}
+.hero .meta{font-size:.92rem;color:var(--mut)}
+.hero .meta b{color:var(--ink);font-weight:600}
+.stage{margin:0;width:100%;perspective:none;position:relative}
+.tilt{transform:none!important}
+:root[data-theme="light"] .video{border-radius:18px;border:1px solid var(--line);box-shadow:0 36px 60px -34px rgba(24,24,24,.45)}
+.video::after{display:none}
+.video:hover img{transform:none}
+.hc-hero{position:absolute;right:-14px;bottom:-40px;width:clamp(96px,13vw,172px);z-index:2;pointer-events:none}
+
+/* ---------- ESCENAS: sin tarjetas ---------- */
+.scenes{background:var(--s2)}
+.scenes .top{position:relative}
+.hc-escenas{position:absolute;right:0;bottom:-10px;width:clamp(84px,11vw,150px)}
+.scenes .top.center{text-align:left;margin-inline:0;max-width:none;padding-right:clamp(100px,14vw,190px)}
+.wl{margin:0;max-width:22ch}
+.wlw{color:rgba(24,24,24,.2)}
+.wlw.on{color:var(--ink)}
+.sc{border-left-color:var(--line)}
+.scenes .escap{text-align:left;color:var(--ink);font-size:1.1rem;margin-top:clamp(30px,4vw,52px)}
+.chat{background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.b.in{background:var(--s2);color:var(--ink)}
+.b.out{background:#fddc5b;color:var(--ink)}
+.seen{color:var(--mut)}
+.viral,.agenda{background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+
+/* ---------- Banda oscura: el problema ---------- */
+.problem{background:#181818;color:#f8f8f8;--ink:#f8f8f8;--mut:#b9b9b9;--line:rgba(255,255,255,.16);overflow:hidden}
+.problem .h-sec,.problem h3{color:#f8f8f8}
+:root[data-theme="light"] .problem mark.neg{color:#ff6b6b}
+:root[data-theme="light"] .problem .eyebrow.neg{color:#ff6b6b}
+.prob{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,90px);align-items:start}
+.ptxt{position:relative}
+.problem .lead{margin-top:20px;max-width:34ch}
+.hc-prob{width:clamp(160px,22vw,300px);margin-top:clamp(20px,3vw,40px);filter:drop-shadow(0 16px 22px rgba(0,0,0,.5))}
+.problem .pgrid,.problem .stats{display:none}
+
+/* ---------- Listas en vez de tarjetas ---------- */
+.rows{list-style:none;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:8px clamp(20px,4vw,60px);align-items:center;padding:clamp(20px,2.4vw,30px) clamp(8px,1.4vw,18px);border-bottom:1px solid var(--line);transition:background .25s var(--ease),color .25s}
+.row h3{font-size:clamp(1.35rem,2.6vw,2.15rem);line-height:1.1}
+.row p{color:var(--mut);font-size:.98rem;max-width:36ch;justify-self:end;text-align:right}
+@media(hover:hover) and (pointer:fine){
+  .incluye .row:hover{background:#fddc5b}
+  .incluye .row:hover p{color:var(--ink)}
+}
+.rows-prob .row{grid-template-columns:1fr;padding-inline:0}
+.rows-prob .row p{justify-self:start;text-align:left;max-width:44ch;margin-top:6px}
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(20px,4vw,60px);margin-bottom:clamp(28px,4vw,52px)}
+.rhead .h-sec{max-width:16ch}
+.rside{color:var(--mut);max-width:26ch;text-align:right;font-size:.98rem}
+
+/* ---------- Por dentro ---------- */
+.dwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.dfig{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 36px 60px -36px rgba(24,24,24,.4)}
+.dfig img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.dtxt{position:relative}
+.dlist{list-style:none;margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--line)}
+.dlist li{display:grid;gap:4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.dlist b{font-family:var(--fd);font-weight:400;font-size:clamp(1.25rem,2.2vw,1.7rem);line-height:1.15}
+.dlist span{color:var(--mut);font-size:.98rem}
+.hc-dentro{position:absolute;right:-6px;top:calc(-1 * clamp(90px,12vw,170px));width:clamp(84px,11vw,150px)}
+
+/* ---------- Casos: citas sueltas ---------- */
+.casos{background:var(--s2)}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,56px) clamp(28px,5vw,80px)}
+.quote{display:grid;gap:22px;align-content:space-between;padding-top:22px;border-top:2px solid var(--ink)}
+.quote blockquote{font-family:var(--fd);font-size:clamp(1.25rem,2.1vw,1.7rem);line-height:1.3;letter-spacing:-.01em}
+.quote figcaption{display:flex;align-items:center;gap:14px;font-size:.88rem;color:var(--mut)}
+.quote figcaption img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.quote figcaption strong{display:block;color:var(--ink);font-weight:600;font-size:.98rem}
+
+/* ---------- Sobre Pablo ---------- */
+.about p,:root[data-theme="light"] .about p{color:var(--mut)}
+:root[data-theme="light"] .about .h{color:var(--ink);font-weight:600}
+.about .sq{border:0;border-radius:var(--r);corner-shape:round;background:none}
+.about .sq img{border-radius:var(--r)}
+
+/* ---------- Precio: panel amarillo ---------- */
+.pz{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:end}
+.hc-precio{width:clamp(130px,18vw,250px);justify-self:center}
+.pst{perspective:none;width:100%;max-width:560px;margin:0}
+:root[data-theme="light"] .price{--ink:#181818;--mut:#3d3a2c;--line:rgba(24,24,24,.22);--accent:#181818;--accent-ink:#fff;--accent-t:#181818;background:#fddc5b;color:#181818;border:0;box-shadow:0 40px 70px -44px rgba(24,24,24,.55);transform:none;border-radius:var(--r)}
+.price::before{display:none}
+:root[data-theme="light"] .ribbon{background:#181818;color:#fff}
+:root[data-theme="light"] .pn{color:#181818}
+:root[data-theme="light"] .old{color:rgba(24,24,24,.55)}
+:root[data-theme="light"] .bill{background:rgba(24,24,24,.1);border-color:transparent}
+:root[data-theme="light"] .bill-thumb{background:#181818}
+:root[data-theme="light"] .bill button{color:#181818}
+:root[data-theme="light"] .bill button[aria-pressed=true]{color:#fff}
+:root[data-theme="light"] .bill button i,:root[data-theme="light"] .bill button:not([aria-pressed=true]) i{background:rgba(24,24,24,.14);color:#181818}
+:root[data-theme="light"] .price .btn-p{background:#181818;color:#fff}
+:root[data-theme="light"] .price .btn-p:hover{background:#000}
+.pl{grid-template-columns:1fr 1fr;gap:10px 20px;margin:4px 0 24px}
+.pi{display:flex;align-items:center;gap:10px;font-weight:500;font-size:.96rem;margin:0}
+.tick{flex:0 0 18px;width:18px;height:18px;border-radius:50%;background:#181818;position:relative}
+.tick::after{content:"";position:absolute;left:6px;top:3.5px;width:4px;height:8px;border:solid #fddc5b;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.price.lit{box-shadow:0 40px 70px -44px rgba(24,24,24,.55)}
+
+/* ---------- Preguntas: lista plana ---------- */
+.fl{gap:0;border-top:1px solid var(--line)}
+:root[data-theme="light"] .fi{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+:root[data-theme="light"] .fi.open{background:none}
+.fi button{padding:22px 4px;font-family:var(--fd);font-weight:400;font-size:clamp(1.15rem,2vw,1.45rem)}
+.fa p{padding:0 4px 24px;max-width:62ch}
+:root[data-theme="light"] .fi button svg{color:var(--ink)}
+
+/* ---------- Cierre ---------- */
+.final{text-align:left;background:#fddc5b;color:#181818;padding-bottom:0;overflow:hidden}
+:root[data-theme="light"] .final mark:not(.neg){background:linear-gradient(transparent 62%,rgba(24,24,24,.9) 62%);color:#fddc5b}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,5vw,70px);align-items:end}
+.ftxt{padding-bottom:clamp(56px,8vw,110px)}
+.final h2{max-width:16ch;margin:0 0 32px;font-size:clamp(2.2rem,5.4vw,4.4rem)}
+:root[data-theme="light"] .final .btn-p{background:#181818;color:#fff}
+.hc-final{width:clamp(150px,24vw,330px);justify-self:end;margin-bottom:-2px}
+footer{border-top:0;background:#181818;color:#b9b9b9}
+footer .mark{color:#fff}
+footer .mark i{color:#fddc5b}
+
+/* ---------- WhatsApp flotante sin vidrio ---------- */
+:root[data-theme="light"] .wa-tip,:root[data-theme="light"] .wa-ic{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px -12px rgba(24,24,24,.4)}
+:root[data-theme="light"] .dock .btn{box-shadow:0 12px 28px -12px rgba(24,24,24,.5)}
+
+/* ---------- Móvil ---------- */
+@media(max-width:900px){
+  .hgrid,.prob,.dwrap,.fgrid{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:104px}
+  .hero .lead{max-width:none}
+  .hc-hero{width:96px;right:-6px;bottom:-34px}
+  .row{grid-template-columns:1fr}
+  .row p{justify-self:start;text-align:left}
+  .rhead{flex-direction:column;align-items:flex-start}
+  .rside{text-align:left}
+  .quotes{grid-template-columns:1fr}
+  .pz{grid-template-columns:1fr}
+  .hc-precio{width:130px;justify-self:start}
+  .pl{grid-template-columns:1fr}
+  .hc-dentro{position:static;margin:20px 0 0 auto;width:110px}
+  .hc-final{justify-self:end;width:min(46vw,210px)}
+  .ftxt{padding-bottom:20px}
+  .scenes .top.center{padding-right:0}
+  .hc-escenas{position:static;margin:0 0 14px auto;width:96px}
+  .hc-prob{width:170px}
+}
+@media(prefers-reduced-motion:reduce){.js .rv{transform:none}}
+
+/* ajustes tras la primera revisión */
+.poster.hook{padding-right:clamp(18px,40%,420px)}
+.poster.hook b{font-size:clamp(1.05rem,2vw,1.7rem);max-width:15ch}
+.poster.hook small{font-size:.7rem}
+:root[data-theme="light"] .chat .b.in{background:#efeee9;color:#181818}
+:root[data-theme="light"] .chat .b.out{background:#fddc5b;color:#181818}
+:root[data-theme="light"] .chat .seen{color:#5a5a5a}
+.hc-dentro{position:static;display:block;margin:clamp(18px,3vw,30px) 0 0 auto;width:clamp(96px,11vw,150px)}
+:root[data-theme="light"] .final mark:not(.neg){background:none;color:#181818;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em}
+.final h2{max-width:20ch}
 </style>
 <script>
 /* Las librerías de medición cargan al primer toque o 2,5 s después de cargar la página. Los eventos quedan en cola y no se pierden. */
@@ -728,81 +933,83 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <main id="top">
 
 <section class="hero">
-    <div class="wrap head">
-    <span data-t="home_hero.t01" class="eyebrow rv">Inscripciones abiertas a la comunidad</span>
-    <h1 data-t="home_hero.t02" class="h-hero">Tu cliente ideal ya eligió. Eligió al fotógrafo <mark>que sí sabe venderse.</mark></h1>
-    <p data-t="home_hero.t03" class="lead rv" style="--i:2">Dale 90 segundos al video. Si no te interesa, no perdiste nada. Si te interesa, te espero más abajo.</p>
-  </div>
-  <div class="stage rv" style="--i:3" id="stage">
-    <div class="tilt" id="heroTilt">
-      <button type="button" class="video" id="videoFrame" data-yt="Sr8jQoJZk3Y" aria-label="Reproducir el video">
-        <img data-ta="src:home_hero.i1_src|alt:home_hero.i1_alt" srcset="/assets/hero-hook-800.jpg 800w, /assets/hero-hook.jpg 1280w" sizes="(max-width:700px) 100vw, 640px" src="/assets/hero-hook.jpg" alt="Pablo Villarroel, con las manos abiertas, en el video de The Marketographers" width="1280" height="720" fetchpriority="high">
-        <span class="poster hook"><small data-t="home_hero.t04">Dale play</small><b data-t="home_hero.t05">Tu PDF con precios sigue en <mark>"leído"</mark>. ¿Quieres saber por qué?</b></span><span class="play"><svg viewBox="0 0 24 24" width="30" height="30" fill="#181818" style="margin-left:4px"><path d="M8 5v14l11-7z"/></svg></span>
-      </button><span data-t="home_hero.t06" class="chip" style="left:-2%;top:10%"><b>+500</b> fotógrafos adentro</span><span data-t="home_hero.t07" class="chip" style="right:-2%;bottom:14%"><b>17</b> países</span>
+  <div class="hgrid">
+    <div class="head">
+      <h1 data-t="home_hero.t02" class="h-hero">Tu cliente ideal ya eligió. Eligió al fotógrafo <mark>que sí sabe venderse.</mark></h1>
+      <p data-t="home_hero.t03" class="lead rv" style="--i:2">Dale 90 segundos al video. Si no te interesa, no perdiste nada.</p>
+      <p class="cta rv" style="--i:3"><a data-tx="home_hero.t09" class="btn btn-p cta-planes" href="#planes">Quiero entrar a la comunidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="meta"><b>+500</b> fotógrafos de <b>17</b> países</span></p>
+    </div>
+    <div class="stage rv" style="--i:2" id="stage">
+      <div class="tilt" id="heroTilt">
+        <button type="button" class="video" id="videoFrame" data-yt="Sr8jQoJZk3Y" aria-label="Reproducir el video">
+          <img data-ta="src:home_hero.i1_src|alt:home_hero.i1_alt" srcset="/assets/hero-hook-800.jpg 800w, /assets/hero-hook.jpg 1280w" sizes="(max-width:900px) 100vw, 640px" src="/assets/hero-hook.jpg" alt="Pablo Villarroel, con las manos abiertas, en el video de The Marketographers" width="1280" height="720" fetchpriority="high">
+          <span class="poster hook"><small data-t="home_hero.t04">Dale play</small><b data-t="home_hero.t05">Tu PDF con precios sigue en <mark>"leído"</mark>. ¿Quieres saber por qué?</b></span><span class="play"><svg viewBox="0 0 24 24" width="30" height="30" fill="#181818" style="margin-left:4px"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
+      </div>
+      <img class="hc hc-hero" src="/assets/hombre-camara/hc-1-precio.webp" alt="El hombre cabeza de cámara señalando una etiqueta de precio" width="600" height="900" loading="eager">
     </div>
   </div>
-  <p data-t="home_hero.t08" class="cap">Con sonido. Sí, digo groserías.</p>
-  <p class="cta"><a data-tx="home_hero.t09" class="btn btn-g cta-planes" href="#planes">Ya estoy listo para entrar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
 </section>
 
-<div class="ticker" aria-hidden="true" data-oculto="no" data-ta="data-oculto:home_vis.ticker"><div class="tk"><span>Marketing</span><i></i><span>Ventas</span><i></i><span>Branding</span><i></i><span>StorySelling</span><i></i><span>Persuasión</span><i></i><span>Negocio</span><i></i><span>Marketing</span><i></i><span>Ventas</span><i></i><span>Branding</span><i></i><span>StorySelling</span><i></i><span>Persuasión</span><i></i><span>Negocio</span><i></i></div></div>
+<div class="ticker" aria-hidden="true" data-oculto="si" data-ta="data-oculto:home_vis.ticker"><div class="tk"><span>Marketing</span><i></i><span>Ventas</span><i></i><span>Branding</span><i></i><span>StorySelling</span><i></i><span>Persuasión</span><i></i><span>Negocio</span><i></i><span>Marketing</span><i></i><span>Ventas</span><i></i><span>Branding</span><i></i><span>StorySelling</span><i></i><span>Persuasión</span><i></i><span>Negocio</span><i></i></div></div>
 
-<section class="statement" aria-label="Puente" data-oculto="no" data-ta="data-oculto:home_vis.statement">
+<section class="statement" aria-label="Puente" data-oculto="si" data-ta="data-oculto:home_vis.statement">
   <div class="ring"></div>
   <div class="wrap">
     <p data-t="home_frase.t01" id="stmt" data-k="cambiar,Sigamos.">Si llegaste hasta aquí, ya sabes que algo tiene que cambiar. Sigamos.</p>
   </div>
 </section>
 
-<section class="scenes" id="escenas" data-oculto="no" data-ta="data-oculto:home_vis.escenas"><div class="wrap-w"><div class="top center"><span data-t="home_escenas.t01" class="eyebrow neg rv">Tres escenas de ejemplo</span><p data-t="home_escenas.t02" class="wl" data-wl="Si una de estas escenas te suena, tu problema se llama ventas.">Si una de estas escenas te suena, tu problema se llama ventas.</p></div><div class="sgrid"><article class="sc rv" style="--i:0"><span data-t="home_escenas.t03" class="when">Viernes, 10:47 pm</span><div class="chat"><p data-t="home_escenas.t04" class="b in">Hola, ¿cuánto cobras por una sesión?</p><p class="b out">¿$50?</p><p data-t="home_escenas.t05" class="b in">Uy, otro me cobra $30</p><p data-t="home_escenas.t06" class="b out">Te la dejo en $35</p><p data-t="home_escenas.t07" class="seen">Visto 10:52 pm</p></div><h2 data-t="home_escenas.t08">Negociaste contra ti</h2><p data-t="home_escenas.t09">Pusiste el precio mirando al vecino y lo bajaste antes de que te lo pidieran.</p></article><article class="sc rv" style="--i:1"><span data-t="home_escenas.t10" class="when">Domingo, 8:15 pm</span><div class="viral"><div class="vn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.8a4.3 4.3 0 0 1 7.5 2.5c0 5.6-7.5 10.2-7.5 10.2z"/></svg><b data-count="2300">2.300</b><small data-t="home_escenas.t11">me gusta</small></div><div class="vn zero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><b>0</b><small data-t="home_escenas.t12">consultas</small></div></div><h2 data-t="home_escenas.t13">El reel que se hizo viral</h2><p data-t="home_escenas.t14">Los likes se sienten como aplausos, y los aplausos no pagan el alquiler.</p></article><article class="sc rv" style="--i:2"><span data-t="home_escenas.t15" class="when">Lunes, 9:02 am</span><div class="agenda"><p data-tx="home_escenas.t16"><i></i>Semana 1<b data-t="home_escenas.t17">Boda de la prima</b></p><p data-tx="home_escenas.t18" class="empty"><i></i>Semana 2<b data-t="home_escenas.t19">Libre</b></p><p data-tx="home_escenas.t20" class="empty"><i></i>Semana 3<b data-t="home_escenas.t21">Libre</b></p><p data-tx="home_escenas.t22" class="empty"><i></i>Semana 4<b data-t="home_escenas.t23">¿Alguna recomendación?</b></p></div><h2 data-t="home_escenas.t24">Cada mes es una ruleta</h2><p data-t="home_escenas.t25">Vives del boca a boca, y el boca a boca no responde mensajes.</p></article></div><p data-t="home_escenas.t26" class="escap rv">Las tres tienen arreglo, y el arreglo se enseña en clase, con tarea para ese mismo día.</p></div></section><section class="problem" id="problema" data-oculto="no" data-ta="data-oculto:home_vis.problema">
-  <div class="wrap-w">
-    <div class="top">
+<section class="scenes" id="escenas" data-oculto="no" data-ta="data-oculto:home_vis.escenas"><div class="wrap-w"><div class="top center"><img class="hc hc-escenas" src="/assets/hombre-camara/hc-2-celular.webp" alt="El hombre cabeza de cámara mirando su celular con los hombros caídos" width="600" height="900" loading="lazy"><span data-t="home_escenas.t01" class="eyebrow neg rv">Tres escenas de ejemplo</span><p data-t="home_escenas.t02" class="wl" data-wl="Si una de estas escenas te suena, tu problema se llama ventas.">Si una de estas escenas te suena, tu problema se llama ventas.</p></div><div class="sgrid"><article class="sc rv" style="--i:0"><span data-t="home_escenas.t03" class="when">Viernes, 10:47 pm</span><div class="chat"><p data-t="home_escenas.t04" class="b in">Hola, ¿cuánto cobras por una sesión?</p><p class="b out">¿$50?</p><p data-t="home_escenas.t05" class="b in">Uy, otro me cobra $30</p><p data-t="home_escenas.t06" class="b out">Te la dejo en $35</p><p data-t="home_escenas.t07" class="seen">Visto 10:52 pm</p></div><h2 data-t="home_escenas.t08">Negociaste contra ti</h2><p data-t="home_escenas.t09">Pusiste el precio mirando al vecino y lo bajaste antes de que te lo pidieran.</p></article><article class="sc rv" style="--i:1"><span data-t="home_escenas.t10" class="when">Domingo, 8:15 pm</span><div class="viral"><div class="vn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.8a4.3 4.3 0 0 1 7.5 2.5c0 5.6-7.5 10.2-7.5 10.2z"/></svg><b data-count="2300">2.300</b><small data-t="home_escenas.t11">me gusta</small></div><div class="vn zero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><b>0</b><small data-t="home_escenas.t12">consultas</small></div></div><h2 data-t="home_escenas.t13">El reel que se hizo viral</h2><p data-t="home_escenas.t14">Los likes se sienten como aplausos, y los aplausos no pagan el alquiler.</p></article><article class="sc rv" style="--i:2"><span data-t="home_escenas.t15" class="when">Lunes, 9:02 am</span><div class="agenda"><p data-tx="home_escenas.t16"><i></i>Semana 1<b data-t="home_escenas.t17">Boda de la prima</b></p><p data-tx="home_escenas.t18" class="empty"><i></i>Semana 2<b data-t="home_escenas.t19">Libre</b></p><p data-tx="home_escenas.t20" class="empty"><i></i>Semana 3<b data-t="home_escenas.t21">Libre</b></p><p data-tx="home_escenas.t22" class="empty"><i></i>Semana 4<b data-t="home_escenas.t23">¿Alguna recomendación?</b></p></div><h2 data-t="home_escenas.t24">Cada mes es una ruleta</h2><p data-t="home_escenas.t25">Vives del boca a boca, y el boca a boca no responde mensajes.</p></article></div><p data-t="home_escenas.t26" class="escap rv">Las tres tienen arreglo, y el arreglo se enseña en clase, con tarea para ese mismo día.</p></div></section><section class="problem" id="problema" data-oculto="no" data-ta="data-oculto:home_vis.problema">
+  <div class="wrap-w prob">
+    <div class="ptxt">
       <span data-t="home_problema.t01" class="eyebrow neg rv">¿Te has sentido así?</span>
       <h2 data-t="home_problema.t02" class="h-sec rv" style="--i:1">El <mark class="neg">95%</mark> de los fotógrafos fracasan en sus primeros 3 años</h2>
-      <p data-t="home_problema.t03" class="lead rv" style="--i:2;margin-top:20px">Nadie les enseñó a vender, a posicionarse ni a crear una marca que atraiga clientes que paguen. Mientras tú editas hasta las 3am, otro está cerrando la venta que debía ser tuya.</p>
+      <p data-t="home_problema.t03" class="lead rv" style="--i:2">Nadie les enseñó a vender. Mientras tú editas hasta las 3am, otro cierra la venta que debía ser tuya.</p>
+      <img class="hc hc-prob rv" style="--i:3" src="/assets/hombre-camara/hc-3-laptop.webp" alt="El hombre cabeza de cámara encorvado sobre su laptop, con vasos de café vacíos" width="900" height="900" loading="lazy">
     </div>
-    <div class="pgrid" id="pgrid"></div>
-    <div class="stats" id="stats"></div>
+    <ul class="rows rows-prob" id="pgrid"></ul>
   </div>
 </section>
 
-<section class="track-sec" id="incluye" data-oculto="no" data-ta="data-oculto:home_vis.incluye">
+<section class="incluye" id="incluye" data-oculto="no" data-ta="data-oculto:home_vis.incluye">
   <div class="wrap-w">
-    <div class="th">
-      <div class="txt">
-        <span data-t="home_incluye.t01" class="eyebrow rv">¿Qué incluye la membresía?</span>
-        <h2 data-t="home_incluye.t02" class="h-sec rv" style="--i:1">Todo lo que necesitas para <mark>vivir de tu arte</mark></h2>
-      </div>
+    <div class="rhead">
+      <h2 data-t="home_incluye.t02" class="h-sec rv">Todo lo que necesitas para <mark>vivir de tu arte</mark></h2>
+      <p data-t="home_incluye.t01" class="rside rv" style="--i:1">Esto incluye la membresía.</p>
     </div>
+    <ul class="rows" id="inc-list"></ul>
   </div>
-  <div class="trk" id="trk-inc">
-    <div class="track" id="inc-track" tabindex="0" aria-label="Qué incluye la membresía. Arrastra o usa las flechas del teclado."></div>
-    <div class="tui"><button class="tb" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="tb" data-dir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
-  </div>
-  <div class="trail"><a data-t="home_incluye.t03" class="btn btn-g cta-planes" href="#planes">Quiero entrar a la comunidad</a></div>
 </section>
 
-<section class="dentro" id="dentro" data-oculto="no" data-ta="data-oculto:home_vis.dentro"><div class="wrap-w"><div class="top"><span data-t="home_dentro.t01" class="eyebrow rv">Por dentro</span><h2 data-t="home_dentro.t02" class="h-sec rv" style="--i:1">Esto es lo que abres <mark>el día que entras</mark></h2></div><div class="bento"><article class="tile t-clase rv" style="--i:0"><img data-ta="src:home_dentro.i1_src|alt:home_dentro.i1_alt" src="https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto:best,f_auto/v1771218778/Captura_clase_vzvoyr.jpg" alt="Clase en vivo de The Marketographers por Zoom" loading="lazy"><div class="tcap"><span data-tx="home_dentro.t03" class="live"><i></i>En vivo</span><h3 data-t="home_dentro.t04">Clases dos veces por semana</h3><p data-t="home_dentro.t05">Con cámara prendida y tiempo para tus preguntas.</p></div></article><article class="tile t-wpp rv" style="--i:1"><div class="tcap"><h3 data-t="home_dentro.t06">Grupo de WhatsApp</h3><p data-t="home_dentro.t07">Aquí preguntas lo que te da pena preguntar en Instagram.</p></div><div class="mini-chat" aria-label="Captura de ejemplo del grupo de WhatsApp"><div class="wh"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="av" aria-hidden="true"></span><span class="wt"><b data-t="home_dentro.t19">The Marketographers</b><small data-t="home_dentro.t20">Carla, Diego, tú</small></span></div><div class="wb"><span class="wd">HOY</span><span data-t="home_dentro.t21" class="who w1">Carla</span><p data-t="home_dentro.t08" class="b in" data-h="10:42">¿Cuánto cobro por un reel de 30 s? Dime que $15 no es</p><span data-t="home_dentro.t22" class="who w2">Diego</span><p data-t="home_dentro.t09" class="b in" data-h="10:43">$15 es lo que cuesta el almuerzo de quien te lo pide. Yo cobro $60 con guion</p><span data-t="home_dentro.t23" class="who w1">Carla</span><p data-t="home_dentro.t10" class="b in" data-h="10:44">Lo dije y me respondieron: ok. Me enojé con ellos y conmigo</p></div><div class="wi" aria-hidden="true"><span>Mensaje</span><i></i></div></div></div></article><article class="tile t-tool rv" style="--i:2"><div class="tcap"><h3 data-t="home_dentro.t12">Cursos, retos y herramientas</h3><p data-t="home_dentro.t13">Se abren con tu membresía, sin pagar nada aparte.</p></div><div class="mini-calc"><small data-t="home_dentro.t14">Calculadora de precio, ejemplo</small><b id="miniCalc">$192</b><span data-t="home_dentro.t15" class="ej">Con datos ficticios</span></div><a data-t="home_dentro.t16" class="tlink" href="#planes">Quiero entrar →</a></article><article class="tile t-rec rv" style="--i:3"><div class="tcap"><h3 data-t="home_dentro.t17">Recursos y plantillas</h3><p data-t="home_dentro.t18">Todo ordenado para que sepas qué sigue.</p></div><img data-ta="src:home_dentro.i2_src|alt:home_dentro.i2_alt" src="/assets/marketools-recursos.webp" alt="Tres herramientas de MarkeTools: el wireframe, la calculadora de precio y el generador de links de WhatsApp" width="1600" height="870" loading="lazy"></article></div></div></section><section class="mapa" id="mapa" data-oculto="no" data-ta="data-oculto:home_vis.mapa"><div class="wrap-w"><div class="top"><span data-t="home_mapa.t01" class="eyebrow rv">Dentro de la membresía</span><h2 data-t="home_mapa.t02" class="h-sec rv" style="--i:1">Dime qué te duele y te digo <mark>por dónde empezar</mark></h2></div><div class="mgrid"><div class="mchips" id="mchips" role="tablist" aria-label="Elige tu problema"></div><div class="mres" id="mres" aria-live="polite"></div></div><p class="mfoot rv"><span data-t="home_mapa.t03" class="mnote"></span><a data-t="home_mapa.t04" class="btn btn-p" href="#planes">Entrar a la membresía</a></p></div></section><section class="track-sec" id="casos" data-oculto="no" data-ta="data-oculto:home_vis.casos">
-  <div class="wrap-w">
-    <div class="th">
-      <div class="txt">
-        <span data-t="home_casos.t01" class="eyebrow rv">Casos de éxito</span>
-        <h2 data-t="home_casos.t02" class="h-sec rv" style="--i:1">Marketographers que ya <mark>la están rompiendo</mark></h2>
-      </div>
+<section class="dentro" id="dentro" data-oculto="no" data-ta="data-oculto:home_vis.dentro">
+  <div class="wrap-w dwrap">
+    <figure class="dfig rv"><img data-ta="src:home_dentro.i1_src|alt:home_dentro.i1_alt" src="https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto:best,f_auto/v1771218778/Captura_clase_vzvoyr.jpg" alt="Clase en vivo de The Marketographers por Zoom" width="1000" height="1000" loading="lazy"></figure>
+    <div class="dtxt">
+      <span data-t="home_dentro.t01" class="eyebrow rv">Por dentro</span>
+      <h2 data-t="home_dentro.t02" class="h-sec rv" style="--i:1">Esto es lo que abres <mark>el día que entras</mark></h2>
+      <ul class="dlist rv" style="--i:2">
+        <li><b data-t="home_dentro.t04">Clases dos veces por semana</b><span data-t="home_dentro.t05">Con cámara prendida y tiempo para tus preguntas.</span></li>
+        <li><b data-t="home_dentro.t06">Grupo de WhatsApp</b><span data-t="home_dentro.t07">Aquí preguntas lo que te da pena preguntar en Instagram.</span></li>
+        <li><b data-t="home_dentro.t12">Cursos, retos y herramientas</b><span data-t="home_dentro.t13">Se abren con tu membresía, sin pagar nada aparte.</span></li>
+      </ul>
+      <img class="hc hc-dentro" src="/assets/hombre-camara/hc-4-saludo.webp" alt="El hombre cabeza de cámara saludando con una taza de café" width="600" height="900" loading="lazy">
     </div>
   </div>
-  <div class="trk" id="trk-tes">
-    <div class="track" id="tes-track" tabindex="0" aria-label="Testimonios. Arrastra o usa las flechas del teclado."></div>
-    <div class="tui"><button class="tb" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="tb" data-dir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</section><section class="mapa" id="mapa" data-oculto="si" data-ta="data-oculto:home_vis.mapa"><div class="wrap-w"><div class="top"><span data-t="home_mapa.t01" class="eyebrow rv">Dentro de la membresía</span><h2 data-t="home_mapa.t02" class="h-sec rv" style="--i:1">Dime qué te duele y te digo <mark>por dónde empezar</mark></h2></div><div class="mgrid"><div class="mchips" id="mchips" role="tablist" aria-label="Elige tu problema"></div><div class="mres" id="mres" aria-live="polite"></div></div><p class="mfoot rv"><span data-t="home_mapa.t03" class="mnote"></span><a data-t="home_mapa.t04" class="btn btn-p" href="#planes">Entrar a la membresía</a></p></div></section><section class="casos" id="casos" data-oculto="no" data-ta="data-oculto:home_vis.casos">
+  <div class="wrap-w">
+    <div class="rhead">
+      <h2 data-t="home_casos.t02" class="h-sec rv">Marketographers que ya <mark>la están rompiendo</mark></h2>
+      <p data-t="home_casos.t01" class="rside rv" style="--i:1">Casos de éxito</p>
+    </div>
+    <div class="quotes" id="tes-list"></div>
   </div>
-  <div class="trail"><a data-t="home_casos.t03" class="btn btn-g cta-planes" href="#planes">Quiero entrar a la comunidad</a></div>
 </section>
 
 <section class="about" data-oculto="no" data-ta="data-oculto:home_vis.sobre">
   <div class="wrap ab">
     <div class="sq rv"><img data-ta="src:home_sobre.i1_src|alt:home_sobre.i1_alt" src="https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1790061651/marketographers/pablo-villarroel-about-marketographers.jpg" alt="Pablo Villarroel, The Marketographer" loading="lazy"></div>
     <div class="rv" style="--i:1;position:relative">
-      <div class="ring"></div>
       <span data-t="home_sobre.t01" class="eyebrow">¿Quién te está hablando?</span>
       <h2 data-t="home_sobre.t02">Pablo Villarroel</h2>
       <p data-t="home_sobre.t03" class="h">@themarketographer</p>
@@ -812,14 +1019,13 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   </div>
 </section>
 
-<section class="dudas" id="dudas" data-oculto="no" data-ta="data-oculto:home_vis.dudas"><div class="wrap-w"><div class="top"><span data-t="home_dudas.t01" class="eyebrow rv">Dudas honestas</span><h2 data-t="home_dudas.t02" class="h-sec rv" style="--i:1">Lo que ya te dijiste en la ducha, <mark>con su respuesta</mark></h2></div><div class="dgrid"><article class="dd rv" style="--i:0"><button type="button" class="dq" aria-expanded="false" aria-controls="da0"><span data-t="home_dudas.t03" class="say">Dices</span><span data-t="home_dudas.t04" class="qt">“Es caro”</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="da" id="da0"><div><p data-t="home_dudas.t06">Son $33 al mes, menos de $1.10 al día. Con que dejes de rebajar un solo trabajo al mes, ya la recuperaste. Haz la cuenta en la calculadora y me cuentas.</p></div></div></article><article class="dd rv" style="--i:1"><button type="button" class="dq" aria-expanded="false" aria-controls="da1"><span data-t="home_dudas.t07" class="say">Dices</span><span data-t="home_dudas.t08" class="qt">“No tengo tiempo”</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="da" id="da1"><div><p data-t="home_dudas.t10">Las clases son en vivo dos veces por semana y quedan grabadas. Si te alcanza el tiempo para editar a las 3 AM, te alcanza para una clase que te devuelva esas horas.</p></div></div></article><article class="dd rv" style="--i:2"><button type="button" class="dq" aria-expanded="false" aria-controls="da2"><span data-t="home_dudas.t11" class="say">Dices</span><span data-t="home_dudas.t12" class="qt">“Ya hice cursos y no me sirvieron”</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="da" id="da2"><div><p data-t="home_dudas.t14">Entonces ya conoces el dolor de aprender y no aplicar. Aquí cada clase termina con una tarea para ese mismo día, y si te atoras escribes al grupo y alguien te responde en minutos.</p></div></div></article><article class="dd rv" style="--i:3"><button type="button" class="dq" aria-expanded="false" aria-controls="da3"><span data-t="home_dudas.t15" class="say">Dices</span><span data-t="home_dudas.t16" class="qt">“Mi nicho es muy raro”</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="da" id="da3"><div><p data-t="home_dudas.t18">Hay miembros de 17 países y de especialidades que ni sabías que existían. Un cliente que paga busca lo mismo en todos los nichos: que alguien le explique por qué elegirte.</p></div></div></article><article class="dd rv" style="--i:4"><button type="button" class="dq" aria-expanded="false" aria-controls="da4"><span data-t="home_dudas.t19" class="say">Dices</span><span data-t="home_dudas.t20" class="qt">“No sé nada de marketing”</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="da" id="da4"><div><p data-t="home_dudas.t22">Mejor. Nadie te enseñó malas mañas todavía. Empezamos desde cero, con un paso a paso con orden, y la primera tarea la haces hoy.</p></div></div></article><a class="dd cta rv" style="--i:5" href="#planes"><span data-t="home_dudas.t23" class="say gold">¿Otra duda?</span><span data-t="home_dudas.t24" class="qt">Escríbela en el grupo gratis o mira el plan</span><span class="arr">→</span></a></div></div></section><section class="pricing" id="planes">
+<section class="dudas" id="dudas" data-oculto="si" data-ta="data-oculto:home_vis.dudas"><div class="wrap-w"><div class="top"><span data-t="home_dudas.t01" class="eyebrow rv">Dudas honestas</span><h2 data-t="home_dudas.t02" class="h-sec rv" style="--i:1">Lo que ya te dijiste en la ducha, <mark>con su respuesta</mark></h2></div><div class="dgrid"><article class="dd rv" style="--i:0"><button type="button" class="dq" aria-expanded="false" aria-controls="da0"><span data-t="home_dudas.t03" class="say">Dices</span><span data-t="home_dudas.t04" class="qt">“Es caro”</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="da" id="da0"><div><p data-t="home_dudas.t06">Son $33 al mes, menos de $1.10 al día. Con que dejes de rebajar un solo trabajo al mes, ya la recuperaste. Haz la cuenta en la calculadora y me cuentas.</p></div></div></article><article class="dd rv" style="--i:1"><button type="button" class="dq" aria-expanded="false" aria-controls="da1"><span data-t="home_dudas.t07" class="say">Dices</span><span data-t="home_dudas.t08" class="qt">“No tengo tiempo”</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="da" id="da1"><div><p data-t="home_dudas.t10">Las clases son en vivo dos veces por semana y quedan grabadas. Si te alcanza el tiempo para editar a las 3 AM, te alcanza para una clase que te devuelva esas horas.</p></div></div></article><article class="dd rv" style="--i:2"><button type="button" class="dq" aria-expanded="false" aria-controls="da2"><span data-t="home_dudas.t11" class="say">Dices</span><span data-t="home_dudas.t12" class="qt">“Ya hice cursos y no me sirvieron”</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="da" id="da2"><div><p data-t="home_dudas.t14">Entonces ya conoces el dolor de aprender y no aplicar. Aquí cada clase termina con una tarea para ese mismo día, y si te atoras escribes al grupo y alguien te responde en minutos.</p></div></div></article><article class="dd rv" style="--i:3"><button type="button" class="dq" aria-expanded="false" aria-controls="da3"><span data-t="home_dudas.t15" class="say">Dices</span><span data-t="home_dudas.t16" class="qt">“Mi nicho es muy raro”</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="da" id="da3"><div><p data-t="home_dudas.t18">Hay miembros de 17 países y de especialidades que ni sabías que existían. Un cliente que paga busca lo mismo en todos los nichos: que alguien le explique por qué elegirte.</p></div></div></article><article class="dd rv" style="--i:4"><button type="button" class="dq" aria-expanded="false" aria-controls="da4"><span data-t="home_dudas.t19" class="say">Dices</span><span data-t="home_dudas.t20" class="qt">“No sé nada de marketing”</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="da" id="da4"><div><p data-t="home_dudas.t22">Mejor. Nadie te enseñó malas mañas todavía. Empezamos desde cero, con un paso a paso con orden, y la primera tarea la haces hoy.</p></div></div></article><a class="dd cta rv" style="--i:5" href="#planes"><span data-t="home_dudas.t23" class="say gold">¿Otra duda?</span><span data-t="home_dudas.t24" class="qt">Escríbela en el grupo gratis o mira el plan</span><span class="arr">→</span></a></div></div></section><section class="pricing" id="planes">
     <div class="wrap center">
     <div class="ph">
-      <span data-t="home_planes.t01" class="eyebrow rv">Planes</span>
       <h2 data-t="home_planes.t02" class="h-sec rv" style="--i:1"><mark>Una sola decisión.</mark> La que te faltaba tomar.</h2>
       <p data-t="home_planes.t03" class="lead rv" style="--i:2;margin-top:18px">Cuesta menos que una entrada al cine y tiene mejor función: llenar tu agenda.</p>
     </div>
-    <div class="pz"><div class="sq zoom rv" style="--i:3"><img data-ta="src:home_planes.i1_src|alt:home_planes.i1_alt" src="https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto:best,f_auto/v1771218778/Captura_clase_vzvoyr.jpg" alt="Captura de una clase en vivo por Zoom con fotógrafos de la comunidad" width="1000" height="1000" loading="lazy"></div><div class="pst rv" style="--i:3">
+    <div class="pz"><img class="hc hc-precio rv" style="--i:3" src="/assets/hombre-camara/hc-5-moneda.webp" alt="El hombre cabeza de cámara lanzando una moneda al aire" width="600" height="900" loading="lazy"><div class="pst rv" style="--i:3">
       <div class="price" id="price">
         <span data-t="home_planes.t04" class="ribbon">Precio de fundador</span>
         <div class="bill" id="bill" role="group" aria-label="Frecuencia de pago"><span class="bill-thumb" aria-hidden="true"></span><button data-t="home_planes.t05" type="button" data-bill="m" aria-pressed="true">Mensual</button><button data-tx="home_planes.t06" type="button" data-bill="a" aria-pressed="false">Anual <i data-t="home_planes.t07">2 meses gratis</i></button></div><div class="pt"><span class="old" id="oldW"><span id="oldnum">$49</span></span><p class="pn"><span class="pnum" id="pnum">$49</span><small data-t="home_planes.t08">/mes</small></p></div>
@@ -845,12 +1051,12 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 </section>
 
 <section class="final" data-oculto="no" data-ta="data-oculto:home_vis.cierre">
-  <div class="ring a"></div><div class="ring b"></div>
-  <div class="wrap">
-    <span data-t="home_cierre.t01" class="eyebrow rv">Última llamada</span>
-    <h2 data-t="home_cierre.t02" class="rv" style="--i:1">¿Vas a seguir editando solito hasta las 3am o vas a <mark>aprender a venderte</mark>?</h2>
-    <a data-tx="home_cierre.t03" class="btn btn-p cta-planes rv" style="--i:2" href="#planes">Únete a la comunidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <p data-t="home_cierre.t04" class="sub rv" style="--i:3">+200 fotógrafos ya están adentro. ¿Y tú?</p>
+  <div class="wrap fgrid">
+    <div class="ftxt">
+      <h2 data-t="home_cierre.t02" class="rv">¿Vas a seguir editando solito hasta las 3am o vas a <mark>aprender a venderte</mark>?</h2>
+      <a data-tx="home_cierre.t03" class="btn btn-p cta-planes rv" style="--i:2" href="#planes">Únete a la comunidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <img class="hc hc-final rv" style="--i:2" src="/assets/hombre-camara/hc-6-senala.webp" alt="El hombre cabeza de cámara señalándote con el dedo" width="600" height="900" loading="lazy">
   </div>
 </section>
 
@@ -913,23 +1119,17 @@ var ARROW = '';
 
 /* ---------- datos ---------- */
 const problemCards = [
-  {num:'01',t:'Cobras poco porque no sabes venderte',p:'Piensas que el mercado está saturado o que en tu ciudad no pagan bien.'},
-  {num:'02',t:'Dependes del boca a boca',p:'Tu negocio queda en manos del algoritmo, sin una estrategia de marketing real.'},
-  {num:'03',t:'Editas solito hasta las 3am',p:'Trabajas hasta en Navidad y llevas días sin ver a tu familia.'}
-];
-const stats = [
-  {v:'95%',l:'de los fotógrafos fracasan antes de 3 años'},
-  {v:'$200',l:'es el promedio de lo que cobran por sesión'},
-  {v:'60h',l:'trabajando por semana como esclavo'},
-  {v:'0',l:'planes o estrategias de marketing'}
+  {t:'Cobras poco porque no sabes venderte',p:'Piensas que el mercado está saturado o que en tu ciudad no pagan bien.'},
+  {t:'Dependes del boca a boca',p:'Tu negocio queda en manos del algoritmo, sin una estrategia real.'},
+  {t:'Editas solito hasta las 3am',p:'Trabajas hasta en Navidad y llevas días sin ver a tu familia.'}
 ];
 const includesCards = [
-  {t:'Nunca más te vas a sentir solito',p:'Nos vemos 2 veces por semana, en vivo por Zoom, y resolvemos tus dudas.'},
-  {t:'Recursos hechos para fotógrafos',p:'Modelos de contratos, cotizadores, skills de Claude y planificadores. Lo que un fotógrafo podría necesitar, ya armado.'},
-  {t:'Un grupo lleno de locos como tú',p:'Un grupo de WhatsApp con fotógrafos de todo el mundo, dándole vueltas al mismo problema que a ti te quita el sueño. Abierto 24/7.'},
-  {t:'Un paso a paso con orden',p:'Todo está ordenado para que sepas qué hacer después de resolver cada problema, justo cuando aparece el siguiente.'},
-  {t:'Feedback sin filtro',p:'Aquí te decimos las cosas como son, y así te ahorras cagarla con un cliente.'},
-  {t:'Resultados comprobables',p:'Quienes aplican lo que enseñamos suben sus precios y consiguen muchos más clientes.'}
+  {t:'Clases en vivo',p:'Dos veces por semana, por Zoom. Tus dudas van primero.'},
+  {t:'Recursos para fotógrafos',p:'Contratos, cotizadores y planificadores ya armados.'},
+  {t:'Grupo de WhatsApp',p:'Fotógrafos de todo el mundo, abierto 24/7.'},
+  {t:'Un paso a paso con orden',p:'Siempre sabes qué hacer después de resolver cada problema.'},
+  {t:'Feedback sin filtro',p:'Te decimos las cosas como son antes de que las pague un cliente.'},
+  {t:'Resultados comprobables',p:'Quienes aplican lo que enseñamos suben sus precios y consiguen más clientes.'}
 ];
 var PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>';
 var MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
@@ -942,6 +1142,7 @@ const pricingFeatures = [
   {i:"chat2",t:'Feedback honesto',p:'Sin filtros, sin caricias, sin rodeos.'}
 ];
 const faqs = [
+  {q:'¿Es caro?',a:'Son $33 al mes, menos de $1.10 al día. Con que dejes de rebajar un solo trabajo al mes, ya la recuperaste.'},
   {q:'¿Tienen garantía de devolución?',a:'JAJAJAJAJA. No.\n\nAquí no devolvemos dinero porque sabemos que, si entras, vas a querer quedarte. Si pensabas entrar para pedir una devolución probablemente es porque esperabas milagros sin mover un dedo, y para eso... mejor nadota.'},
   {q:'¿Cuánto tiempo tengo que dedicarle?',a:'Las clases en vivo son 2 veces por semana (2-3 horas). El resto del contenido lo puedes consumir a tu ritmo. El grupo está activo 24/7, pero tú decides cuánto participar.'},
   {q:'¿Cómo sé si esto es para mí?',a:'Si eres fotógrafo y quieres más clientes, más tiempo libre y dejar de vivir del "boca a boca", esto es para ti. Si te encanta rascarte las pelotas, coleccionar cursos como estampitas para nunca abrirlos, mejor ahórrate el dinero… o mándamelo directo, igual de inútil va a ser.'},
@@ -951,22 +1152,18 @@ const faqs = [
 
 /* ---------- render ---------- */
 document.getElementById('pgrid').innerHTML = problemCards.map(function(c,i){
-  return '<div class="pc rv" style="--i:'+i+'"><span class="n">'+(c.num||('0'+(i+1)))+'</span><h3>'+esc(c.t)+'</h3><p>'+esc(c.p)+'</p></div>';
+  return '<li class="row rv" style="--i:'+i+'"><h3>'+esc(c.t)+'</h3><p>'+esc(c.p)+'</p></li>';
 }).join('');
-document.getElementById('stats').innerHTML = stats.map(function(s,i){
-  var m = s.v.match(/^([^\d]*)(\d+)([^\d]*)$/);
-  var pre = m ? m[1] : '', tg = m ? m[2] : '0', suf = m ? m[3] : '';
-  return '<div class="st rv" style="--i:'+i+'"><div class="num" data-pre="'+esc(pre)+'" data-suf="'+esc(suf)+'" data-t="'+tg+'">'+esc(s.v)+'</div><div class="lbl">'+esc(s.l)+'</div></div>';
+document.getElementById('inc-list').innerHTML = includesCards.map(function(c,i){
+  return '<li class="row rv" style="--i:'+(i%3)+'"><h3>'+esc(c.t)+'</h3><p>'+esc(c.p)+'</p></li>';
 }).join('');
-document.getElementById('inc-track').innerHTML = includesCards.map(function(c,i){
-  return '<article class="ic"><div><div class="badge">'+(ICONS[i]||ICONS[0])+'</div><h3>'+esc(c.t)+'</h3><p>'+esc(c.p)+'</p></div><span class="num">0'+(i+1)+' / 0'+includesCards.length+'</span></article>';
-}).join('');
-document.getElementById('tes-track').innerHTML = testimonios.map(function(t){
-  return '<article class="tc"><div class="who"><img src="'+t.img+'" alt="'+esc(t.n)+'" loading="lazy" width="50" height="50"><div><strong>'+esc(t.n)+'</strong><span>'+esc(t.t)+'</span></div></div><q>'+esc(t.q)+'</q></article>';
+var destacados = ['Lucas Milde','Victor Villarroel','Jair Lidioma','Ricardo Araque'];
+document.getElementById('tes-list').innerHTML = testimonios.filter(function(t){ return destacados.indexOf(t.n)>-1; }).sort(function(a,b){ return destacados.indexOf(a.n)-destacados.indexOf(b.n); }).map(function(t,i){
+  return '<figure class="quote rv" style="--i:'+(i%2)+'"><blockquote>'+esc(t.q)+'</blockquote><figcaption><img src="'+t.img+'" alt="" loading="lazy" width="48" height="48"><span><strong>'+esc(t.n)+'</strong>'+esc(t.t)+'</span></figcaption></figure>';
 }).join('');
 var PICO = {cam:ICONS[0],play:PLAY,chat:ICONS[2],book:ICONS[1],mail:MAIL,chat2:ICONS[4]};
 document.getElementById('plist').innerHTML = pricingFeatures.map(function(f){
-  return '<div class="pi"><span class="pib">'+(PICO[f.i]||'')+'</span><div><strong>'+esc(f.t)+'</strong><p>'+esc(f.p)+'</p></div></div>';
+  return '<p class="pi"><span class="tick" aria-hidden="true"></span>'+esc(f.t)+'</p>';
 }).join('');
 document.getElementById('fl').innerHTML = faqs.map(function(f){
   return '<div class="fi"><button type="button" aria-expanded="false"><span>'+esc(f.q)+'</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="fa"><div><p>'+esc(f.a)+'</p></div></div></div>';
@@ -999,177 +1196,6 @@ var io = new IntersectionObserver(function(es){
   es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
 }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
-
-/* ---------- contadores ---------- */
-(function(){
-  var els = document.querySelectorAll('#stats .num');
-  var strip = document.getElementById('stats');
-  var done = false;
-  function run(){
-    if(done) return; done = true;
-    els.forEach(function(el){
-      var t = parseInt(el.getAttribute('data-t'),10)||0, pre = el.getAttribute('data-pre')||'', suf = el.getAttribute('data-suf')||'';
-      if(reduce){ el.textContent = pre+t+suf; return; }
-      var st = null, dur = 1400;
-      function step(ts){
-        if(!st) st = ts;
-        var p = Math.min((ts-st)/dur,1), e = 1-Math.pow(1-p,3);
-        el.textContent = pre+Math.round(t*e)+suf;
-        if(p<1) requestAnimationFrame(step);
-      }
-      el.textContent = pre+'0'+suf;
-      requestAnimationFrame(step);
-    });
-  }
-  new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ run(); o.disconnect(); } }); }, {threshold:.3}).observe(strip);
-})();
-
-/* ---------- inclinación 3D que sigue al puntero (interrumpible) ---------- */
-function tilt(el, max, selfSel){
-  if(reduce || !fine) return;
-  var cx=0, cy=0, tx=0, ty=0, raf=0;
-  function loop(){
-    cx += (tx-cx)*.12; cy += (ty-cy)*.12;
-    el.style.setProperty('--rx', (-cy*max).toFixed(2)+'deg');
-    el.style.setProperty('--ry', (cx*max).toFixed(2)+'deg');
-    if(Math.abs(tx-cx)>.002 || Math.abs(ty-cy)>.002){ raf = requestAnimationFrame(loop); } else { raf = 0; }
-  }
-  function kick(){ if(!raf) raf = requestAnimationFrame(loop); }
-  el.addEventListener('pointermove', function(e){
-    if(e.pointerType==='touch' || el.classList.contains('playing')) return;
-    var r = el.getBoundingClientRect();
-    tx = ((e.clientX-r.left)/r.width-.5)*2;
-    ty = ((e.clientY-r.top)/r.height-.5)*2;
-    el.style.setProperty('--mx', (e.clientX-r.left)+'px');
-    el.style.setProperty('--my', (e.clientY-r.top)+'px');
-    kick();
-  });
-  el.addEventListener('pointerleave', function(){ tx = 0; ty = 0; kick(); });
-}
-tilt(document.getElementById('heroTilt'), 7);
-tilt(document.getElementById('price'), 6);
-document.querySelectorAll('.pc').forEach(function(c){ tilt(c, 8); });
-(function(){
-  var v = document.getElementById('videoFrame');
-  document.getElementById('heroTilt').addEventListener('pointermove', function(e){ if(e.pointerType==='touch') return;
-    var r = v.getBoundingClientRect();
-    v.style.setProperty('--mx', (e.clientX-r.left)+'px');
-    v.style.setProperty('--my', (e.clientY-r.top)+'px');
-  });
-})();
-
-/* ---------- pista horizontal: arrastre con inercia, imán a la tarjeta y escala por distancia ---------- */
-function makeTrack(rootId){
-  var root = document.getElementById(rootId);
-  var track = root.querySelector('.track');
-  var origN = track.children.length;
-  if(!reduce){
-    Array.prototype.slice.call(track.children).forEach(function(c){ var k = c.cloneNode(true); k.setAttribute('aria-hidden','true'); track.appendChild(k); });
-    track.classList.add('free');
-  }
-  var cards = Array.prototype.slice.call(track.children);
-  function period(){ return cards.length>origN ? cards[origN].offsetLeft-cards[0].offsetLeft : 0; }
-  var prev = root.querySelector('[data-dir="-1"]'), next = root.querySelector('[data-dir="1"]');
-  var tk = 0;
-  function target(i){
-    i = clamp(i, 0, cards.length-1);
-    var c = cards[i];
-    return c.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft);
-  }
-  function nearest(x){
-    var best = 0, bd = 1e9;
-    cards.forEach(function(c,i){ var d = Math.abs(target(i)-x); if(d<bd){ bd = d; best = i; } });
-    return best;
-  }
-  function update(){
-    var tr = track.getBoundingClientRect(), mid = tr.left+parseFloat(getComputedStyle(track).paddingLeft)+cards[0].offsetWidth/2;
-    cards.forEach(function(c){
-      var r = c.getBoundingClientRect();
-      var off = (r.left+r.width/2)-mid;
-      var d = clamp(Math.abs(off)/(tr.width*.55),0,1);
-      c.style.setProperty('--d', d.toFixed(3));
-      c.style.setProperty('--s', off<0 ? '-1' : '1');
-    });
-  }
-  track.addEventListener('scroll', function(){ if(!tk){ tk = 1; requestAnimationFrame(function(){ tk = 0; update(); }); } }, {passive:true});
-  window.addEventListener('resize', update);
-  var down=false, sx=0, sl=0, lx=0, lt=0, v=0, moved=false, endT=0;
-  track.addEventListener('pointerdown', function(e){
-    if(e.pointerType==='touch') return;
-    down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; lx = e.clientX; lt = performance.now(); v = 0;
-    clearTimeout(endT);
-    track.classList.add('is-drag');
-    try{ track.setPointerCapture(e.pointerId); }catch(err){}
-  });
-  track.addEventListener('pointermove', function(e){
-    if(!down) return;
-    var dx = e.clientX-sx;
-    if(Math.abs(dx)>4) moved = true;
-    track.scrollLeft = sl-dx;
-    var per = period();
-    if(per && track.scrollLeft >= per){ track.scrollLeft -= per; sl -= per; }
-    var now = performance.now(), dt = now-lt;
-    if(dt>0){ v = .75*v + .25*((e.clientX-lx)/dt*1000); }
-    lx = e.clientX; lt = now;
-  });
-  function release(){
-    if(!down) return;
-    down = false;
-    // proyección de inercia (tasa de desaceleración 0.998) y luego imán a la tarjeta más cercana
-    var proj = (v/1000)*.998/(1-.998);
-    proj = clamp(proj, -track.clientWidth*1.2, track.clientWidth*1.2);
-    var i = nearest(track.scrollLeft - proj);
-    track.scrollTo({left: target(i), behavior: reduce ? 'auto' : 'smooth'});
-    endT = setTimeout(function(){ track.classList.remove('is-drag'); }, 650);
-  }
-  track.addEventListener('pointerup', release);
-  track.addEventListener('pointercancel', release);
-  track.addEventListener('click', function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-  function go(dir){ track.scrollTo({left: target(nearest(track.scrollLeft)+dir), behavior: reduce ? 'auto' : 'smooth'}); }
-  prev.addEventListener('click', function(){ go(-1); });
-  next.addEventListener('click', function(){ go(1); });
-  track.addEventListener('keydown', function(e){
-    if(e.key==='ArrowRight'){ e.preventDefault(); go(1); }
-    if(e.key==='ArrowLeft'){ e.preventDefault(); go(-1); }
-  });
-  cards.forEach(function(c,i){
-    c.style.setProperty('--k', i);
-    c.addEventListener('pointermove', function(e){ var r = c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); });
-  });
-  var vis = false, lastUser = 0, hov = false, touching = false, lastSet = -1;
-  new IntersectionObserver(function(es){ es.forEach(function(e){ vis = e.isIntersecting; if(vis) track.classList.add('in'); }); }, {threshold:.15}).observe(track);
-  function touched(){ lastUser = Date.now(); }
-  track.addEventListener('touchstart', function(){ touching = true; touched(); }, {passive:true});
-  ['touchend','touchcancel'].forEach(function(ev){ track.addEventListener(ev, function(){ touching = false; touched(); }, {passive:true}); });
-  track.addEventListener('scroll', function(){ if(lastSet>=0 && !down && Math.abs(track.scrollLeft-lastSet)>3){ touched(); } }, {passive:true});
-  ['pointerdown','keydown','touchstart'].forEach(function(ev){ track.addEventListener(ev, touched, {passive:true}); });
-  track.addEventListener('wheel', function(e){ if(Math.abs(e.deltaX) > Math.abs(e.deltaY)) touched(); }, {passive:true});
-  track.addEventListener('pointerup', touched);
-  prev.addEventListener('click', touched); next.addEventListener('click', touched);
-  track.addEventListener('pointerenter', function(e){ if(e.pointerType==='mouse') hov = true; });
-  track.addEventListener('pointerleave', function(){ hov = false; });
-  if(!reduce){
-    // desplazamiento continuo en bucle: acumulador propio porque scrollLeft se redondea a entero
-    var pos = track.scrollLeft, cur = .8;
-    (function tick(){
-      var active = !vis || down || touching || Date.now() < lastUser+2500;
-      if(active){ pos = track.scrollLeft; }
-      else {
-        cur += ((hov ? .22 : .8) - cur)*.08;
-        var per = period();
-        pos += cur;
-        if(per && pos >= per) pos -= per;
-        track.scrollLeft = pos; lastSet = track.scrollLeft;
-      }
-      requestAnimationFrame(tick);
-    })();
-  }
-  update();
-  requestAnimationFrame(update);
-  window.addEventListener('load', update);
-}
-makeTrack('trk-inc');
-makeTrack('trk-tes');
 
 /* ---------- frase que se enciende palabra por palabra ---------- */
 var stmt = document.getElementById('stmt');
@@ -1272,41 +1298,6 @@ document.addEventListener('click', function(e){
     trackBoth(mktEventName('Click en "Quiero entrar" (CTA intermedio, antes de llegar al precio)', 'AddToCart'));
   }
 });
-
-/* ---------- palabras que suben en los titulares ---------- */
-(function(){
-  if(reduce) return;
-  function wrap(node, st){
-    Array.prototype.slice.call(node.childNodes).forEach(function(n){
-      if(n.nodeType===3){
-        var f = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(function(t){
-          if(!t) return;
-          if(/^\s+$/.test(t)){ f.appendChild(document.createTextNode(' ')); return; }
-          var o = document.createElement('span'); o.className = 'wd'; o.setAttribute('aria-hidden','true');
-          var i = document.createElement('span'); i.textContent = t; i.style.setProperty('--w', st.i++);
-          o.appendChild(i); f.appendChild(o);
-        });
-        n.parentNode.replaceChild(f, n);
-      } else if(n.nodeType===1){ wrap(n, st); }
-    });
-  }
-  document.querySelectorAll('h1.rv, .h-sec.rv, .final h2.rv').forEach(function(h){
-    h.setAttribute('aria-label', h.textContent.replace(/\s+/g,' ').trim());
-    wrap(h, {i:0}); h.classList.add('split');
-  });
-})();
-/* ---------- botones magnéticos ---------- */
-if(!reduce && fine){
-  document.querySelectorAll('.btn').forEach(function(b){
-    b.addEventListener('pointermove', function(e){
-      var r = b.getBoundingClientRect();
-      b.style.setProperty('--tx', ((e.clientX-r.left-r.width/2)*.18).toFixed(1)+'px');
-      b.style.setProperty('--ty', ((e.clientY-r.top-r.height/2)*.28).toFixed(1)+'px');
-    });
-    b.addEventListener('pointerleave', function(){ b.style.setProperty('--tx','0px'); b.style.setProperty('--ty','0px'); });
-  });
-}
 
 /* ---------- precio: baja de $49 a $33, con plan anual ---------- */
 (function(){
@@ -1437,33 +1428,6 @@ if(!reduce && fine){
   /* inclinación en las baldosas */
   /* móvil: se encienden con el scroll */
   if(!fine && !reduce){ var io3=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('lit', e.isIntersecting); }); },{rootMargin:'-36% 0px -36% 0px'}); document.querySelectorAll('.sc,.tile,.dd').forEach(function(el){ io3.observe(el); }); }
-})();
-
-(function(){
-  try{var d=document.documentElement,K='mk-theme',s=null;
-  try{s=localStorage.getItem(K)}catch(e){}
-  if(s==='light')d.setAttribute('data-theme','light');
-  function mount(){
-    if(document.querySelector('.thm'))return;
-    var b=document.createElement('button');b.className='thm';b.type='button';
-    b.setAttribute('aria-label','Cambiar entre modo claro y oscuro');
-    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></g><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>';
-    b.addEventListener('click',function(e){
-      var light=d.getAttribute('data-theme')==='light';
-      var apply=function(){if(light)d.removeAttribute('data-theme');else d.setAttribute('data-theme','light');
-        try{localStorage.setItem(K,light?'dark':'light')}catch(_){}
-        var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',light?'#0c0c0c':'#f6f5f2')};
-      var red=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-      if(document.startViewTransition&&!red){
-        var x=e.clientX,y=e.clientY,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
-        var t=document.startViewTransition(apply);
-        t.ready.then(function(){d.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+r+'px at '+x+'px '+y+'px)']},{duration:650,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'})}).catch(function(){});
-      }else apply();
-    });
-    document.body.appendChild(b);
-  }
-  if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
-  }catch(e){}
 })();
 
 /* ---------- móvil: lo que en escritorio reacciona al mouse, aquí reacciona al scroll ---------- */

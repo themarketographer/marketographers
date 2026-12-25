@@ -839,6 +839,23 @@ footer .mark i{color:#fddc5b}
 .hero mark,.hero .mark{background:linear-gradient(transparent 64%,#fff 64%)}
 .hero .meta,.hero .lead{color:#181818}
 .nav .btn-p,.nav .cta-n{background:#181818;color:#fff}
+
+/* ---------- Mejoras ux-ui sobre la versión combinada ---------- */
+.hcw{position:absolute;container-type:inline-size}
+.hcw img{display:block;width:100%;height:auto}
+.hcw .tag{position:absolute;left:69%;top:29%;width:20%;transform:translate(-50%,-50%) rotate(1deg);text-align:center;font-family:var(--fd);font-weight:400;font-size:10.5cqw;line-height:1;color:#181818;white-space:nowrap}
+.hc-hero.hcw{left:auto;right:clamp(-80px,-4vw,-30px);bottom:-300px;width:clamp(130px,11vw,160px)}
+.hero{padding-bottom:clamp(230px,17vw,270px)}
+/* El texto del video baja a la esquina para dejar la cara libre */
+.hero .video .poster.hook{justify-content:flex-end;padding-right:clamp(18px,50%,560px);background:linear-gradient(0deg,rgba(12,12,12,.82) 0%,rgba(12,12,12,.5) 30%,rgba(12,12,12,0) 58%)}
+.hero .video .poster.hook b{font-size:clamp(1rem,1.8vw,1.45rem);max-width:15ch}
+.dcta{margin-top:clamp(18px,2.4vw,28px)}
+@media(max-width:900px){.hc-escenas{display:none}}
+@media(max-width:640px){
+  .hero{padding-bottom:clamp(60px,8vw,110px)}
+  .hc-hero.hcw{position:static;display:block;width:92px;margin:10px 0 -26px auto}
+  .hero .video .poster.hook{padding-right:96px;background:linear-gradient(0deg,rgba(12,12,12,.9) 0%,rgba(12,12,12,.55) 38%,rgba(12,12,12,0) 66%)}
+}
 </style>
 <script>
 /* Las librerías de medición cargan al primer toque o 2,5 s después de cargar la página. Los eventos quedan en cola y no se pierden. */
@@ -977,7 +994,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
           <span class="poster hook"><small data-t="home_hero.t04">Dale play</small><b data-t="home_hero.t05">Tu PDF con precios sigue en <mark>"leído"</mark>. ¿Quieres saber por qué?</b></span><span class="play"><svg viewBox="0 0 24 24" width="30" height="30" fill="#181818" style="margin-left:4px"><path d="M8 5v14l11-7z"/></svg></span>
         </button>
       </div>
-      <img class="hc hc-hero" src="/assets/hombre-camara/hc-1-precio.webp" alt="El hombre cabeza de cámara señalando una etiqueta de precio" width="413" height="900" loading="eager">
+      <span class="hc hc-hero hcw"><img src="/assets/hombre-camara/hc-1-precio.webp" alt="El hombre cabeza de cámara señalando una etiqueta de precio" width="413" height="900" loading="eager"><b class="tag" aria-hidden="true">$50</b></span>
     </div>
   </div>
 </section>
@@ -1023,6 +1040,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
         <li><b data-t="home_dentro.t06">Grupo de WhatsApp</b><span data-t="home_dentro.t07">Aquí preguntas lo que te da pena preguntar en Instagram.</span></li>
         <li><b data-t="home_dentro.t12">Cursos, retos y herramientas</b><span data-t="home_dentro.t13">Se abren con tu membresía, sin pagar nada aparte.</span></li>
       </ul>
+      <p class="dcta"><a class="btn btn-p cta-planes" href="#planes">Quiero entrar a la comunidad</a></p>
       <img class="hc hc-dentro" src="/assets/hombre-camara/hc-4-saludo.webp" alt="El hombre cabeza de cámara saludando con una taza de café" width="406" height="900" loading="lazy">
     </div>
   </div>

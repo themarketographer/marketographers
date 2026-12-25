@@ -825,6 +825,13 @@ footer .mark i{color:#fddc5b}
 .hc-dentro{position:static;display:block;margin:clamp(18px,3vw,30px) 0 0 auto;width:clamp(96px,11vw,150px)}
 :root[data-theme="light"] .final mark:not(.neg){background:none;color:#181818;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em}
 .final h2{max-width:20ch}
+
+/* ---------- Variante plastilina (objetos al estilo de las portadas de Nas) ---------- */
+.incluye .row{grid-template-columns:clamp(56px,7vw,84px) minmax(0,1fr) minmax(0,1fr);gap:8px clamp(16px,3vw,40px)}
+.pl{width:clamp(56px,7vw,84px);height:clamp(56px,7vw,84px);object-fit:contain;filter:drop-shadow(0 10px 14px rgba(24,24,24,.16));transition:transform .3s var(--ease)}
+@media(hover:hover) and (pointer:fine){.incluye .row:hover .pl{transform:rotate(-6deg) scale(1.08)}}
+@media(max-width:900px){.incluye .row{grid-template-columns:64px 1fr;align-items:start}.incluye .row p{grid-column:2;justify-self:start;text-align:left}.incluye .row .pl{grid-row:1/span 2;width:64px;height:64px}}
+@media(prefers-reduced-motion:reduce){.pl{transition:none}}
 </style>
 <script>
 /* Las librerías de medición cargan al primer toque o 2,5 s después de cargar la página. Los eventos quedan en cola y no se pierden. */
@@ -1169,8 +1176,9 @@ const faqs = [
 document.getElementById('pgrid').innerHTML = problemCards.map(function(c,i){
   return '<li class="row rv" style="--i:'+i+'"><h3>'+esc(c.t)+'</h3><p>'+esc(c.p)+'</p></li>';
 }).join('');
+var INC_IMG=['clases','recursos','whatsapp','pasos','feedback','resultados'];
 document.getElementById('inc-list').innerHTML = includesCards.map(function(c,i){
-  return '<li class="row rv" style="--i:'+(i%3)+'"><h3>'+esc(c.t)+'</h3><p>'+esc(c.p)+'</p></li>';
+  return '<li class="row rv" style="--i:'+(i%3)+'"><img class="pl" src="/assets/plastilina/'+INC_IMG[i]+'.webp" alt="" width="72" height="72" loading="lazy"><h3>'+esc(c.t)+'</h3><p>'+esc(c.p)+'</p></li>';
 }).join('');
 var destacados = ['Lucas Milde','Victor Villarroel','Jair Lidioma','Ricardo Araque'];
 document.getElementById('tes-list').innerHTML = testimonios.filter(function(t){ return destacados.indexOf(t.n)>-1; }).sort(function(a,b){ return destacados.indexOf(a.n)-destacados.indexOf(b.n); }).map(function(t,i){

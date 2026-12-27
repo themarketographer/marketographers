@@ -853,6 +853,84 @@ footer .mark i{color:#fddc5b}
 /* Video propio: sin interfaz de YouTube y sin el hombre cámara tapando los controles */
 .video video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000;object-fit:contain;border-radius:inherit}
 body.vsl-on .hc-hero{opacity:0;transition:opacity .3s}
+
+/* =====================================================================
+   Versión Apple: profundidad, superficies y escenas con más contenido
+   ===================================================================== */
+:root{--ease-out-strong:cubic-bezier(.23,1,.32,1)}
+/* Sin cejas */
+.eyebrow{display:none!important}
+
+/* ---------- Tres escenas ---------- */
+.scenes{background:linear-gradient(180deg,#f4f2ed 0%,#ebe8e1 100%)}
+.scenes .top.center{padding-right:clamp(0px,24vw,330px);margin-bottom:clamp(36px,5vw,64px)}
+.scenes .wl{font-size:clamp(2.1rem,4.8vw,3.9rem);max-width:17ch}
+.hc-escenas{position:absolute!important;right:clamp(0px,3vw,48px);bottom:calc(-1 * clamp(36px,5vw,64px) + 2px);height:clamp(250px,25vw,350px)!important;width:auto!important;margin:0!important;grid-row:auto!important;grid-column:auto!important;z-index:0;filter:drop-shadow(0 22px 24px rgba(24,24,24,.22))}
+.sgrid{position:relative;z-index:1;align-items:stretch;gap:clamp(16px,2vw,28px)}
+.sc{display:flex;flex-direction:column;padding:12px 12px clamp(20px,2vw,28px);border:0!important;border-radius:34px;background:linear-gradient(180deg,#fff 0%,#fcfbf9 100%);box-shadow:0 0 0 1px rgba(24,24,24,.05),0 1px 2px rgba(24,24,24,.05),0 14px 28px -10px rgba(24,24,24,.1),0 44px 80px -34px rgba(24,24,24,.22);transition:transform .45s var(--ease-out-strong),box-shadow .45s var(--ease-out-strong)}
+@media(hover:hover) and (pointer:fine){.sc:hover{transform:translateY(-8px);box-shadow:0 0 0 1px rgba(24,24,24,.06),0 2px 4px rgba(24,24,24,.05),0 24px 40px -12px rgba(24,24,24,.14),0 60px 100px -34px rgba(24,24,24,.3)}}
+.sc .when{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin:8px 8px 14px;padding:7px 14px;border-radius:999px;background:rgba(24,24,24,.055);color:var(--ink);font-size:.8rem;letter-spacing:0;text-transform:none;font-weight:600}
+.sc .when::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--neg);box-shadow:0 0 0 3px rgba(224,64,64,.16)}
+.sc h2{font-size:clamp(1.45rem,2vw,1.75rem);margin:22px 14px 8px;line-height:1.12}
+.sc>p:last-child{margin:0 14px;color:var(--mut);font-size:1rem;line-height:1.5}
+.chat,.viral,.agenda{min-height:290px;flex:0 0 auto;border:0!important;border-radius:24px;background:#f3f1ec!important;box-shadow:inset 0 0 0 1px rgba(24,24,24,.04)}
+/* chat */
+.chat{padding:0;gap:8px;overflow:hidden;align-content:start}
+.chat-h{display:flex;align-items:center;gap:10px;padding:14px 16px;background:rgba(255,255,255,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(24,24,24,.06);margin-bottom:6px}
+.chat-h .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9rem;color:#fff;background:linear-gradient(135deg,#8e8e93,#5b5b60)}
+.chat-h b{display:block;font-size:.92rem;line-height:1.15}.chat-h small{display:block;color:#34a853;font-size:.72rem;font-weight:600}
+.chat .b{margin:0 14px;font-size:.92rem;padding:10px 14px;border-radius:20px;box-shadow:0 1px 2px rgba(24,24,24,.06)}
+.chat .b.in{background:#fff!important;color:var(--ink)!important;border-bottom-left-radius:6px}
+.chat .b.out{background:#fddc5b!important;color:#181818!important;border-bottom-right-radius:6px}
+.chat .seen{margin:0 18px 12px;color:#8e8e93}
+.js .sc.rv.in .chat .b:nth-child(2){animation-delay:0s}.js .sc.rv.in .chat .b:nth-child(3){animation-delay:.3s}.js .sc.rv.in .chat .b:nth-child(4){animation-delay:.6s}.js .sc.rv.in .chat .b:nth-child(5){animation-delay:.9s}
+/* reel viral */
+.viral{padding:14px;gap:12px;align-content:center}
+.vn{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:14px;row-gap:0;padding:16px 18px;border:0!important;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(24,24,24,.06),0 10px 20px -10px rgba(24,24,24,.12)}
+.vn svg:first-child{grid-row:1/3;width:44px;height:44px;padding:11px;border-radius:14px;color:#fff;background:linear-gradient(135deg,#ff6b81,#e0334d);box-shadow:0 8px 14px -6px rgba(224,51,77,.55)}
+.vn.zero svg:first-child{background:linear-gradient(135deg,#b4b4ba,#8e8e93);box-shadow:0 8px 14px -6px rgba(24,24,24,.3);color:#fff}
+.vn b{font-size:clamp(2rem,3.4vw,2.6rem);line-height:1;grid-column:2;grid-row:1}
+.vn small{grid-column:2;grid-row:2;margin-top:2px}
+.vn .spark{grid-column:3;grid-row:1/3;width:84px;height:32px;padding:0;background:none;box-shadow:none;border-radius:0}
+.vn .spark.up{color:#e0334d}.vn .spark.flat{color:#b4b4ba}
+.vn.zero b{color:var(--neg)}
+/* agenda */
+.agenda{padding:14px;gap:8px;align-content:center}
+.agenda p{display:grid;grid-template-columns:12px 4.4rem 1fr;gap:12px;align-items:center;padding:14px 16px!important;border:0!important;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(24,24,24,.05),0 8px 16px -10px rgba(24,24,24,.1);font-size:.74rem;letter-spacing:.05em}
+.agenda p i{display:block!important;width:12px;height:12px;border-radius:50%;background:#fddc5b;box-shadow:0 0 0 3px rgba(253,220,91,.35)}
+.agenda p.empty i{background:none;border:2px dashed #b4b4ba;box-shadow:none}
+.agenda p b{font-size:.98rem}
+.agenda p.empty{background:rgba(255,255,255,.55);box-shadow:none}
+.scenes .escap{text-align:center!important;margin-top:clamp(32px,4vw,56px)}
+@media(max-width:980px){.scenes .top.center{padding-right:0}.sc{padding-top:12px!important;border-top:0!important}.sgrid{gap:18px}}
+
+/* ---------- Precio ---------- */
+.pz{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(20px,4vw,56px);align-items:center}
+.pst{max-width:640px}
+:root[data-theme="light"] .price{--ink:#f6f5f2;--mut:rgba(246,245,242,.62);--line:rgba(255,255,255,.12);--accent:#fddc5b;--accent-ink:#181818;--accent-t:#fddc5b;position:relative;overflow:hidden;color:#f6f5f2;border:0;border-radius:36px;padding:clamp(24px,3vw,40px);background:radial-gradient(90% 60% at 50% -8%,rgba(253,220,91,.26),transparent 60%),linear-gradient(180deg,#2a2a2e 0%,#151517 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.2),0 2px 4px rgba(24,24,24,.12),0 28px 50px -14px rgba(24,24,24,.38),0 70px 110px -34px rgba(24,24,24,.5)}
+.price::after{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none}
+:root[data-theme="light"] .price .ribbon{background:rgba(253,220,91,.14);color:#fddc5b;box-shadow:inset 0 0 0 1px rgba(253,220,91,.35);margin-bottom:18px}
+:root[data-theme="light"] .price .pn{color:#fff;text-shadow:0 2px 30px rgba(253,220,91,.35)}
+:root[data-theme="light"] .price .old{color:rgba(255,255,255,.45)}
+:root[data-theme="light"] .price .bill{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);border:0}
+:root[data-theme="light"] .price .bill-thumb{background:#fddc5b;box-shadow:0 6px 14px -4px rgba(253,220,91,.5)}
+:root[data-theme="light"] .price .bill button{color:rgba(255,255,255,.7)}
+:root[data-theme="light"] .price .bill button[aria-pressed=true]{color:#181818}
+:root[data-theme="light"] .price .bill button i,:root[data-theme="light"] .price .bill button:not([aria-pressed=true]) i{background:rgba(253,220,91,.18);color:#fddc5b}
+:root[data-theme="light"] .price .btn-p{background:#fddc5b;color:#181818;box-shadow:0 10px 30px -8px rgba(253,220,91,.55),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .25s var(--ease-out-strong),box-shadow .25s,background .25s}
+@media(hover:hover) and (pointer:fine){:root[data-theme="light"] .price .btn-p:hover{background:#ffe680;transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(253,220,91,.7),inset 0 1px 0 rgba(255,255,255,.6)}}
+:root[data-theme="light"] .price .btn-p:active{transform:scale(.98)}
+.pd{margin:6px 0 22px}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 26px;width:auto;height:auto}
+.pi{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:1rem;font-weight:400;margin:0;transition:background .3s,transform .3s var(--ease-out-strong)}
+@media(hover:hover) and (pointer:fine){.pi:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}}
+.pico{flex:0 0 48px;width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.pi strong{display:block;font-size:.98rem;font-weight:600;line-height:1.25;color:#fff}
+.pi p{display:block!important;margin:3px 0 0;font-size:.8rem;line-height:1.4;color:var(--mut)}
+.price .note{color:var(--mut)}
+@media(max-width:860px){.pz{grid-template-columns:1fr}.hc-precio{display:none}}
+@media(max-width:600px){.pl{grid-template-columns:1fr;gap:10px}.pi{padding:12px 14px}.price{padding:22px 16px 18px}}
+@media(prefers-reduced-motion:reduce){.sc,.pi,:root[data-theme="light"] .price .btn-p{transition:none}.js .sc.rv.in .chat .b{animation:none}}
 </style>
 <script>
 /* Las librerías de medición cargan al primer toque o 2,5 s después de cargar la página. Los eventos quedan en cola y no se pierden. */
@@ -1005,7 +1083,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   </div>
 </section>
 
-<section class="scenes" id="escenas" data-oculto="no" data-ta="data-oculto:home_vis.escenas"><div class="wrap-w"><div class="top center"><img class="hc hc-escenas" src="/assets/hombre-camara/hc-2-celular.webp" alt="El hombre cabeza de cámara mirando su celular con los hombros caídos" width="315" height="900" loading="lazy"><span data-t="home_escenas.t01" class="eyebrow neg rv">Tres escenas de ejemplo</span><p data-t="home_escenas.t02" class="wl" data-wl="Si una de estas escenas te suena, tu problema se llama ventas.">Si una de estas escenas te suena, tu problema se llama ventas.</p></div><div class="sgrid"><article class="sc rv" style="--i:0"><span data-t="home_escenas.t03" class="when">Viernes, 10:47 pm</span><div class="chat"><p data-t="home_escenas.t04" class="b in">Hola, ¿cuánto cobras por una sesión?</p><p class="b out">¿$50?</p><p data-t="home_escenas.t05" class="b in">Uy, otro me cobra $30</p><p data-t="home_escenas.t06" class="b out">Te la dejo en $35</p><p data-t="home_escenas.t07" class="seen">Visto 10:52 pm</p></div><h2 data-t="home_escenas.t08">Negociaste contra ti</h2><p data-t="home_escenas.t09">Pusiste el precio mirando al vecino y lo bajaste antes de que te lo pidieran.</p></article><article class="sc rv" style="--i:1"><span data-t="home_escenas.t10" class="when">Domingo, 8:15 pm</span><div class="viral"><div class="vn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.8a4.3 4.3 0 0 1 7.5 2.5c0 5.6-7.5 10.2-7.5 10.2z"/></svg><b data-count="2300">2.300</b><small data-t="home_escenas.t11">me gusta</small></div><div class="vn zero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><b>0</b><small data-t="home_escenas.t12">consultas</small></div></div><h2 data-t="home_escenas.t13">El reel que se hizo viral</h2><p data-t="home_escenas.t14">Los likes se sienten como aplausos, y los aplausos no pagan el alquiler.</p></article><article class="sc rv" style="--i:2"><span data-t="home_escenas.t15" class="when">Lunes, 9:02 am</span><div class="agenda"><p data-tx="home_escenas.t16"><i></i>Semana 1<b data-t="home_escenas.t17">Boda de la prima</b></p><p data-tx="home_escenas.t18" class="empty"><i></i>Semana 2<b data-t="home_escenas.t19">Libre</b></p><p data-tx="home_escenas.t20" class="empty"><i></i>Semana 3<b data-t="home_escenas.t21">Libre</b></p><p data-tx="home_escenas.t22" class="empty"><i></i>Semana 4<b data-t="home_escenas.t23">¿Alguna recomendación?</b></p></div><h2 data-t="home_escenas.t24">Cada mes es una ruleta</h2><p data-t="home_escenas.t25">Vives del boca a boca, y el boca a boca no responde mensajes.</p></article></div><p data-t="home_escenas.t26" class="escap rv">Las tres tienen arreglo, y el arreglo se enseña en clase, con tarea para ese mismo día.</p></div></section><section class="problem" id="problema" data-oculto="no" data-ta="data-oculto:home_vis.problema">
+<section class="scenes" id="escenas" data-oculto="no" data-ta="data-oculto:home_vis.escenas"><div class="wrap-w"><div class="top center"><img class="hc hc-escenas" src="/assets/hombre-camara/hc-2-celular.webp" alt="El hombre cabeza de cámara mirando su celular con los hombros caídos" width="315" height="900" loading="lazy"><span data-t="home_escenas.t01" class="eyebrow neg rv">Tres escenas de ejemplo</span><p data-t="home_escenas.t02" class="wl" data-wl="Si una de estas escenas te suena, tu problema se llama ventas.">Si una de estas escenas te suena, tu problema se llama ventas.</p></div><div class="sgrid"><article class="sc rv" style="--i:0"><span data-t="home_escenas.t03" class="when">Viernes, 10:47 pm</span><div class="chat"><div class="chat-h"><span class="av" aria-hidden="true">C</span><span><b>Cliente nuevo</b><small>en línea</small></span></div><p data-t="home_escenas.t04" class="b in">Hola, ¿cuánto cobras por una sesión?</p><p class="b out">¿$50?</p><p data-t="home_escenas.t05" class="b in">Uy, otro me cobra $30</p><p data-t="home_escenas.t06" class="b out">Te la dejo en $35</p><p data-t="home_escenas.t07" class="seen">Visto 10:52 pm</p></div><h2 data-t="home_escenas.t08">Negociaste contra ti</h2><p data-t="home_escenas.t09">Pusiste el precio mirando al vecino y lo bajaste antes de que te lo pidieran.</p></article><article class="sc rv" style="--i:1"><span data-t="home_escenas.t10" class="when">Domingo, 8:15 pm</span><div class="viral"><div class="vn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.8a4.3 4.3 0 0 1 7.5 2.5c0 5.6-7.5 10.2-7.5 10.2z"/></svg><b data-count="2300">2.300</b><small data-t="home_escenas.t11">me gusta</small><svg class="spark up" viewBox="0 0 84 32" aria-hidden="true"><path d="M2 28 L16 24 L30 25 L44 16 L58 12 L70 6 L82 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="vn zero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><b>0</b><small data-t="home_escenas.t12">consultas</small><svg class="spark flat" viewBox="0 0 84 32" aria-hidden="true"><path d="M2 27 L82 27" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 7"/></svg></div></div><h2 data-t="home_escenas.t13">El reel que se hizo viral</h2><p data-t="home_escenas.t14">Los likes se sienten como aplausos, y los aplausos no pagan el alquiler.</p></article><article class="sc rv" style="--i:2"><span data-t="home_escenas.t15" class="when">Lunes, 9:02 am</span><div class="agenda"><p data-tx="home_escenas.t16"><i></i>Semana 1<b data-t="home_escenas.t17">Boda de la prima</b></p><p data-tx="home_escenas.t18" class="empty"><i></i>Semana 2<b data-t="home_escenas.t19">Libre</b></p><p data-tx="home_escenas.t20" class="empty"><i></i>Semana 3<b data-t="home_escenas.t21">Libre</b></p><p data-tx="home_escenas.t22" class="empty"><i></i>Semana 4<b data-t="home_escenas.t23">¿Alguna recomendación?</b></p></div><h2 data-t="home_escenas.t24">Cada mes es una ruleta</h2><p data-t="home_escenas.t25">Vives del boca a boca, y el boca a boca no responde mensajes.</p></article></div><p data-t="home_escenas.t26" class="escap rv">Las tres tienen arreglo, y el arreglo se enseña en clase, con tarea para ese mismo día.</p></div></section><section class="problem" id="problema" data-oculto="no" data-ta="data-oculto:home_vis.problema">
   <div class="wrap-w prob">
     <div class="ptxt">
       <span data-t="home_problema.t01" class="eyebrow neg rv">¿Te has sentido así?</span>
@@ -1208,7 +1286,8 @@ document.getElementById('tes-list').innerHTML = testimonios.filter(function(t){ 
 }).join('');
 var PICO = {cam:ICONS[0],play:PLAY,chat:ICONS[2],book:ICONS[1],mail:MAIL,chat2:ICONS[4]};
 document.getElementById('plist').innerHTML = pricingFeatures.map(function(f){
-  return '<p class="pi"><span class="tick" aria-hidden="true"></span>'+esc(f.t)+'</p>';
+  var PIMG={cam:'clases',play:'pasos',chat:'whatsapp',book:'recursos',mail:'resultados',chat2:'feedback'};
+  return '<div class="pi"><img class="pico" src="/assets/plastilina/'+PIMG[f.i]+'.webp" alt="" width="44" height="44" loading="lazy"><div><strong>'+esc(f.t)+'</strong><p>'+esc(f.p)+'</p></div></div>';
 }).join('');
 document.getElementById('fl').innerHTML = faqs.map(function(f){
   return '<div class="fi"><button type="button" aria-expanded="false"><span>'+esc(f.q)+'</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="fa"><div><p>'+esc(f.a)+'</p></div></div></div>';

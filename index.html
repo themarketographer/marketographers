@@ -849,6 +849,10 @@ footer .mark i{color:#fddc5b}
   .hc-hero.hcw{position:static;display:block;width:92px;margin:10px 0 -26px auto}
   .hero .video .poster.hook{padding-right:96px;background:linear-gradient(0deg,rgba(12,12,12,.9) 0%,rgba(12,12,12,.55) 38%,rgba(12,12,12,0) 66%)}
 }
+
+/* Video propio: sin interfaz de YouTube y sin el hombre cámara tapando los controles */
+.video video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000;object-fit:contain;border-radius:inherit}
+body.vsl-on .hc-hero{opacity:0;transition:opacity .3s}
 </style>
 <script>
 /* Las librerías de medición cargan al primer toque o 2,5 s después de cargar la página. Los eventos quedan en cola y no se pierden. */
@@ -1220,15 +1224,20 @@ document.querySelectorAll('.fi button').forEach(function(b){
 (function(){
   var frame = document.getElementById('videoFrame');
   frame.addEventListener('click', function(){
-    var iframe = document.createElement('iframe');
-    iframe.src = 'https://www.youtube-nocookie.com/embed/'+frame.getAttribute('data-yt')+'?autoplay=1&rel=0&playsinline=1';
-    iframe.title = 'The Marketographers';
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-    iframe.allowFullscreen = true;
-    frame.textContent = '';
-    frame.appendChild(iframe);
-    frame.classList.add('is-playing');
-    document.getElementById('heroTilt').classList.add('playing');
+    /* Video propio (sin interfaz ni subtítulos automáticos de YouTube) */
+    var box = document.createElement('div');
+    box.className = frame.className + ' is-playing';
+    box.id = 'videoFrame';
+    var v = document.createElement('video');
+    v.src = 'https://res.cloudinary.com/dplhu2z6j/video/upload/v1790279898/VSL_Low_gui95k.mp4';
+    v.poster = '/assets/hero-hook.jpg';
+    v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+    v.setAttribute('controlslist','nodownload noremoteplayback');
+    v.setAttribute('aria-label','The Marketographers');
+    box.appendChild(v);
+    frame.replaceWith(box);
+    var p = v.play(); if(p && p.catch) p.catch(function(){});
+    document.getElementById('heroTilt').classList.add('playing'); document.body.classList.add('vsl-on');
   }, {once:true});
 })();
 

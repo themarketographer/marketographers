@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Marketographers">
 <meta property="og:title" content="The Marketographers | Marketing para fotógrafos">
-<meta property="og:description" content="Tu cliente ideal ya eligió al fotógrafo que sí sabe venderse. Únete a la comunidad de marketing para fotógrafos más activa del mundo.">
+<meta property="og:description" content="¿Crees que te mereces clientes solo porque tomas buenas fotos? Únete a la comunidad de marketing para fotógrafos más activa del mundo.">
 <meta property="og:image" content="https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1785200397/Banner_z6b496.png">
 <meta property="og:url" content="https://marketographers.com/">
 <meta property="og:locale" content="es_LA">
@@ -21,7 +21,7 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Marketographers | Marketing para fotógrafos">
-<meta name="twitter:description" content="Tu cliente ideal ya eligió al fotógrafo que sí sabe venderse. Únete a la comunidad de marketing para fotógrafos más activa del mundo.">
+<meta name="twitter:description" content="¿Crees que te mereces clientes solo porque tomas buenas fotos? Únete a la comunidad de marketing para fotógrafos más activa del mundo.">
 <meta name="twitter:image" content="https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1785200397/Banner_z6b496.png">
 
 <!-- Favicon -->
@@ -1146,6 +1146,32 @@ main .h-sec,main .dg-txt .h-sec,main .about h2,main .final h2{font-size:clamp(1.
   .hc-final{height:270px;margin:20px auto -128px}
 }
 @media(max-width:380px){.price .btn{font-size:.88rem;padding-inline:10px}.hm-hero{height:168px;right:-6px;bottom:calc(100% - 70px)}.hero .cta .btn{font-size:.84rem;padding-inline:14px}}
+/* ---------- Textos de Pablo ---------- */
+.inc-h{display:contents}
+.inc-b{all:unset;color:inherit;font:inherit}
+.incluye .row p,.hero .lead,.dg-txt .lead,.about p{text-wrap:pretty}
+.inc-b{user-select:none}
+@media(min-width:901px){.incluye .row{grid-template-columns:64px minmax(0,.55fr) minmax(0,1fr)}.incluye .row p{text-align:left;justify-self:stretch;max-width:62ch}}
+.final .fin-p{max-width:56ch;margin:16px auto 0;color:#181818;font-size:clamp(1rem,1.2vw,1.1rem);line-height:1.55;text-wrap:pretty}
+.final .fin-p+.btn{margin-top:24px}
+/* el chat va pegado al título, porque "así" lo señala */
+@media(max-width:980px){.dg-demo{order:2}.dg-txt .lead{order:3;margin-top:0}}
+@media(max-width:700px){
+  .incluye .rows{border-top:1px solid var(--line);column-gap:14px}
+  .incluye .row{display:contents}.incluye .row>.inc-h,.incluye .row.open>p{grid-row:auto}
+  .phone{box-shadow:0 1px 3px rgba(24,24,24,.2),0 12px 20px -12px rgba(24,24,24,.4)}
+  .about .h i{display:none}.about .h span{display:block}.about [data-t="home_sobre.t04"]{clear:both;padding-top:6px}
+  .inc-h{display:grid;grid-template-columns:44px minmax(0,1fr) 14px;align-items:center;gap:10px;position:relative;padding:10px 0;min-height:64px;border-bottom:1px solid var(--line);order:var(--o)}
+  .inc-h h3{margin:0}
+  .inc-b{cursor:pointer}.inc-b::after{content:"";position:absolute;inset:0}
+  .inc-b:focus-visible::after{outline:2px solid var(--ink);outline-offset:-2px;border-radius:12px}
+  .inc-h::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s var(--ease)}
+  .open .inc-h::after{transform:translateY(2px) rotate(225deg)}
+  .incluye .row.open p{display:block;grid-column:1/-1;order:calc(var(--o) + 1);margin:0;padding:14px 0 16px;border-bottom:1px solid var(--line);font-size:.92rem;line-height:1.5;color:var(--mut);text-align:left;max-width:none}
+  .final .fin-p{font-size:.94rem;line-height:1.5;margin-top:12px}
+  .hm-pre{top:auto;bottom:-92px}
+}
+@media(prefers-reduced-motion:reduce){.inc-h::after{transition:none}}
 </style>
 <script>
 /* Las librerías de medición cargan al primer toque o 2,5 s después de cargar la página. Los eventos quedan en cola y no se pierden. */
@@ -1273,9 +1299,9 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <section class="hero">
   <div class="hgrid">
     <div class="head">
-      <h1 data-t="home_hero.t02" class="h-hero">Tu cliente ideal ya eligió. Eligió al fotógrafo <mark>que sí sabe venderse.</mark></h1>
-      <p data-t="home_hero.t03" class="lead rv" style="--i:2">Dale 90 segundos al video. Si no te interesa, no perdiste nada.</p>
-      <p class="cta rv" style="--i:3"><a data-tx="home_hero.t09" class="btn btn-p cta-planes" href="#planes">Quiero entrar a la comunidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="meta"><b>+500</b> fotógrafos de <b>17</b> países</span></p>
+      <h1 data-t="home_hero.t02" class="h-hero">¿Crees que te mereces clientes <mark>solo porque tomas buenas fotos?</mark></h1>
+      <p data-t="home_hero.t03" class="lead rv" style="--i:2">Instagram está lleno de fotógrafos talentosos y quebrados. En Marketographers nos juntamos dos veces por semana para que aprendas a vender lo que ya sabes hacer bien.</p>
+      <p class="cta rv" style="--i:3"><a data-tx="home_hero.t09" class="btn btn-p cta-planes" href="#planes">Quiero entrar a la comunidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="meta"><b>+500</b> fotógrafos de <b>+17</b> países</span></p>
     </div>
     <div class="stage rv" style="--i:2" id="stage">
       <img class="hc hc-m hm-hero" src="/assets/hombre-camara/hc-6-senala.webp" alt="" width="367" height="900" loading="lazy">
@@ -1314,13 +1340,8 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <section class="dialogo" id="problema" data-oculto="no">
   <div class="wrap-w dg">
     <div class="dg-txt">
-      <h2 class="h-sec rv">Te preguntan cuánto cobras y contestas con otra pregunta.</h2>
-      <p class="lead rv" style="--i:1">Mira cómo termina esa conversación.</p>
-      <ul class="dg-list rv" style="--i:2">
-        <li><b>Cobras poco porque no sabes venderte</b><span>Piensas que el mercado está saturado o que en tu ciudad no pagan bien.</span></li>
-        <li><b>Dependes del boca a boca</b><span>Tu negocio queda en manos del algoritmo, sin una estrategia real.</span></li>
-        <li><b>Editas solito hasta las 3am</b><span>Trabajas hasta en Navidad y llevas días sin ver a tu familia.</span></li>
-      </ul>
+      <h2 class="h-sec rv">Te preguntan cuánto cobras y contestas <mark>una mamada así.</mark></h2>
+      <p class="lead rv" style="--i:1">Casi todos los fotógrafos ponen su precio preguntándole a otro fotógrafo cuánto cobra. Y ese otro hizo lo mismo antes. Así terminamos con ciudades enteras cobrando $50 y todos con otro trabajo para pagar el alquiler.</p>
     </div>
     <div class="dg-demo rv" style="--i:1">
       <img class="hc dg-hc" src="/assets/hombre-camara/hc-2-celular.webp" alt="El hombre cabeza de cámara mirando su celular con los hombros caídos" width="315" height="900" loading="lazy">
@@ -1337,7 +1358,6 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
           </div>
         </div>
       </div>
-      <p class="dg-note"><b>Negociaste contra ti.</b> Pusiste el precio mirando al vecino y lo bajaste antes de que te lo pidieran.</p>
     </div>
   </div>
 </section>
@@ -1345,7 +1365,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <section class="incluye" id="incluye" data-oculto="no" data-ta="data-oculto:home_vis.incluye">
   <div class="wrap-w">
     <div class="rhead">
-      <h2 data-t="home_incluye.t02" class="h-sec rv">Todo lo que necesitas para <mark>vivir de tu arte</mark></h2>
+      <h2 data-t="home_incluye.t02" class="h-sec rv">¿Y qué hay <mark>adentro?</mark></h2>
       <img class="hc hc-m hm-inc" src="/assets/hombre-camara/hc-4-saludo.webp" alt="" width="406" height="900" loading="lazy">
     </div>
     <ul class="rows" id="inc-list"></ul>
@@ -1382,11 +1402,10 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   <div class="wrap-w ab">
     <div class="sq rv"><img data-ta="src:home_sobre.i1_src|alt:home_sobre.i1_alt" src="https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1790061651/marketographers/pablo-villarroel-about-marketographers.jpg" alt="Pablo Villarroel, The Marketographer" loading="lazy"></div>
     <div class="rv" style="--i:1;position:relative">
-      <span data-t="home_sobre.t01" class="eyebrow">¿Quién te está hablando?</span>
-      <h2 data-t="home_sobre.t02">Pablo Villarroel</h2>
-      <p data-t="home_sobre.t03" class="h">@themarketographer</p>
-      <p data-t="home_sobre.t04">Lic. en Marketing &amp; Publicidad, TEDx speaker, especialista en StorySelling y persuasión.</p>
-      <p data-t="home_sobre.t05"><em>Lo único importante sobre mí es que no voy a dormir hasta que tú consigas dormir tranquilo.</em> Por eso tengo esas ojeras.</p>
+      <h2 data-t="home_sobre.t01">¿Y este loco <mark>quién es?</mark></h2>
+      <p class="h"><span data-t="home_sobre.t02">Pablo Villarroel</span><i aria-hidden="true"> · </i><span data-t="home_sobre.t03">@themarketographer</span></p>
+      <p data-t="home_sobre.t04">Lic. en Marketing y Publicidad, TEDx speaker, especialista en StorySelling, bla bla bla... Ya te aburriste, ¿no?</p>
+      <p data-t="home_sobre.t05">Pues todo eso es verdad, pero lo único importante es que no voy a dormir hasta que tú consigas dormir tranquilo. (Por eso tengo esas ojeras.)</p>
     </div>
   </div>
 </section>
@@ -1395,7 +1414,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     <div class="wrap center">
     <div class="ph">
       <h2 data-t="home_planes.t02" class="h-sec rv" style="--i:1"><mark>Una sola decisión.</mark> La que te faltaba tomar.</h2>
-      <p data-t="home_planes.t03" class="lead rv" style="--i:2;margin-top:18px">Cuesta menos que una entrada al cine y tiene mejor función: llenar tu agenda.</p>
+      <p data-t="home_planes.t03" class="lead rv" style="--i:2;margin-top:18px">Con una mala sesión recuperas tu mensualidad, con una buena pagas el año entero y te sobra dinero para irte a cenar.</p>
       <img class="hc hc-m hm-pre" src="/assets/hombre-camara/hc-5-moneda.webp" alt="" width="345" height="900" loading="lazy">
     </div>
     <div class="pz"><img class="hc hc-precio rv" style="--i:3" src="/assets/hombre-camara/hc-5-moneda.webp" alt="El hombre cabeza de cámara lanzando una moneda al aire" width="345" height="900" loading="lazy"><div class="pst rv" style="--i:3">
@@ -1426,7 +1445,8 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <section class="final" data-oculto="no" data-ta="data-oculto:home_vis.cierre">
   <span class="blob b1"></span><span class="blob b2"></span><img class="flo f1" src="/assets/plastilina/recursos.webp" alt="" width="360" height="360" loading="lazy"><img class="flo f2" src="/assets/plastilina/whatsapp.webp" alt="" width="360" height="360" loading="lazy"><img class="flo f3" src="/assets/plastilina/pasos.webp" alt="" width="360" height="360" loading="lazy"><img class="flo f4" src="/assets/plastilina/resultados.webp" alt="" width="360" height="360" loading="lazy"><div class="wrap fgrid">
     <div class="ftxt">
-      <h2 data-t="home_cierre.t02" class="rv">¿Vas a seguir editando solito hasta las 3am o vas a <mark>aprender a venderte</mark>?</h2>
+      <h2 data-t="home_cierre.t02" class="rv">¿Vas a seguir editando como mártir <mark>hasta las 3am?</mark></h2>
+      <p data-t="home_cierre.t04" class="fin-p rv" style="--i:1">El próximo cliente te va a preguntar por qué debería contratarte a ti, entres o no a la comunidad. A mí me gustaría que te agarre con una buena respuesta y no un "por la calidad de mi trabajo". Todos pueden responder eso.</p>
       <a data-tx="home_cierre.t03" class="btn btn-p cta-planes rv" style="--i:2" href="#planes">Únete a la comunidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <img class="hc hc-final rv" style="--i:2" src="/assets/hombre-camara/hc-6-senala.webp" alt="El hombre cabeza de cámara señalándote con el dedo" width="367" height="900" loading="lazy">
@@ -1497,12 +1517,12 @@ const problemCards = [
   {t:'Editas solito hasta las 3am',p:'Trabajas hasta en Navidad y llevas días sin ver a tu familia.'}
 ];
 const includesCards = [
-  {t:'Clases en vivo',p:'Dos veces por semana, por Zoom. Tus dudas van primero.'},
-  {t:'Recursos para fotógrafos',p:'Contratos, cotizadores y planificadores ya armados.'},
-  {t:'Grupo de WhatsApp',p:'Fotógrafos de todo el mundo, abierto 24/7.'},
-  {t:'Un paso a paso con orden',p:'Siempre sabes qué hacer después de resolver cada problema.'},
-  {t:'Feedback sin filtro',p:'Te decimos las cosas como son antes de que las pague un cliente.'},
-  {t:'Resultados comprobables',p:'Quienes aplican lo que enseñamos suben sus precios y consiguen más clientes.'}
+  {t:'Clases en vivo',p:'Nos vemos dos veces por semana por Zoom. Puedes preguntar lo que quieras, y te damos la respuesta en vivo, analizando tu caso con el resto de fotógrafos.'},
+  {t:'Recursos',p:'Hay skills de Claude, contratos, cotizadores y planificadores ya hechos, para que no pierdas un domingo peleándote con Word.'},
+  {t:'WhatsApp',p:'Somos fotógrafos de más de 17 países en el mismo grupo, así que a cualquier hora hay algún loco despierto. (Casi siempre editando).'},
+  {t:'Paso a paso',p:'Las clases tienen un orden lógico y secuencial, para que no acabes con 40 cursos guardados y ninguno abierto.'},
+  {t:'Feedback',p:'Si tu propuesta es una mierda, te lo voy a decir, seguramente hagamos una broma sobre ella, y después vemos cómo arreglarla.'},
+  {t:'Resultados',p:'Lucas tenía un solo cliente cuando entró. A los dos meses de aplicar, ya estaba agendando para el mes siguiente.'}
 ];
 var PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>';
 var MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
@@ -1529,8 +1549,18 @@ document.getElementById('pgrid').innerHTML = problemCards.map(function(c,i){
 }).join('');
 var INC_IMG=['clases','recursos','whatsapp','pasos','feedback','resultados'];
 document.getElementById('inc-list').innerHTML = includesCards.map(function(c,i){
-  return '<li class="row rv" style="--i:'+(i%3)+'"><img class="pli" src="/assets/plastilina/'+INC_IMG[i]+'.webp" alt="" width="72" height="72" loading="lazy"><h3>'+esc(c.t)+'</h3><p>'+esc(c.p)+'</p></li>';
+  var o=2*Math.floor(i/2);
+  return '<li class="row rv" style="--i:'+(i%3)+';--o:'+o+'"><div class="inc-h"><img class="pli" src="/assets/plastilina/'+INC_IMG[i]+'.webp" alt="" width="72" height="72" loading="lazy"><h3><button type="button" class="inc-b" aria-expanded="false" aria-controls="inc-p'+i+'">'+esc(c.t)+'</button></h3></div><p id="inc-p'+i+'">'+esc(c.p)+'</p></li>';
 }).join('');
+/* celular: cada objeto abre su descripción; en pantallas grandes se ven todas */
+(function(){
+  var list=document.getElementById('inc-list'), bs=[].slice.call(list.querySelectorAll('.inc-b')), mq=window.matchMedia('(max-width:700px)');
+  function open(b){ bs.forEach(function(x){ var on=x===b; x.setAttribute('aria-expanded',on); x.closest('.row').classList.toggle('open',on); }); }
+  function sync(){ bs.forEach(function(b){ b.disabled=!mq.matches; }); }
+  list.addEventListener('click',function(e){ var b=e.target.closest('.inc-b'); if(b&&mq.matches) open(b.getAttribute('aria-expanded')==='true'?null:b); });
+  if(mq.addEventListener) mq.addEventListener('change',sync);
+  sync(); open(bs[0]);
+})();
 var destacados = ['Lucas Milde','Victor Villarroel','Jair Lidioma','Ricardo Araque'];
 (function(){
   /* los 10 testimonios: primero los de resultado concreto, después el resto */

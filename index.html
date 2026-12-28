@@ -1461,25 +1461,46 @@ main .btn,.nav .btn,.dock .btn,main .price .btn{border-radius:var(--r-md);font-w
 main .hero .lead{max-width:80ch}
 .final .fin-p{max-width:64ch}
 @media(max-width:700px){.fi button span,:root[data-theme="light"] .fi button{font-size:var(--t-m)}.ab .sq,.ab .sq img{border-radius:16px}main .hero .lead{font-size:var(--t-m)}.nav .mark,.nav .mark i{font-size:var(--t-m)}}
-/* cursos: rejilla en compu, carril con el dedo en celular */
+/* cursos agrupados por tema */
 main>#cursos:not(.hero){padding-top:0}
 .cursos h2{margin:0}
-.cursos p{margin:8px 0 24px;color:var(--mut);font-size:var(--t-m)}
-.crail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.cursos p{margin:8px 0 0;color:var(--mut);font-size:var(--t-m)}
+.cursos h3{margin:32px 0 12px;font-size:var(--t-m);font-weight:600}
+.ctabs{display:none}
+.crail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .crail img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-md);background:var(--s3);box-shadow:var(--sh-s)}
-@media(max-width:1000px) and (min-width:761px){.crail{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){
-  .cursos p{margin:4px 0 12px}
-  .crail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(50% - 50vw);padding:4px calc(50vw - 50%) 16px;scroll-padding-inline:calc(50vw - 50%)}
-  .crail::-webkit-scrollbar{display:none}
-  .crail li{flex:0 0 min(72vw,300px);scroll-snap-align:start}
-}
 /* movimiento: una curva, sin rebote */
 .js .rv{transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*60ms)}
 .js .rv.in,.js .asoma.rv{transform:none}
 @keyframes salto{50%{translate:0 -6px}}
 .salto{animation:salto .44s var(--ease)}
 @media(prefers-reduced-motion:reduce){.js .rv{transform:none;transition:none}}
+/* celular: más aire, títulos al centro y grupos separados */
+@media(max-width:700px){
+  :root{--sec:56px;--gut:24px}
+  main>#cursos:not(.hero){padding-top:0}
+  main h2,.incluye .rhead h2,.casos .rhead h2,#faq .faqh{text-align:center}
+  main .hero h1{text-align:center}
+  .incluye .rhead{display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;gap:8px;padding:0;min-height:0;width:100%}
+  .incluye .rhead>h2{margin:0 0 20px;max-width:none}
+  .incluye .rhead>.asoma{position:relative;right:auto;bottom:auto;margin:0}
+  .casos .rhead{justify-content:center}
+  .incluye #inc-list{grid-template-columns:minmax(0,1fr)}
+  .incluye .row .inc-h,.incluye .row.open p{order:0}
+  .incluye .row{padding-block:4px}
+  .cursos h2,.cursos p{text-align:center}
+  .cursos h3{display:none}
+  .cursos:not(.tabs) h3{display:block}
+  .tabs .ctabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:24px 0 16px;padding:4px;border-radius:var(--r-md);background:var(--s2)}
+  .ctabs button{min-height:44px;border:0;border-radius:var(--r-sm);background:none;color:var(--mut);font:600 var(--t-s)/1 Poppins,sans-serif;cursor:pointer}
+  .ctabs button[aria-pressed="true"]{background:#fff;color:#181818;box-shadow:var(--sh-s)}
+  .tabs .cgrupo:not(.on){display:none}
+  .crail{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .crail li:first-child:nth-last-child(3){grid-column:1/-1}
+  main .price .pi{row-gap:8px}
+  .final .fin-p{text-align:left}
+  main .about h2{text-align:left}
+}
 </style>
 <script>
 /* Las librerías de medición cargan al primer toque o 2,5 s después de cargar la página. Los eventos quedan en cola y no se pierden. */
@@ -1684,20 +1705,26 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   <div class="wrap-w">
     <h2 data-t="home_cursos.t01" class="h-sec rv">Los cursos</h2>
     <p data-t="home_cursos.t02" class="rv">Los diez entran en tu membresía.</p>
-    <ul class="crail" tabindex="0" aria-label="Portadas de los cursos">
+    <div class="ctabs" role="group" aria-label="Tema de los cursos"><button type="button" data-g="vender" aria-pressed="true">Vender</button><button type="button" data-g="crear" aria-pressed="false">Crear</button><button type="button" data-g="ordenar" aria-pressed="false">Ordenar</button></div>
+    <div class="cgrupo on" data-g="vender"><h3 data-t="home_cursos.t03">Vender</h3><ul class="crail">
       <li><img src="https://d2oi1rqwb0pj00.cloudfront.net/nasIO/portal/community-images/651b8edf31cdf8bd41bbf336/challenge/6929c851884b12ec0af5ad4f/common/nio_1797210525707_99e5eae0-c511-4f57-9ddf-65c1d2403b7f_GV" alt="Curso de Marketing y ventas" width="1280" height="720" loading="lazy" decoding="async"></li>
-      <li><img src="https://d2oi1rqwb0pj00.cloudfront.net/nasIO/portal/community-images/651b8edf31cdf8bd41bbf336/challenge/6abd5a6c2c6e3e11016028f2/common/nio_1797210539272_4ff9726a-ec79-4a4d-b6b1-c15711a74a35_GV" alt="Curso de Fotografía e iluminación" width="1280" height="720" loading="lazy" decoding="async"></li>
-      <li><img src="https://d2oi1rqwb0pj00.cloudfront.net/nasIO/portal/community-images/651b8edf31cdf8bd41bbf336/challenge/6a03a322638b3b41a36bf649/common/nio_1797210541059_8e6aad1d-694b-4fa4-879c-330fbff28651_GV" alt="Curso de Creación de contenido" width="1280" height="720" loading="lazy" decoding="async"></li>
+      <li><img src="https://d2oi1rqwb0pj00.cloudfront.net/nasIO/portal/community-images/651b8edf31cdf8bd41bbf336/content/69432a72f7fd2c1081b28b74/common/nio_1797210668377_3507ea3e-211e-47d7-abd7-848cd12c421b_GV" alt="Curso de Roleplay y negociación" width="1280" height="720" loading="lazy" decoding="async"></li>
       <li><img src="https://d2oi1rqwb0pj00.cloudfront.net/nasIO/portal/community-images/651b8edf31cdf8bd41bbf336/challenge/6a7aa9a85e6e93db59b47af3/common/nio_1797210542372_e5eb72fe-bcca-4d06-b1cb-0ec49bd81790_GV" alt="Curso de Anuncios y métricas" width="1280" height="720" loading="lazy" decoding="async"></li>
       <li><img src="https://d2oi1rqwb0pj00.cloudfront.net/nasIO/portal/community-images/651b8edf31cdf8bd41bbf336/challenge/6ac669a60256ef9779da953b/common/nio_1797210551451_d65c72ee-1462-493a-8bb1-2a36b2aa04c2_GV" alt="Curso de Landing pages con IA" width="1280" height="720" loading="lazy" decoding="async"></li>
+    </ul></div>
+    <div class="cgrupo" data-g="crear"><h3 data-t="home_cursos.t04">Crear</h3><ul class="crail">
+      <li><img src="https://d2oi1rqwb0pj00.cloudfront.net/nasIO/portal/community-images/651b8edf31cdf8bd41bbf336/challenge/6abd5a6c2c6e3e11016028f2/common/nio_1797210539272_4ff9726a-ec79-4a4d-b6b1-c15711a74a35_GV" alt="Curso de Fotografía e iluminación" width="1280" height="720" loading="lazy" decoding="async"></li>
+      <li><img src="https://d2oi1rqwb0pj00.cloudfront.net/nasIO/portal/community-images/651b8edf31cdf8bd41bbf336/challenge/6a03a322638b3b41a36bf649/common/nio_1797210541059_8e6aad1d-694b-4fa4-879c-330fbff28651_GV" alt="Curso de Creación de contenido" width="1280" height="720" loading="lazy" decoding="async"></li>
       <li><img src="https://d2oi1rqwb0pj00.cloudfront.net/nasIO/portal/community-images/651b8edf31cdf8bd41bbf336/challenge/6aab2000398ca35e6135f1f4/common/nio_1797210547636_073bd9d2-d444-4031-87a0-39c6e74ff5b0_GV" alt="Curso de Carisma y networking" width="1280" height="720" loading="lazy" decoding="async"></li>
-      <li><img src="https://d2oi1rqwb0pj00.cloudfront.net/nasIO/portal/community-images/651b8edf31cdf8bd41bbf336/challenge/6aab14837d4e46c8101eefde/common/nio_1797210545630_fb38c2f6-bd9e-4a67-9dd2-2e2362029b28_GV" alt="Curso de Apps y herramientas" width="1280" height="720" loading="lazy" decoding="async"></li>
+    </ul></div>
+    <div class="cgrupo" data-g="ordenar"><h3 data-t="home_cursos.t05">Ordenar tu negocio</h3><ul class="crail">
       <li><img src="https://d2oi1rqwb0pj00.cloudfront.net/nasIO/portal/community-images/651b8edf31cdf8bd41bbf336/content/69432aa2cf925ed5be07c3f9/common/nio_1797210666513_ef9363c0-b8a8-4ed9-9f60-029bf5ce831d_GV" alt="Curso de Finanzas y dinero" width="1280" height="720" loading="lazy" decoding="async"></li>
-      <li><img src="https://d2oi1rqwb0pj00.cloudfront.net/nasIO/portal/community-images/651b8edf31cdf8bd41bbf336/content/69432a72f7fd2c1081b28b74/common/nio_1797210668377_3507ea3e-211e-47d7-abd7-848cd12c421b_GV" alt="Curso de Roleplay y negociación" width="1280" height="720" loading="lazy" decoding="async"></li>
       <li><img src="https://d2oi1rqwb0pj00.cloudfront.net/nasIO/portal/community-images/651b8edf31cdf8bd41bbf336/content/69432be5cf925ed5be07e534/common/nio_1797210670384_474a90bb-1884-42dc-80fd-1fea66431436_GV" alt="Curso de Optimización de procesos" width="1280" height="720" loading="lazy" decoding="async"></li>
-    </ul>
+      <li><img src="https://d2oi1rqwb0pj00.cloudfront.net/nasIO/portal/community-images/651b8edf31cdf8bd41bbf336/challenge/6aab14837d4e46c8101eefde/common/nio_1797210545630_fb38c2f6-bd9e-4a67-9dd2-2e2362029b28_GV" alt="Curso de Apps y herramientas" width="1280" height="720" loading="lazy" decoding="async"></li>
+    </ul></div>
   </div>
 </section>
+<script>(function(){var s=document.getElementById('cursos'),t=s.querySelectorAll('.ctabs button');s.classList.add('tabs');t.forEach(function(b){b.addEventListener('click',function(){t.forEach(function(x){x.setAttribute('aria-pressed',x===b)});s.querySelectorAll('.cgrupo').forEach(function(g){g.classList.toggle('on',g.dataset.g===b.dataset.g)})})})})();</script>
 <section class="dentro" id="dentro" data-oculto="no" data-ta="data-oculto:home_vis.dentro">
   <div class="wrap-w dwrap">
     <div class="dfw rv"><figure class="dfig"><img data-ta="src:home_dentro.i1_src|alt:home_dentro.i1_alt" src="https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto:best,f_auto/v1771218778/Captura_clase_vzvoyr.jpg" alt="Clase en vivo de The Marketographers por Zoom" width="1000" height="1000" loading="lazy"></figure></div>

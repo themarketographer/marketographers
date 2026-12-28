@@ -1394,7 +1394,7 @@ main .btn-p svg{flex:0 0 18px;width:18px;height:18px}
    Se mantiene lo que Pablo eligió en la landing: tema claro, cierre amarillo, profundidad
    en video y precio, plastilina en "qué hay adentro" y testimonios que avanzan solos. */
 :root[data-theme="light"]{
-  --bg:#f8f8f8;--s1:#ffffff;--mut:#5c5c5c;--line:rgba(24,24,24,.10);--border:#e2e2e2;
+  --bg:#f8f8f8;--s1:#ffffff;--s2:#f0f0f0;--s3:#e2e2e2;--mut:#5c5c5c;--line:rgba(24,24,24,.10);--border:#e2e2e2;
   --t-h2:clamp(1.75rem,2.9vw,2.5rem);
   --r-md:16px;--r-sm:8px;--sh-s:0 8px 24px rgba(24,24,24,.08);
 }
@@ -1433,6 +1433,8 @@ main .btn,.nav .btn,.dock .btn,main .price .btn{border-radius:var(--r-md);font-w
 :root[data-theme="light"] .hero .video .play{background:#f8f8f8;border-color:transparent}
 :root[data-theme="light"] .hero .video .play svg{fill:#181818}
 @media(min-width:761px){main>#incluye{padding-top:88px}}
+:root[data-theme="light"] main .dentro .btn-p{background:#f8f8f8;color:#151515}
+:root[data-theme="light"] main .dentro .btn-p:hover{background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 /* movimiento: una curva, sin rebote */
 .js .rv{transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*60ms)}
 .js .rv.in,.js .asoma.rv{transform:none}

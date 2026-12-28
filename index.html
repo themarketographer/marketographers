@@ -119,7 +119,7 @@ a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1080px,100% - var(--gut)*2);margin-inline:auto}
-.wrap-w{width:min(1240px,100% - var(--gut)*2);margin-inline:auto}
+.wrap-w{width:min(1120px,100% - var(--gut)*2);margin-inline:auto}
 section{position:relative;padding-block:clamp(72px,11vw,150px);overflow-x:clip}
 .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:18px;display:block}
 .eyebrow.neg{color:var(--neg)}
@@ -207,7 +207,7 @@ mark.neg{color:var(--neg)}
 .arch{border-top-left-radius:999px;border-top-right-radius:999px;border-bottom-left-radius:28px;border-bottom-right-radius:28px;overflow:hidden;border:1px solid var(--glass-b);position:relative;background:var(--s2)}
 .arch img{width:100%;height:118%;object-fit:cover;will-change:transform}
 .sq{overflow:hidden;border:1px solid var(--glass-b);background:var(--s2);border-radius:26%;corner-shape:squircle}.sq img{width:100%;height:auto}.th .sq{flex:0 0 clamp(190px,26vw,360px);align-self:center}
-.track{--cw:min(82vw,390px);--pl:max(var(--gut),calc((100vw - 1240px)/2));display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pl);padding:34px calc(100% - var(--cw) - var(--pl)) 44px var(--pl);scrollbar-width:none;cursor:grab;position:relative;overscroll-behavior-x:contain;perspective:1200px}
+.track{--cw:min(82vw,390px);--pl:max(var(--gut),calc((100vw - 1120px)/2));display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pl);padding:34px calc(100% - var(--cw) - var(--pl)) 44px var(--pl);scrollbar-width:none;cursor:grab;position:relative;overscroll-behavior-x:contain;perspective:1200px}
 .track::-webkit-scrollbar{display:none}
 .track.is-drag{scroll-snap-type:none;cursor:grabbing;scroll-behavior:auto}
 .track>*{flex:0 0 var(--cw);scroll-snap-align:start;transition:translate .35s var(--ease);transform:scale(calc(1 - var(--d,0)*.1)) rotateY(calc(var(--s,0)*var(--d,0)*-9deg));opacity:calc(1 - var(--d,0)*.5);will-change:transform,opacity}
@@ -647,7 +647,7 @@ h1,h2,h3{font-weight:400}
 
 /* ---------- HERO ---------- */
 .hero{padding:clamp(112px,12vw,150px) 0 clamp(64px,8vw,104px);overflow:visible}
-.hgrid{width:min(1240px,100% - var(--gut)*2);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,5vw,76px);align-items:center}
+.hgrid{width:min(1120px,100% - var(--gut)*2);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,5vw,76px);align-items:center}
 .hero .head{text-align:left}
 .hero .h-hero{font-size:clamp(2.35rem,5vw,4.3rem);line-height:1.04}
 .hero .lead{margin:22px 0 0;max-width:30ch;color:var(--mut)}
@@ -998,18 +998,10 @@ main>#incluye,main>#planes,main>#faq{padding-top:0;scroll-margin-top:112px}
 .pricing{overflow:visible}
 :root[data-theme="light"] .price{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 6px rgba(24,24,24,.2),0 34px 44px -26px rgba(24,24,24,.45)}
 .incluye .row p,.pricing .lead,.pricing .sub,.pricing .top p{text-wrap:balance}
-/* ---------- Portada por capas: video, bloque amarillo y personaje ---------- */
+/* ---------- Portada: el video es el protagonista ---------- */
 .hero{padding-bottom:var(--sec)!important;overflow:clip}
 #heroTilt{position:relative;z-index:2;transition:transform .5s var(--ease-out-strong)}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.js #heroTilt:not(.playing){transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))!important}}
-.hookbar{position:relative;z-index:1;overflow:hidden;margin:-30% -22px 0 34px;padding:calc(30% + 30px) 44% 34px 30px;border-radius:32px;background:#fddc5b;color:#181818;min-height:calc(30% + 190px)}
-.hookbar p{margin:0;font-family:var(--fd);font-size:clamp(1.2rem,1.75vw,1.6rem);line-height:1.15;letter-spacing:-.01em;min-height:126px;display:flex;align-items:center}
-.hookbar b{font-weight:400}
-.hookbar mark{background:none!important;color:inherit;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.14em}
-.hc-hero.hcb{position:absolute;left:auto;right:9%;bottom:auto;top:auto;margin:0;width:170px;display:block;transform:translateY(-16px);container-type:inline-size}
-.hc-hero.hcb img{display:block;width:100%;height:auto}
-.hcb .tag{position:absolute;left:69%;top:30%;width:20%;transform:translate(-50%,-50%) rotate(1deg);font-family:var(--fd);font-weight:400;font-size:8.4cqw;text-align:center;line-height:1;white-space:nowrap;color:#181818!important}
-@media(max-width:900px){.hookbar{margin:-24% 0 0;padding:calc(24% + 22px) 42% 22px 20px;border-radius:26px}.hookbar p{font-size:1.15rem;min-height:112px}.hc-hero.hcb{width:138px;right:5%}}
 /* ---------- Por dentro: única banda oscura ---------- */
 .dentro{background:#181818;color:#f8f8f8;--ink:#f8f8f8;--mut:#b4b4b4;--line:rgba(255,255,255,.16)}
 .dentro .h-sec{color:#f8f8f8}
@@ -1026,7 +1018,7 @@ main>#incluye,main>#planes,main>#faq{padding-top:0;scroll-margin-top:112px}
 .tk-btns button:disabled{opacity:.35;cursor:default}
 .tk-bar{display:block;height:3px;border-radius:3px;background:rgba(24,24,24,.12);overflow:hidden}
 .tk-bar i{display:block;height:100%;border-radius:3px;background:#181818}
-.tcar{--pl:max(var(--gut),calc((100vw - 1240px)/2));display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pl);padding:28px var(--pl) 40px;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.tcar{--pl:max(var(--gut),calc((100vw - 1120px)/2));display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pl);padding:28px var(--pl) 40px;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
 .tcar::-webkit-scrollbar{display:none}
 .tcar.drag{scroll-snap-type:none;cursor:grabbing;user-select:none;-webkit-user-select:none}
 .tpost{flex:0 0 min(80vw,384px);scroll-snap-align:start;margin:0;padding:24px 24px 28px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px rgba(24,24,24,.05),0 18px 30px -18px rgba(24,24,24,.2)}
@@ -1056,23 +1048,49 @@ main>#incluye,main>#planes,main>#faq{padding-top:0;scroll-margin-top:112px}
   @keyframes flo{from{transform:translateY(var(--y))}to{transform:translateY(calc(var(--y)*-1))}}
 }}
 @media(max-width:900px){.hc-final{height:360px;margin:26px auto -176px}.flo{width:72px;animation:none}.f1,.f2{display:none}.f3{left:6%;bottom:40px}.f4{right:6%;bottom:52px}}
-.hookbar .hc-hero.hcb{top:auto;bottom:-178px;transform:none}
 .tk-nav{margin-top:-4px}
 @media(max-width:900px){
-  .hookbar .hc-hero.hcb{bottom:-142px}
   .dwrap{grid-template-columns:minmax(0,1fr)}
   .wa-tip{display:none}
   .wa-ic{width:52px;height:52px}
   footer{padding-bottom:88px}
 }
-/* zonas táctiles de 44 px; en celular WhatsApp aparece al pasar la portada para no tapar la etiqueta */
+/* zonas táctiles de 44 px */
 .bill button,.nav a{min-height:44px}
 .nav a{display:inline-flex;align-items:center}
-@media(max-width:900px){.wa{transition:opacity .25s,visibility .25s}body.en-hero .wa{opacity:0;visibility:hidden}}
 @media(max-width:400px){.hero .cta .btn{padding-inline:20px;font-size:.95rem;white-space:nowrap}}
-.pz{width:100%;max-width:1240px}
-.pricing .wrap:has(.pz){width:min(1240px,100% - var(--gut)*2)}
-@media(max-width:400px){.hookbar{padding-right:46%;padding-left:18px}.hookbar p{font-size:1rem}.hookbar .hc-hero.hcb{width:126px;right:3%;bottom:-118px}}
+.pz{width:100%;max-width:1120px}
+.pricing .wrap:has(.pz){width:min(1120px,100% - var(--gut)*2)}
+/* ---------- Escala general más contenida ---------- */
+:root{--sec:clamp(48px,5.6vw,80px)}
+main .hero .head h1.h-hero{font-size:clamp(2.1rem,3.5vw,3.15rem);line-height:1.06}
+main .h-sec,main .dg-txt .h-sec,main .about h2,main .final h2{font-size:clamp(1.85rem,3.2vw,2.85rem)}
+.hero{padding-top:clamp(98px,9vw,128px)}
+.hero .lead,.dg-txt .lead,.pricing .lead{font-size:clamp(1rem,1.25vw,1.12rem)}
+.dg-list b,.dlist b{font-size:clamp(1.15rem,1.5vw,1.35rem)}
+.dg-list li{padding:16px 0}
+.incluye .row{padding-block:18px}
+.incluye h3{font-size:clamp(1.2rem,1.8vw,1.6rem)}
+.pli{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px)}
+.fi button{font-size:clamp(1.05rem,1.4vw,1.25rem);padding-block:18px}
+.btn{padding-block:14px}
+.phone{width:min(304px,100%)}.phone-scr{min-height:392px}.phone-h{padding-top:52px}.m{font-size:.92rem}
+.dg-note{width:min(304px,100%);font-size:.92rem;padding:16px 20px}.dg-note b{font-size:1.2rem}
+.tpost{flex-basis:min(78vw,340px);padding:20px 20px 24px;border-radius:24px}.tpost blockquote{font-size:1rem}
+.pnum{font-size:clamp(2.8rem,4vw,3.5rem)}
+.hc-final{height:clamp(340px,30vw,430px);margin-bottom:clamp(-240px,-16.8vw,-190px)}
+.flo{width:clamp(76px,8vw,116px)}
+@media(min-width:901px){
+  .hgrid{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(28px,3.4vw,48px)}
+  .hgrid .stage{width:auto;margin-right:calc(-1*clamp(0px,(100vw - 1216px)/2,80px))}
+  .price{padding:32px}.pi{padding:11px 14px}
+  .dg-hc{height:clamp(210px,18vw,256px);right:330px}
+  .dwrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ab{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+  .pz{max-width:940px;margin-inline:auto}
+  .hc-precio{width:clamp(130px,14vw,200px)}
+}
+@media(max-width:900px){.hc-final{height:310px;margin-bottom:-150px}.flo{width:62px}}
 </style>
 <script>
 /* Las librerías de medición cargan al primer toque o 2,5 s después de cargar la página. Los eventos quedan en cola y no se pierden. */
@@ -1211,7 +1229,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
           <span class="play"><svg viewBox="0 0 24 24" width="30" height="30" fill="#181818" style="margin-left:4px"><path d="M8 5v14l11-7z"/></svg></span>
         </button>
       </div>
-      <div class="hookbar"><p><small hidden data-t="home_hero.t04">Dale play</small><b data-t="home_hero.t05">Tu PDF con precios sigue en <mark>"leído"</mark>. ¿Quieres saber por qué?</b></p><span class="hc hc-hero hcb"><img src="/assets/hombre-camara/hc-1-precio.webp" alt="El hombre cabeza de cámara señalando una etiqueta de precio" width="413" height="900" loading="eager"><b class="tag" aria-hidden="true">$50</b></span></div>
+      <p hidden><small hidden data-t="home_hero.t04">Dale play</small><b data-t="home_hero.t05">Tu PDF con precios sigue en <mark>"leído"</mark>. ¿Quieres saber por qué?</b></p>
     </div>
   </div>
 </section>
@@ -1674,9 +1692,6 @@ document.addEventListener('click', function(e){
   var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ Object.keys(links).forEach(function(h){ links[h].classList.toggle('on', h==='#'+e.target.id); }); } }); },{rootMargin:'-45% 0px -50% 0px'});
   secs.forEach(function(s){ io2.observe(s); });
 })();
-
-/* en celular, el botón de WhatsApp espera a que pase la portada */
-(function(){ var h=document.querySelector('.hero'); if(h) new IntersectionObserver(function(es){ document.body.classList.toggle('en-hero', es[0].isIntersecting && es[0].intersectionRatio>.35); },{threshold:[0,.35,.5]}).observe(h); })();
 
 /* ---------- barra inferior en móvil: aparece tras el hero y se oculta en el precio ---------- */
 (function(){

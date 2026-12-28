@@ -1193,6 +1193,146 @@ main .h-sec,main .dg-txt .h-sec,main .about h2,main .final h2{font-size:clamp(1.
 .wa{transition:opacity .25s var(--ease),visibility .25s}
 .wa.espera{opacity:0;visibility:hidden}
 #videoFrame{scroll-margin-bottom:24px}
+/* ================= Sistema: tamaños, espacios, radios y sombras ================= */
+:root{
+  --t-s:14px;--t-m:16px;--t-l:18px;--t-xl:24px;--t-h2:clamp(1.85rem,3.1vw,2.75rem);--t-h1:clamp(2.6rem,3.65vw,3.25rem);
+  --r-lg:28px;--r-md:20px;
+  --sh:0 2px 6px rgba(24,24,24,.14),0 30px 44px -26px rgba(24,24,24,.42);
+  --sh-s:0 0 0 1px rgba(24,24,24,.05),0 14px 24px -16px rgba(24,24,24,.2);
+}
+html{scroll-padding-top:24px}
+/* tamaños */
+main .hero .head h1.h-hero{font-size:var(--t-h1)}
+main .h-sec,main .dg-txt .h-sec,main .dentro .h-sec,main .about h2,main .final h2{font-size:var(--t-h2);line-height:1.1}
+.pnum{font-size:var(--t-h1)}
+.incluye h3{font-size:var(--t-xl)}
+.hero .lead,.dg-txt .lead,.dtxt .lead,.pricing .lead,.final .fin-p,.fi button,.pn small,.price .old,.nav .mark,.nav .mark i,footer .mark,footer .mark i{font-size:var(--t-l)}
+.incluye .row p,.about p,.about .h,.tpost blockquote,.tpost strong,.price .pi strong,.price .pd,.hero .meta,.m,.phone-h b,.phone-h .av,main .btn,.fi p{font-size:var(--t-m)}
+.nav a.l,.nav .btn,.m.seen,.phone-h small,.tpost figcaption span,.pricing .price .bill-note,.price .bill button,.price .note,.price .pib,footer p,footer a{font-size:var(--t-s)}
+.m.seen,.phone-h small{color:#66666b}
+/* espacios: cada sección trae su aire arriba; si la anterior tiene el mismo fondo, no se suma */
+main>#incluye,main>#planes,main>#faq{padding-top:var(--sec);scroll-margin-top:0}
+main>.about,main>#planes{padding-bottom:0}
+main>#problema{padding-bottom:40px}
+/* radios y sombras */
+#videoFrame,.dfig,.tpost{border-radius:var(--r-md)}
+.ab .sq,.ab .sq img,.price{border-radius:var(--r-lg)}
+.tpost{box-shadow:var(--sh-s)}
+#videoFrame,.ab .sq,:root[data-theme="light"] .price{box-shadow:var(--sh)}
+/* botones principales iguales */
+main .btn-p{min-height:52px;padding:0 26px;white-space:nowrap}
+main .btn-p svg{flex:0 0 18px;width:18px;height:18px}
+.hero .cta .btn svg{display:inline-block}
+/* WhatsApp solo como icono */
+.wa-tip{display:none}
+.wa-ic{width:52px;height:52px}
+/* por dentro */
+.dtxt .lead{margin-top:18px;color:rgba(255,255,255,.74);line-height:1.6;text-wrap:pretty;max-width:54ch}
+/* precio: lista corta, sin cajas */
+.price .pi{padding:0;background:none;box-shadow:none;border-radius:0;gap:10px;align-items:center}
+.price .pi p{display:none!important}
+.price .pi strong{font-weight:500;line-height:1.25;margin:0}
+.price .pl{gap:14px 20px}
+@media(min-width:901px){
+  .pricing .wrap:has(.pz){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);grid-template-rows:auto 1fr;column-gap:clamp(32px,5vw,80px);text-align:left}
+  .pricing .ph{grid-area:1/1;margin:0;text-align:left}
+  .pricing .ph .lead{margin:16px 0 0!important;max-width:46ch}
+  .pz{display:contents}
+  .pz .pst{grid-area:1/2/3/3;max-width:none;width:100%}
+  .pz .hc-precio{grid-area:2/1;width:auto;height:290px;align-self:end;justify-self:center;margin-top:20px}
+  .price{padding:26px 32px 22px;text-align:center}
+  .price .pt{margin-top:16px}
+  .price .pl{margin-block:20px}
+}
+@media(max-width:700px){
+  :root{--t-m:15px;--t-l:15px;--t-xl:16px;--t-h2:clamp(1.4rem,6.4vw,1.5625rem);--t-h1:clamp(1.75rem,8.2vw,2rem);--r-lg:24px}
+  html{scroll-padding-top:52px}
+  .fi button,.nav .mark,.nav .mark i{font-size:16px}
+  .pn small,.price .old,footer .mark,footer .mark i{font-size:18px}
+  .pnum{font-size:40px}
+  main>#problema{padding-bottom:0}
+  .hero .meta,.m,.price .pi strong{font-size:14px}
+  main .btn-p,main .hero .cta .btn,main .price .btn{font-size:15px;padding:0 16px;gap:8px}
+  main .hero .cta .btn{font-size:14px;padding:0 14px;gap:6px}
+  .incluye .row.open p{font-size:15px}
+  .inc-h{min-height:64px}
+  .inc-b{position:absolute;inset:0;display:flex;align-items:center;padding:0 24px 0 54px;box-sizing:border-box}
+  .inc-b::after{content:none}
+  .inc-b:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:12px}
+  .inc-h::after{grid-column:3}
+  .dtxt .lead{margin-top:10px;line-height:1.5}
+}
+@media(max-width:380px){main .btn-p,main .price .btn{font-size:14px;padding:0 14px}main .hero .cta .btn{padding:0 12px}}
+.final .fin-p{text-wrap:balance}
+/* celular: WhatsApp se aparta mientras se baja leyendo y vuelve al subir */
+@media(max-width:900px){.wa.baja{opacity:0;visibility:hidden}}
+/* ================= Retícula de 12 columnas =================
+   La segunda columna arranca solo en dos ejes: la columna 6 (--c5) o la columna 7 (mitad). */
+:root{--g:32px;--c5:calc((100% - 11*var(--g))/12*5 + 4*var(--g))}
+.rhead{margin-bottom:32px}
+.incluye .row{padding-inline:0}
+.incluye .row:hover{background:none}
+.incluye .row:hover p{color:var(--mut)}
+.fi button{padding-inline:0}
+.fi p{padding-inline:0}
+.final .wrap{width:min(1120px,100% - var(--gut)*2)}
+.price .pi strong{display:block}
+.price .old{color:rgba(246,245,242,.66)}
+@media(min-width:901px){
+  :root{--sec:80px}
+  .hero .lead{width:min(860px,100%)}
+  /* eje de la columna 6 */
+  .incluye .row{grid-template-columns:88px calc(var(--c5) - 88px + var(--g)) minmax(0,1fr);gap:0;padding-block:16px}
+  .incluye .row .pli{width:64px;height:64px}
+  .ab,.faqg{grid-template-columns:var(--c5) minmax(0,1fr);gap:var(--g)}
+  /* eje de la columna 7 */
+  .dg,.dwrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+  .pricing .wrap:has(.pz){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--g)}
+  .dfig,.dfw{width:100%;max-width:none}
+  .dtxt .dcta{margin-top:24px}
+  /* tarjeta de precio: un solo borde izquierdo */
+  .price{padding:32px;text-align:left}
+  .pricing .price .bill-note{text-align:left;margin-top:16px}
+  .price .pt{justify-content:flex-start;margin-top:16px}
+  .price .pd{margin:8px 0 0}
+  .price .pl{margin-block:24px;gap:16px var(--g)}
+  .price .note{text-align:left;margin-top:16px}
+  .price .btn{justify-content:center}
+  .pz .hc-precio{justify-self:start;height:300px;margin-top:24px}
+  .final .fin-p{max-width:760px}
+}
+@media(max-width:700px){
+  :root{--g:16px}
+  .rhead{margin-bottom:0}
+  .casos .rhead{margin-bottom:0}
+  .final .ftxt{text-align:left}
+  .final .fin-p{margin-inline:0;text-wrap:pretty}
+  .price{text-align:left}
+  .pricing .price .bill-note,.price .note{text-align:left}
+  .price .pt{justify-content:flex-start}
+}
+.price .pi{align-items:center}
+.price .pi .pico{margin-block:0;align-self:center}
+@media(max-width:900px){
+  .price{text-align:left;width:100%;max-width:none;margin-inline:0}
+  .pricing .price .bill-note,.price .note,.pricing .ph,.pricing .ph .h-sec,.pricing .ph .lead{text-align:left}
+  .pricing .ph,.pricing .ph .lead{margin-inline:0}
+  .price .pt{justify-content:flex-start}
+}
+@media(min-width:701px) and (max-width:900px){
+  .casos .rhead{flex-direction:row;align-items:flex-end;justify-content:space-between}
+  .casos .h-sec{text-align:left;margin:0}
+  .ab{display:grid;grid-template-columns:var(--c5) minmax(0,1fr);gap:var(--g);align-items:center}
+  .incluye .row p{max-width:none}
+}
+/* las minúsculas de Poppins quedan altas en su caja: el icono sube 2px para verse centrado */
+.price .pi .pico{transform:translateY(-2px)}
+:root[data-theme="light"] .price .pt .old{color:#a9a8a4;opacity:1}
+@media(max-width:900px){
+  .pricing .pz,.pricing .pst{max-width:none;width:100%}
+  main>section.about{padding-bottom:0}
+  .about .ab p:last-of-type{margin-bottom:0}
+}
 </style>
 <script>
 /* Las librerías de medición cargan al primer toque o 2,5 s después de cargar la página. Los eventos quedan en cola y no se pierden. */
@@ -1386,7 +1526,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <section class="incluye" id="incluye" data-oculto="no" data-ta="data-oculto:home_vis.incluye">
   <div class="wrap-w">
     <div class="rhead">
-      <h2 data-t="home_incluye.t02" class="h-sec rv">¿Y qué hay <mark>adentro?</mark></h2>
+      <h2 data-t="home_incluye.t02" class="h-sec rv">¿Y qué hay adentro?</h2>
       <img class="hc hc-m hm-inc" src="/assets/hombre-camara/hc-4-saludo.webp" alt="" width="406" height="900" loading="lazy">
     </div>
     <ul class="rows" id="inc-list"></ul>
@@ -1398,19 +1538,20 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     <div class="dfw rv"><figure class="dfig"><img data-ta="src:home_dentro.i1_src|alt:home_dentro.i1_alt" src="https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto:best,f_auto/v1771218778/Captura_clase_vzvoyr.jpg" alt="Clase en vivo de The Marketographers por Zoom" width="1000" height="1000" loading="lazy"></figure></div>
     <div class="dtxt">
       <span data-t="home_dentro.t01" class="eyebrow rv">Por dentro</span>
-      <h2 data-t="home_dentro.t02" class="h-sec rv" style="--i:1">Esto es lo que abres <mark>el día que entras</mark></h2>
+      <h2 data-t="home_dentro.t02" class="h-sec rv" style="--i:1">Estos son los locos del grupo</h2>
+      <p data-t="home_dentro.t03" class="lead rv" style="--i:2">La foto es de una clase. Yo soy el de arriba a la izquierda, Lucas es el del gorro navideño con su mate, y por ahí andan también Stephany, Ricardo, Carlos y Andrea. Aquí abajo te cuentan cómo les fue.</p>
       <ul class="dlist rv" style="--i:2">
         <li><b data-t="home_dentro.t04">Clases dos veces por semana</b><span data-t="home_dentro.t05">Con cámara prendida y tiempo para tus preguntas.</span></li>
         <li><b data-t="home_dentro.t06">Grupo de WhatsApp</b><span data-t="home_dentro.t07">Aquí preguntas lo que te da pena preguntar en Instagram.</span></li>
         <li><b data-t="home_dentro.t12">Cursos, retos y herramientas</b><span data-t="home_dentro.t13">Se abren con tu membresía, sin pagar nada aparte.</span></li>
       </ul>
-      <p class="dcta"><a class="btn btn-p cta-planes" href="#planes">Quiero entrar a la comunidad</a></p>
+      <p class="dcta"><a class="btn btn-p cta-planes" href="#planes">Quiero entrar a la comunidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
     </div>
   </div>
 </section><section class="mapa" id="mapa" data-oculto="si" data-ta="data-oculto:home_vis.mapa"><div class="wrap-w"><div class="top"><span data-t="home_mapa.t01" class="eyebrow rv">Dentro de la membresía</span><h2 data-t="home_mapa.t02" class="h-sec rv" style="--i:1">Dime qué te duele y te digo <mark>por dónde empezar</mark></h2></div><div class="mgrid"><div class="mchips" id="mchips" role="tablist" aria-label="Elige tu problema"></div><div class="mres" id="mres" aria-live="polite"></div></div><p class="mfoot rv"><span data-t="home_mapa.t03" class="mnote"></span><a data-t="home_mapa.t04" class="btn btn-p" href="#planes">Entrar a la membresía</a></p></div></section><section class="casos" id="casos" data-oculto="no" data-ta="data-oculto:home_vis.casos">
   <div class="wrap-w">
     <div class="rhead">
-      <h2 data-t="home_casos.t02" class="h-sec rv">Marketographers que ya <mark>la están rompiendo</mark></h2>
+      <h2 data-t="home_casos.t02" class="h-sec rv">Marketographers que ya la están rompiendo</h2>
       <div class="tk-btns"><button type="button" id="tkPrev" aria-label="Testimonios anteriores"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="tkNext" aria-label="Más testimonios"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     </div>
     
@@ -1423,7 +1564,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   <div class="wrap-w ab">
     <div class="sq rv"><img data-ta="src:home_sobre.i1_src|alt:home_sobre.i1_alt" src="https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1790061651/marketographers/pablo-villarroel-about-marketographers.jpg" alt="Pablo Villarroel, The Marketographer" loading="lazy"></div>
     <div class="rv" style="--i:1;position:relative">
-      <h2 data-t="home_sobre.t01">¿Y este loco <mark>quién es?</mark></h2>
+      <h2 data-t="home_sobre.t01">¿Y este loco quién es?</h2>
       <p class="h"><span data-t="home_sobre.t02">Pablo Villarroel</span><i aria-hidden="true"> · </i><span data-t="home_sobre.t03">@themarketographer</span></p>
       <p data-t="home_sobre.t04">Lic. en Marketing y Publicidad, TEDx speaker, especialista en StorySelling, bla bla bla... Ya te aburriste, ¿no?</p>
       <p data-t="home_sobre.t05">Pues todo eso es verdad, pero lo único importante es que no voy a dormir hasta que tú consigas dormir tranquilo. (Por eso tengo esas ojeras.)</p>
@@ -1466,9 +1607,9 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <section class="final" data-oculto="no" data-ta="data-oculto:home_vis.cierre">
   <span class="blob b1"></span><span class="blob b2"></span><img class="flo f1" src="/assets/plastilina/recursos.webp" alt="" width="360" height="360" loading="lazy"><img class="flo f2" src="/assets/plastilina/whatsapp.webp" alt="" width="360" height="360" loading="lazy"><img class="flo f3" src="/assets/plastilina/pasos.webp" alt="" width="360" height="360" loading="lazy"><img class="flo f4" src="/assets/plastilina/resultados.webp" alt="" width="360" height="360" loading="lazy"><div class="wrap fgrid">
     <div class="ftxt">
-      <h2 data-t="home_cierre.t02" class="rv">¿Vas a seguir editando como mártir <mark>hasta las 3am?</mark></h2>
+      <h2 data-t="home_cierre.t02" class="rv">¿Vas a seguir editando como mártir hasta las 3am?</h2>
       <p data-t="home_cierre.t04" class="fin-p rv" style="--i:1">El próximo cliente te va a preguntar por qué debería contratarte a ti, entres o no a la comunidad. A mí me gustaría que te agarre con una buena respuesta y no un "por la calidad de mi trabajo". Todos pueden responder eso.</p>
-      <a data-tx="home_cierre.t03" class="btn btn-p cta-planes rv" style="--i:2" href="#planes">Únete a la comunidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a data-tx="home_cierre.t03" class="btn btn-p cta-planes rv" style="--i:2" href="#planes">Quiero entrar a la comunidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <img class="hc hc-final rv" style="--i:2" src="/assets/hombre-camara/hc-6-senala.webp" alt="El hombre cabeza de cámara señalándote con el dedo" width="367" height="900" loading="lazy">
   </div>
@@ -1798,9 +1939,9 @@ document.addEventListener('click', function(e){
 /* ---------- indicador de sección en el nav ---------- */
 (function(){
   var links={}; document.querySelectorAll('.nav a.l').forEach(function(a){ links[a.getAttribute('href')]=a; });
-  var secs=['problema','incluye','casos','planes','faq'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  var de={dentro:'incluye'}, secs=[].slice.call(document.querySelectorAll('main>section'));
   if(!secs.length) return;
-  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ Object.keys(links).forEach(function(h){ links[h].classList.toggle('on', h==='#'+e.target.id); }); } }); },{rootMargin:'-45% 0px -50% 0px'});
+  var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var id=de[e.target.id]||e.target.id; Object.keys(links).forEach(function(h){ links[h].classList.toggle('on', h==='#'+id); }); } }); },{rootMargin:'-45% 0px -50% 0px'});
   secs.forEach(function(s){ io2.observe(s); });
 })();
 
@@ -1809,6 +1950,12 @@ document.addEventListener('click', function(e){
   var wa=document.querySelector('.wa'), st=document.getElementById('stage');
   if(!wa||!st) return;
   new IntersectionObserver(function(es){ wa.classList.toggle('espera', es[es.length-1].isIntersecting); },{threshold:0}).observe(st);
+  var y0=scrollY;
+  addEventListener('scroll',function(){
+    var y=scrollY; if(Math.abs(y-y0)<8) return;
+    /* al llegar al final de la página también se muestra */
+    wa.classList.toggle('baja', y>y0 && y+innerHeight<document.documentElement.scrollHeight-40); y0=y;
+  },{passive:true});
 })();
 
 /* ---------- barra inferior en móvil: aparece tras el hero y se oculta en el precio ---------- */

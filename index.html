@@ -989,6 +989,42 @@ body.vsl-on .hc-hero{opacity:0;transition:opacity .3s}
 .hero{transition:padding-bottom .4s var(--ease-out-strong)}
 @media(min-width:861px){body.vsl-on .hero{padding-bottom:clamp(60px,6vw,90px)}}
 @media(prefers-reduced-motion:reduce){.hero{transition:none}}
+
+/* ---------- Ritmo vertical: una sola medida entre bloques ---------- */
+:root{--sec:clamp(56px,7vw,104px)}
+main>section:not(.hero):not(.final){padding-block:var(--sec)}
+/* mismo fondo que el bloque anterior: el espacio no se duplica */
+main>#incluye,main>#dentro,main>#planes,main>#faq{padding-top:0;scroll-margin-top:112px}
+/* ---------- Hombres cámara ---------- */
+.dg-list{max-width:min(100%,540px)}
+.dg-hc{bottom:0;height:clamp(230px,21vw,300px);left:clamp(-70px,-4vw,-30px)}
+.dg-note{position:relative;z-index:1}
+.final{padding-top:var(--sec)}
+.final .ftxt{padding-bottom:var(--sec)}
+.hc-final{width:auto;height:clamp(340px,33vw,470px)}
+@media(max-width:900px){
+  .fgrid{position:relative;grid-template-columns:minmax(0,1fr)}
+  .final h2{max-width:none}
+  .final .btn{white-space:nowrap}
+  .hc-final{position:absolute;right:0;bottom:0;height:168px;margin:0}
+}
+/* Por dentro: foto completa, sin nada encima de las caras; el personaje va junto a la lista */
+.dfig img{aspect-ratio:auto;height:auto}
+.dtxt .hc-dentro{position:absolute;top:auto;right:0;bottom:0;height:clamp(230px,23vw,330px);width:auto;margin:0;pointer-events:none}
+@media(min-width:901px){.dtxt .dlist,.dtxt .dcta{max-width:calc(100% - clamp(120px,12vw,170px))}}
+@media(max-width:900px){.dtxt .hc-dentro{display:none}}
+/* Portada: el personaje asoma desde el borde inferior, sin reservar un hueco */
+.hero{overflow:clip}
+@media(min-width:861px){
+  body:not(.vsl-on) .hero{padding-bottom:clamp(120px,11vw,160px)}
+  .hc-hero.hcw{top:calc(100% - 6px);bottom:auto;right:clamp(12px,3vw,48px)}
+}
+@media(max-width:860px){.hero{padding-bottom:64px}.hc-hero.hcw{display:none}}
+/* Problema: teléfono y nota comparten ancho; el personaje tiene su propio lugar */
+@media(min-width:981px){.dg-demo{justify-items:end}.dg-note{width:min(340px,100%)}.dg-hc{left:auto;right:372px}}
+.pricing{overflow:visible}
+:root[data-theme="light"] .price{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 6px rgba(24,24,24,.2),0 34px 44px -26px rgba(24,24,24,.45)}
+.incluye .row p,.pricing .lead,.pricing .sub,.pricing .top p{text-wrap:balance}
 </style>
 <script>
 /* Las librerías de medición cargan al primer toque o 2,5 s después de cargar la página. Los eventos quedan en cola y no se pierden. */
@@ -1195,7 +1231,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
 <section class="dentro" id="dentro" data-oculto="no" data-ta="data-oculto:home_vis.dentro">
   <div class="wrap-w dwrap">
-    <figure class="dfig rv"><img data-ta="src:home_dentro.i1_src|alt:home_dentro.i1_alt" src="https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto:best,f_auto/v1771218778/Captura_clase_vzvoyr.jpg" alt="Clase en vivo de The Marketographers por Zoom" width="1000" height="1000" loading="lazy"></figure>
+    <div class="dfw rv"><figure class="dfig"><img data-ta="src:home_dentro.i1_src|alt:home_dentro.i1_alt" src="https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto:best,f_auto/v1771218778/Captura_clase_vzvoyr.jpg" alt="Clase en vivo de The Marketographers por Zoom" width="1000" height="1000" loading="lazy"></figure></div>
     <div class="dtxt">
       <span data-t="home_dentro.t01" class="eyebrow rv">Por dentro</span>
       <h2 data-t="home_dentro.t02" class="h-sec rv" style="--i:1">Esto es lo que abres <mark>el día que entras</mark></h2>
@@ -1204,8 +1240,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
         <li><b data-t="home_dentro.t06">Grupo de WhatsApp</b><span data-t="home_dentro.t07">Aquí preguntas lo que te da pena preguntar en Instagram.</span></li>
         <li><b data-t="home_dentro.t12">Cursos, retos y herramientas</b><span data-t="home_dentro.t13">Se abren con tu membresía, sin pagar nada aparte.</span></li>
       </ul>
-      <p class="dcta"><a class="btn btn-p cta-planes" href="#planes">Quiero entrar a la comunidad</a></p>
-      <img class="hc hc-dentro" src="/assets/hombre-camara/hc-4-saludo.webp" alt="El hombre cabeza de cámara saludando con una taza de café" width="406" height="900" loading="lazy">
+      <p class="dcta"><a class="btn btn-p cta-planes" href="#planes">Quiero entrar a la comunidad</a></p><img class="hc hc-dentro" src="/assets/hombre-camara/hc-4-saludo.webp" alt="El hombre cabeza de cámara saludando con una taza de café" width="406" height="900" loading="lazy">
     </div>
   </div>
 </section><section class="mapa" id="mapa" data-oculto="si" data-ta="data-oculto:home_vis.mapa"><div class="wrap-w"><div class="top"><span data-t="home_mapa.t01" class="eyebrow rv">Dentro de la membresía</span><h2 data-t="home_mapa.t02" class="h-sec rv" style="--i:1">Dime qué te duele y te digo <mark>por dónde empezar</mark></h2></div><div class="mgrid"><div class="mchips" id="mchips" role="tablist" aria-label="Elige tu problema"></div><div class="mres" id="mres" aria-live="polite"></div></div><p class="mfoot rv"><span data-t="home_mapa.t03" class="mnote"></span><a data-t="home_mapa.t04" class="btn btn-p" href="#planes">Entrar a la membresía</a></p></div></section><section class="casos" id="casos" data-oculto="no" data-ta="data-oculto:home_vis.casos">

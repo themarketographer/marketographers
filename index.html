@@ -1212,7 +1212,7 @@ main .h-sec,main .dg-txt .h-sec,main .dentro .h-sec,main .about h2,main .final h
 .m.seen,.phone-h small{color:#66666b}
 /* espacios: cada sección trae su aire arriba; si la anterior tiene el mismo fondo, no se suma */
 main>#incluye,main>#planes,main>#faq{padding-top:var(--sec);scroll-margin-top:0}
-main>.about,main>#planes{padding-bottom:0}
+main>section.about:not(.hero):not(.final),main>#planes{padding-bottom:0}
 main>#problema{padding-bottom:40px}
 /* radios y sombras */
 #videoFrame,.dfig,.tpost{border-radius:var(--r-md)}
@@ -1330,7 +1330,6 @@ main .btn-p svg{flex:0 0 18px;width:18px;height:18px}
 :root[data-theme="light"] .price .pt .old{color:#a9a8a4;opacity:1}
 @media(max-width:900px){
   .pricing .pz,.pricing .pst{max-width:none;width:100%}
-  main>section.about{padding-bottom:0}
   .about .ab p:last-of-type{margin-bottom:0}
 }
 </style>

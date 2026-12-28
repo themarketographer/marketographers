@@ -852,7 +852,6 @@ footer .mark i{color:#fddc5b}
 
 /* Video propio: sin interfaz de YouTube y sin el hombre cámara tapando los controles */
 .video video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000;object-fit:contain;border-radius:inherit}
-body.vsl-on .hc-hero{opacity:0;transition:opacity .3s}
 
 /* =====================================================================
    Versión Apple: profundidad, superficies y escenas con más contenido
@@ -985,46 +984,91 @@ body.vsl-on .hc-hero{opacity:0;transition:opacity .3s}
 @media(max-width:600px){.price .pico{flex-basis:20px;width:20px;height:20px}.price .pico svg{width:20px;height:20px}}
 @media(max-width:980px){.dg-txt{display:contents}.dg{gap:28px}.dg-txt .h-sec{order:1}.dg-txt .lead{order:2;margin-top:-12px}.dg-demo{order:3;margin-top:8px}.dg-list{order:4;margin-top:8px}}
 
-/* Al dar play el personaje se oculta, así que el hero recupera su espacio */
-.hero{transition:padding-bottom .4s var(--ease-out-strong)}
-@media(min-width:861px){body.vsl-on .hero{padding-bottom:clamp(60px,6vw,90px)}}
-@media(prefers-reduced-motion:reduce){.hero{transition:none}}
-
 /* ---------- Ritmo vertical: una sola medida entre bloques ---------- */
 :root{--sec:clamp(56px,7vw,104px)}
 main>section:not(.hero):not(.final){padding-block:var(--sec)}
 /* mismo fondo que el bloque anterior: el espacio no se duplica */
-main>#incluye,main>#dentro,main>#planes,main>#faq{padding-top:0;scroll-margin-top:112px}
+main>#incluye,main>#planes,main>#faq{padding-top:0;scroll-margin-top:112px}
 /* ---------- Hombres cámara ---------- */
 .dg-list{max-width:min(100%,540px)}
 .dg-hc{bottom:0;height:clamp(230px,21vw,300px);left:clamp(-70px,-4vw,-30px)}
 .dg-note{position:relative;z-index:1}
-.final{padding-top:var(--sec)}
-.final .ftxt{padding-bottom:var(--sec)}
-.hc-final{width:auto;height:clamp(340px,33vw,470px)}
-@media(max-width:900px){
-  .fgrid{position:relative;grid-template-columns:minmax(0,1fr)}
-  .final h2{max-width:none}
-  .final .btn{white-space:nowrap}
-  .hc-final{position:absolute;right:0;bottom:0;height:168px;margin:0}
-}
-/* Por dentro: foto completa, sin nada encima de las caras; el personaje va junto a la lista */
-.dfig img{aspect-ratio:auto;height:auto}
-.dtxt .hc-dentro{position:absolute;top:auto;right:0;bottom:0;height:clamp(230px,23vw,330px);width:auto;margin:0;pointer-events:none}
-@media(min-width:901px){.dtxt .dlist,.dtxt .dcta{max-width:calc(100% - clamp(120px,12vw,170px))}}
-@media(max-width:900px){.dtxt .hc-dentro{display:none}}
-/* Portada: el personaje asoma desde el borde inferior, sin reservar un hueco */
-.hero{overflow:clip}
-@media(min-width:861px){
-  body:not(.vsl-on) .hero{padding-bottom:clamp(120px,11vw,160px)}
-  .hc-hero.hcw{top:calc(100% - 6px);bottom:auto;right:clamp(12px,3vw,48px)}
-}
-@media(max-width:860px){.hero{padding-bottom:64px}.hc-hero.hcw{display:none}}
 /* Problema: teléfono y nota comparten ancho; el personaje tiene su propio lugar */
 @media(min-width:981px){.dg-demo{justify-items:end}.dg-note{width:min(340px,100%)}.dg-hc{left:auto;right:372px}}
 .pricing{overflow:visible}
 :root[data-theme="light"] .price{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 6px rgba(24,24,24,.2),0 34px 44px -26px rgba(24,24,24,.45)}
 .incluye .row p,.pricing .lead,.pricing .sub,.pricing .top p{text-wrap:balance}
+/* ---------- Portada por capas: video, bloque amarillo y personaje ---------- */
+.hero{padding-bottom:var(--sec)!important;overflow:clip}
+#heroTilt{position:relative;z-index:2;transition:transform .5s var(--ease-out-strong)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.js #heroTilt:not(.playing){transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))!important}}
+.hookbar{position:relative;z-index:1;overflow:hidden;margin:-30% -22px 0 34px;padding:calc(30% + 30px) 44% 34px 30px;border-radius:32px;background:#fddc5b;color:#181818;min-height:calc(30% + 190px)}
+.hookbar p{margin:0;font-family:var(--fd);font-size:clamp(1.2rem,1.75vw,1.6rem);line-height:1.15;letter-spacing:-.01em;min-height:126px;display:flex;align-items:center}
+.hookbar b{font-weight:400}
+.hookbar mark{background:none!important;color:inherit;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.14em}
+.hc-hero.hcb{position:absolute;left:auto;right:9%;bottom:auto;top:auto;margin:0;width:170px;display:block;transform:translateY(-16px);container-type:inline-size}
+.hc-hero.hcb img{display:block;width:100%;height:auto}
+.hcb .tag{position:absolute;left:69%;top:30%;width:20%;transform:translate(-50%,-50%) rotate(1deg);font-family:var(--fd);font-weight:400;font-size:10.5cqw;text-align:center;line-height:1;white-space:nowrap;color:#181818!important}
+@media(max-width:900px){.hookbar{margin:-24% 0 0;padding:calc(24% + 22px) 42% 22px 20px;border-radius:26px}.hookbar p{font-size:1.15rem;min-height:112px}.hc-hero.hcb{width:138px;right:5%}}
+/* ---------- Por dentro: única banda oscura ---------- */
+.dentro{background:#181818;color:#f8f8f8;--ink:#f8f8f8;--mut:#b4b4b4;--line:rgba(255,255,255,.16)}
+.dentro .h-sec{color:#f8f8f8}
+.dentro mark{background:none!important;color:#fddc5b!important}
+.dwrap{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(32px,5vw,72px)}
+.dfig{border-color:rgba(255,255,255,.14);box-shadow:0 40px 80px -30px #000}
+.dfig img{aspect-ratio:auto;height:auto}
+/* ---------- Testimonios deslizables ---------- */
+.casos{overflow:hidden}
+.casos .rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px}
+.tk-btns{display:flex;gap:10px;flex:none}
+.tk-btns button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#181818;box-shadow:0 0 0 1px rgba(24,24,24,.1);transition:opacity .2s,transform .16s var(--ease-out-strong)}
+.tk-btns button:active{transform:scale(.95)}
+.tk-btns button:disabled{opacity:.35;cursor:default}
+.tk-bar{display:block;height:3px;border-radius:3px;background:rgba(24,24,24,.12);overflow:hidden}
+.tk-bar i{display:block;height:100%;border-radius:3px;background:#181818}
+.tcar{--pl:max(var(--gut),calc((100vw - 1240px)/2));display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pl);padding:28px var(--pl) 40px;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.tcar::-webkit-scrollbar{display:none}
+.tcar.drag{scroll-snap-type:none;cursor:grabbing;user-select:none;-webkit-user-select:none}
+.tpost{flex:0 0 min(80vw,384px);scroll-snap-align:start;margin:0;padding:24px 24px 28px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px rgba(24,24,24,.05),0 18px 30px -18px rgba(24,24,24,.2)}
+.tpost figcaption{display:flex;align-items:center;gap:12px;font-size:.88rem;line-height:1.35;color:#5a5a5a}
+.tpost figcaption img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+.tpost strong{display:block;color:#181818;font-weight:600;font-size:1rem}
+.tpost blockquote{margin:16px 0 0;font-size:1.05rem;line-height:1.5;color:#181818}
+@media(max-width:700px){.tk-btns{display:none}.tcar{gap:14px}}
+/* ---------- Sobre Pablo y preguntas ---------- */
+.ab{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,88px)}
+.ab .sq{max-width:none;border-radius:32px}.ab .sq img{border-radius:32px;display:block}
+.faqg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:start}
+.faqh{position:sticky;top:120px}.fl{max-width:none;margin:0;width:100%}
+@media(max-width:900px){.ab,.faqg{grid-template-columns:minmax(0,1fr)}.faqh{position:static}}
+/* ---------- Cierre centrado con objetos alrededor ---------- */
+.final{position:relative;text-align:center;padding-top:var(--sec);isolation:isolate}
+.fgrid{display:block}
+.final .ftxt{padding:0}
+.final h2{max-width:19ch;margin:0 auto 30px;text-wrap:balance}
+.hc-final{display:block;width:auto;height:clamp(400px,37vw,520px);margin:clamp(28px,3vw,44px) auto clamp(-290px,-20.6vw,-222px)}
+.blob{position:absolute;z-index:-1;border-radius:50%;background:#ffe57f}
+.blob.b1{width:46vw;aspect-ratio:1;left:-16vw;top:-14vw}.blob.b2{width:38vw;aspect-ratio:1;right:-12vw;bottom:-16vw}
+.flo{position:absolute;width:clamp(84px,10vw,148px);height:auto;filter:drop-shadow(0 20px 16px rgba(120,90,0,.28))}
+.f1{left:8%;top:16%;rotate:-10deg}.f2{right:8%;top:14%;rotate:8deg}.f3{left:14%;bottom:12%;rotate:6deg}.f4{right:14%;bottom:14%;rotate:-6deg}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+  .flo{animation:flo linear both;animation-timeline:view();--y:46px}.f2,.f3{--y:-34px}
+  @keyframes flo{from{transform:translateY(var(--y))}to{transform:translateY(calc(var(--y)*-1))}}
+}}
+@media(max-width:900px){.hc-final{height:360px;margin:26px auto -176px}.flo{width:72px;animation:none}.f1,.f2{display:none}.f3{left:6%;bottom:40px}.f4{right:6%;bottom:52px}}
+.hookbar .hc-hero.hcb{top:auto;bottom:-178px;transform:none}
+.tk-nav{margin-top:-4px}
+@media(max-width:900px){
+  .hookbar .hc-hero.hcb{bottom:-142px}
+  .dwrap{grid-template-columns:minmax(0,1fr)}
+  .wa-tip{display:none}
+  .wa-ic{width:52px;height:52px}
+  footer{padding-bottom:88px}
+}
+/* zonas táctiles de 44 px; en celular WhatsApp aparece al pasar la portada para no tapar la etiqueta */
+.bill button,.nav a{min-height:44px}
+.nav a{display:inline-flex;align-items:center}
+@media(max-width:900px){.wa{transition:opacity .25s,visibility .25s}body.en-hero .wa{opacity:0;visibility:hidden}}
 </style>
 <script>
 /* Las librerías de medición cargan al primer toque o 2,5 s después de cargar la página. Los eventos quedan en cola y no se pierden. */
@@ -1160,10 +1204,10 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       <div class="tilt" id="heroTilt">
         <button type="button" class="video" id="videoFrame" data-yt="Sr8jQoJZk3Y" aria-label="Reproducir el video">
           <img data-ta="src:home_hero.i1_src|alt:home_hero.i1_alt" srcset="/assets/hero-hook-800.jpg 800w, /assets/hero-hook.jpg 1280w" sizes="(max-width:900px) 100vw, 640px" src="/assets/hero-hook.jpg" alt="Pablo Villarroel, con las manos abiertas, en el video de The Marketographers" width="1280" height="720" fetchpriority="high">
-          <span class="poster hook"><small data-t="home_hero.t04">Dale play</small><b data-t="home_hero.t05">Tu PDF con precios sigue en <mark>"leído"</mark>. ¿Quieres saber por qué?</b></span><span class="play"><svg viewBox="0 0 24 24" width="30" height="30" fill="#181818" style="margin-left:4px"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="play"><svg viewBox="0 0 24 24" width="30" height="30" fill="#181818" style="margin-left:4px"><path d="M8 5v14l11-7z"/></svg></span>
         </button>
       </div>
-      <span class="hc hc-hero hcw"><img src="/assets/hombre-camara/hc-1-precio.webp" alt="El hombre cabeza de cámara señalando una etiqueta de precio" width="413" height="900" loading="eager"><b class="tag" aria-hidden="true">$50</b></span>
+      <div class="hookbar"><p><small hidden data-t="home_hero.t04">Dale play</small><b data-t="home_hero.t05">Tu PDF con precios sigue en <mark>"leído"</mark>. ¿Quieres saber por qué?</b></p><span class="hc hc-hero hcb"><img src="/assets/hombre-camara/hc-1-precio.webp" alt="El hombre cabeza de cámara señalando una etiqueta de precio" width="413" height="900" loading="eager"><b class="tag" aria-hidden="true">$50</b></span></div>
     </div>
   </div>
 </section>
@@ -1240,20 +1284,23 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
         <li><b data-t="home_dentro.t06">Grupo de WhatsApp</b><span data-t="home_dentro.t07">Aquí preguntas lo que te da pena preguntar en Instagram.</span></li>
         <li><b data-t="home_dentro.t12">Cursos, retos y herramientas</b><span data-t="home_dentro.t13">Se abren con tu membresía, sin pagar nada aparte.</span></li>
       </ul>
-      <p class="dcta"><a class="btn btn-p cta-planes" href="#planes">Quiero entrar a la comunidad</a></p><img class="hc hc-dentro" src="/assets/hombre-camara/hc-4-saludo.webp" alt="El hombre cabeza de cámara saludando con una taza de café" width="406" height="900" loading="lazy">
+      <p class="dcta"><a class="btn btn-p cta-planes" href="#planes">Quiero entrar a la comunidad</a></p>
     </div>
   </div>
 </section><section class="mapa" id="mapa" data-oculto="si" data-ta="data-oculto:home_vis.mapa"><div class="wrap-w"><div class="top"><span data-t="home_mapa.t01" class="eyebrow rv">Dentro de la membresía</span><h2 data-t="home_mapa.t02" class="h-sec rv" style="--i:1">Dime qué te duele y te digo <mark>por dónde empezar</mark></h2></div><div class="mgrid"><div class="mchips" id="mchips" role="tablist" aria-label="Elige tu problema"></div><div class="mres" id="mres" aria-live="polite"></div></div><p class="mfoot rv"><span data-t="home_mapa.t03" class="mnote"></span><a data-t="home_mapa.t04" class="btn btn-p" href="#planes">Entrar a la membresía</a></p></div></section><section class="casos" id="casos" data-oculto="no" data-ta="data-oculto:home_vis.casos">
   <div class="wrap-w">
     <div class="rhead">
       <h2 data-t="home_casos.t02" class="h-sec rv">Marketographers que ya <mark>la están rompiendo</mark></h2>
+      <div class="tk-btns"><button type="button" id="tkPrev" aria-label="Testimonios anteriores"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="tkNext" aria-label="Más testimonios"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     </div>
-    <div class="quotes" id="tes-list"></div>
+    
   </div>
+  <div class="tcar rv" id="tes-list" role="region" aria-label="Testimonios de la comunidad" tabindex="0"></div>
+  <div class="wrap-w tk-nav" aria-hidden="true"><span class="tk-bar"><i id="tkBar"></i></span></div>
 </section>
 
 <section class="about" data-oculto="no" data-ta="data-oculto:home_vis.sobre">
-  <div class="wrap ab">
+  <div class="wrap-w ab">
     <div class="sq rv"><img data-ta="src:home_sobre.i1_src|alt:home_sobre.i1_alt" src="https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1790061651/marketographers/pablo-villarroel-about-marketographers.jpg" alt="Pablo Villarroel, The Marketographer" loading="lazy"></div>
     <div class="rv" style="--i:1;position:relative">
       <span data-t="home_sobre.t01" class="eyebrow">¿Quién te está hablando?</span>
@@ -1287,8 +1334,8 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 </section>
 
 <section id="faq" data-oculto="no" data-ta="data-oculto:home_vis.faq">
-  <div class="wrap">
-    <div class="center" style="margin-bottom:clamp(30px,5vw,54px)">
+  <div class="wrap-w faqg">
+    <div class="faqh">
       <span data-t="home_faqtit.t01" class="eyebrow rv">Antes de que preguntes</span>
       <h2 data-t="home_faqtit.t02" class="h-sec rv" style="--i:1">Preguntas frecuentes</h2>
     </div>
@@ -1297,7 +1344,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 </section>
 
 <section class="final" data-oculto="no" data-ta="data-oculto:home_vis.cierre">
-  <div class="wrap fgrid">
+  <span class="blob b1"></span><span class="blob b2"></span><img class="flo f1" src="/assets/plastilina/recursos.webp" alt="" width="360" height="360" loading="lazy"><img class="flo f2" src="/assets/plastilina/whatsapp.webp" alt="" width="360" height="360" loading="lazy"><img class="flo f3" src="/assets/plastilina/pasos.webp" alt="" width="360" height="360" loading="lazy"><img class="flo f4" src="/assets/plastilina/resultados.webp" alt="" width="360" height="360" loading="lazy"><div class="wrap fgrid">
     <div class="ftxt">
       <h2 data-t="home_cierre.t02" class="rv">¿Vas a seguir editando solito hasta las 3am o vas a <mark>aprender a venderte</mark>?</h2>
       <a data-tx="home_cierre.t03" class="btn btn-p cta-planes rv" style="--i:2" href="#planes">Únete a la comunidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1405,9 +1452,30 @@ document.getElementById('inc-list').innerHTML = includesCards.map(function(c,i){
   return '<li class="row rv" style="--i:'+(i%3)+'"><img class="pli" src="/assets/plastilina/'+INC_IMG[i]+'.webp" alt="" width="72" height="72" loading="lazy"><h3>'+esc(c.t)+'</h3><p>'+esc(c.p)+'</p></li>';
 }).join('');
 var destacados = ['Lucas Milde','Victor Villarroel','Jair Lidioma','Ricardo Araque'];
-document.getElementById('tes-list').innerHTML = testimonios.filter(function(t){ return destacados.indexOf(t.n)>-1; }).sort(function(a,b){ return destacados.indexOf(a.n)-destacados.indexOf(b.n); }).map(function(t,i){
-  return '<figure class="quote rv" style="--i:'+(i%2)+'"><blockquote>'+esc(t.q)+'</blockquote><figcaption><img src="'+t.img+'" alt="" loading="lazy" width="48" height="48"><span><strong>'+esc(t.n)+'</strong>'+esc(t.t)+'</span></figcaption></figure>';
-}).join('');
+(function(){
+  /* los 10 testimonios: primero los de resultado concreto, después el resto */
+  var pos=function(t){ var i=destacados.indexOf(t.n); return i<0?99:i; };
+  var tk=document.getElementById('tes-list'), bar=document.getElementById('tkBar'), prev=document.getElementById('tkPrev'), next=document.getElementById('tkNext');
+  tk.innerHTML=testimonios.slice().sort(function(a,b){ return pos(a)-pos(b); }).map(function(t){
+    return '<figure class="tpost"><figcaption><img src="'+t.img+'" alt="" loading="lazy" width="48" height="48" draggable="false"><span><strong>'+esc(t.n)+'</strong>'+esc(t.t)+'</span></figcaption><blockquote>'+esc(t.q)+'</blockquote></figure>';
+  }).join('');
+  function upd(){ var max=tk.scrollWidth-tk.clientWidth, x=tk.scrollLeft, w=tk.clientWidth/tk.scrollWidth; bar.style.transform='translateX('+(max>0?x/max*(1-w)/w*100:0)+'%)'; bar.style.width=w*100+'%'; prev.disabled=x<8; next.disabled=x>max-8; }
+  function go(d){ var c=tk.firstElementChild, step=c.offsetWidth+20, n=Math.max(1,Math.floor(tk.clientWidth/step)-1); tk.scrollBy({left:d*n*step,behavior:reduce?'auto':'smooth'}); }
+  prev.addEventListener('click',function(){go(-1);}); next.addEventListener('click',function(){go(1);});
+  tk.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
+  /* arrastre con mouse; el dedo usa el scroll nativo */
+  var down=false,x0=0,s0=0,v=0,lx=0;
+  tk.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse'||e.button) return; down=true; x0=lx=e.clientX; s0=tk.scrollLeft; v=0; });
+  addEventListener('pointermove',function(e){ if(!down) return; if(Math.abs(e.clientX-x0)>4) tk.classList.add('drag'); v=e.clientX-lx; lx=e.clientX; tk.scrollLeft=s0-(e.clientX-x0); });
+  function end(){ if(!down) return; down=false; if(!tk.classList.contains('drag')) return; var step=tk.firstElementChild.offsetWidth+20, to=Math.round((tk.scrollLeft-v*12)/step)*step; tk.scrollTo({left:to,behavior:reduce?'auto':'smooth'}); setTimeout(function(){ if(!down) tk.classList.remove('drag'); },450); }
+  addEventListener('pointerup',end); addEventListener('pointercancel',end);
+})();
+/* portada: inclinación leve con el mouse, se apaga al reproducir */
+(function(){
+  var st=document.getElementById('stage'), t=document.getElementById('heroTilt'); if(!st||!fine||reduce) return;
+  st.addEventListener('pointermove',function(e){ if(t.classList.contains('playing')) return; var r=st.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; t.style.setProperty('--ry',(x*5).toFixed(2)+'deg'); t.style.setProperty('--rx',(-y*4).toFixed(2)+'deg'); });
+  st.addEventListener('pointerleave',function(){ t.style.setProperty('--ry','0deg'); t.style.setProperty('--rx','0deg'); });
+})();
 var PICO = {cam:ICONS[0],play:PLAY,chat:ICONS[2],book:ICONS[1],mail:MAIL,chat2:ICONS[4]};
 document.getElementById('plist').innerHTML = pricingFeatures.map(function(f){
   return '<div class="pi"><span class="pico" aria-hidden="true">'+PICO[f.i]+'</span><div><strong>'+esc(f.t)+'</strong><p>'+esc(f.p)+'</p></div></div>';
@@ -1439,7 +1507,7 @@ document.querySelectorAll('.fi button').forEach(function(b){
     box.appendChild(v);
     frame.replaceWith(box);
     var p = v.play(); if(p && p.catch) p.catch(function(){});
-    document.getElementById('heroTilt').classList.add('playing'); document.body.classList.add('vsl-on');
+    document.getElementById('heroTilt').classList.add('playing'); 
   }, {once:true});
 })();
 
@@ -1603,12 +1671,16 @@ document.addEventListener('click', function(e){
   secs.forEach(function(s){ io2.observe(s); });
 })();
 
+/* en celular, el botón de WhatsApp espera a que pase la portada */
+(function(){ var h=document.querySelector('.hero'); if(h) new IntersectionObserver(function(es){ document.body.classList.toggle('en-hero', es[0].isIntersecting && es[0].intersectionRatio>.35); },{threshold:[0,.35,.5]}).observe(h); })();
+
 /* ---------- barra inferior en móvil: aparece tras el hero y se oculta en el precio ---------- */
 (function(){
   var dock=document.getElementById('dock'), hero=document.querySelector('.hero'), plan=document.getElementById('planes');
   if(!dock||!hero||!plan) return;
-  var h=true,p=false;
-  function upd(){ dock.classList.toggle('show', !h && !p); }
+  var h=true,p=false,f=false, fin=document.querySelector('.final');
+  function upd(){ dock.classList.toggle('show', !h && !p && !f); }
+  if(fin) new IntersectionObserver(function(es){ f=es[0].isIntersecting||es[0].boundingClientRect.top<0; upd(); },{threshold:0}).observe(fin);
   new IntersectionObserver(function(es){ h=es[0].isIntersecting; upd(); },{threshold:0}).observe(hero);
   new IntersectionObserver(function(es){ p=es[0].isIntersecting; upd(); },{threshold:.15}).observe(plan);
 })();
@@ -1696,5 +1768,5 @@ document.addEventListener('click', function(e){
 })();
 
 </script>
-<div class="dock" id="dock"><a data-t="home_barra.t01" class="btn btn-p" href="#planes">Únete por $1 al día</a></div></body>
+<div class="dock" id="dock"><a data-t="home_barra.t01" class="btn btn-p" href="#planes">Únete por $1.10 al día</a></div></body>
 </html>

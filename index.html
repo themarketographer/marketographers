@@ -1389,6 +1389,56 @@ main .btn-p svg{flex:0 0 18px;width:18px;height:18px}
   .tk-btns button{width:44px;height:44px}
   .casos .rhead{flex-direction:row;align-items:center;justify-content:space-between}
 }
+
+/* ================= Brand: The Marketographers (sistema de marca) =================
+   Se mantiene lo que Pablo eligió en la landing: tema claro, cierre amarillo, profundidad
+   en video y precio, plastilina en "qué hay adentro" y testimonios que avanzan solos. */
+:root[data-theme="light"]{
+  --bg:#f8f8f8;--s1:#ffffff;--mut:#5c5c5c;--line:rgba(24,24,24,.10);--border:#e2e2e2;
+  --t-h2:clamp(1.75rem,2.9vw,2.5rem);
+  --r-md:16px;--r-sm:8px;--sh-s:0 8px 24px rgba(24,24,24,.08);
+}
+/* escala de espacio: 4 8 16 24 40 64 */
+:root{--sec:64px}
+@media(max-width:760px){:root{--sec:40px}}
+#videoFrame{border-radius:var(--r-md)}
+/* Working solo para titulares; subtítulos y preguntas van en Poppins SemiBold */
+main h3,:root[data-theme="light"] .fi button{font-family:var(--fs);font-weight:600;letter-spacing:-.01em}
+.price .pnum{font-family:var(--fs);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+/* logotipo: el punto amarillo flota sobre la g */
+.nav .mark i,footer .mark i,:root[data-theme="light"] .nav .mark i,:root[data-theme="light"] footer .mark i{position:relative;color:inherit}
+.nav .mark i::after,footer .mark i::after{content:"";position:absolute;right:-.04em;top:.06em;width:.24em;height:.24em;border-radius:50%;background:#fddc5b}
+/* subrayado corto de acento en lugar de marcador */
+:root[data-theme="light"] mark:not(.neg){background:linear-gradient(transparent 86%,#fddc5b 86%,#fddc5b 96%,transparent 96%)}
+:root[data-theme="light"] .final mark:not(.neg){background:none}
+/* Button: primary tinta invertida, radio 16, sin salto; secondary con borde */
+main .btn,.nav .btn,.dock .btn,main .price .btn{border-radius:var(--r-md);font-weight:600;letter-spacing:-.01em;transition:transform .12s var(--ease),box-shadow .22s var(--ease),background-color .22s var(--ease)}
+:root[data-theme="light"] :is(main,.nav,.dock) .btn-p{background:#181818;color:#f8f8f8;box-shadow:none}
+:root[data-theme="light"] :is(main,.nav,.dock) .btn-p:hover{background:#181818;transform:none;box-shadow:0 8px 24px rgba(24,24,24,.22)}
+:root[data-theme="light"] .dock .btn{box-shadow:0 8px 24px rgba(24,24,24,.22)}
+:root[data-theme="light"] .btn-g{border:1px solid var(--ink)}
+.btn:hover svg{transform:translateX(4px)}
+:root[data-theme="light"] :is(main,.nav,.dock) .btn:active{transform:scale(.97)}
+/* tarjeta de precio: superficie de Noche, sin brillos; botón y selector invertidos */
+:root[data-theme="light"] .price{background:#1f1f1f;--ink:#f8f8f8;--mut:#b3b3b3}
+.price::before,.price::after{display:none}
+:root[data-theme="light"] .price .pn{text-shadow:none;color:#f8f8f8}
+:root[data-theme="light"] .price .bill-thumb{background:#f8f8f8;box-shadow:none}
+:root[data-theme="light"] .price .bill button[aria-pressed=true]{color:#151515}
+:root[data-theme="light"] .price .btn-p{background:#f8f8f8;color:#151515;box-shadow:none}
+:root[data-theme="light"] .price .btn-p:hover{background:#fff;transform:none;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+/* foco: anillo de 2px en tinta (claro sobre fondos oscuros) */
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.dentro :focus-visible,.price :focus-visible,footer :focus-visible{outline-color:#f8f8f8}
+:root[data-theme="light"] .hero .video .play{background:#f8f8f8;border-color:transparent}
+:root[data-theme="light"] .hero .video .play svg{fill:#181818}
+@media(min-width:761px){main>#incluye{padding-top:88px}}
+/* movimiento: una curva, sin rebote */
+.js .rv{transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*60ms)}
+.js .rv.in,.js .asoma.rv{transform:none}
+@keyframes salto{50%{translate:0 -6px}}
+.salto{animation:salto .44s var(--ease)}
+@media(prefers-reduced-motion:reduce){.js .rv{transform:none;transition:none}}
 </style>
 <script>
 /* Las librerías de medición cargan al primer toque o 2,5 s después de cargar la página. Los eventos quedan en cola y no se pierden. */

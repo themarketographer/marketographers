@@ -1172,6 +1172,10 @@ main .h-sec,main .dg-txt .h-sec,main .about h2,main .final h2{font-size:clamp(1.
   .hm-pre{top:auto;bottom:-92px}
 }
 @media(prefers-reduced-motion:reduce){.inc-h::after{transition:none}}
+/* Por dentro: foto, título y botón; la lista repetía "¿Y qué hay adentro?" */
+.dlist{display:none}
+.dtxt .dcta{margin-top:24px}
+@media(min-width:901px){.dwrap{align-items:center}main .dentro .h-sec{font-size:clamp(2.3rem,4vw,3.5rem);line-height:1.08}}
 </style>
 <script>
 /* Las librerías de medición cargan al primer toque o 2,5 s después de cargar la página. Los eventos quedan en cola y no se pierden. */

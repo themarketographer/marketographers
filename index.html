@@ -1176,6 +1176,23 @@ main .h-sec,main .dg-txt .h-sec,main .about h2,main .final h2{font-size:clamp(1.
 .dlist{display:none}
 .dtxt .dcta{margin-top:24px}
 @media(min-width:901px){.dwrap{align-items:center}main .dentro .h-sec{font-size:clamp(2.3rem,4vw,3.5rem);line-height:1.08}}
+/* ---------- Portada en pantallas grandes: texto a lo ancho y video debajo ---------- */
+@media(min-width:901px){
+  .hero{padding-top:104px}
+  .hgrid{display:flex;flex-direction:column;align-items:center;gap:28px}
+  .hero .head{text-align:center;width:100%}
+  main .hero .head h1.h-hero{font-size:clamp(2.6rem,3.6vw,3.5rem);line-height:1.08}
+  .hero .h-hero mark{display:block;width:fit-content;margin-inline:auto}
+  .hero .lead{max-width:none;width:min(720px,100%);margin:14px auto 0;line-height:1.5;text-wrap:balance}
+  .hero .cta{justify-content:center;margin-top:18px}
+  /* el ancho depende del alto de la ventana: así la cara y el play se ven sin bajar */
+  .hgrid .stage{width:min(100%,clamp(800px,(100svh - 250px)*1.6,1120px));margin-inline:auto}
+  .hero .video .play{top:58%;bottom:auto;translate:0 -50%}
+}
+/* el botón de WhatsApp espera a que el video salga de pantalla, para no tapar el play ni los controles */
+.wa{transition:opacity .25s var(--ease),visibility .25s}
+.wa.espera{opacity:0;visibility:hidden}
+#videoFrame{scroll-margin-bottom:24px}
 </style>
 <script>
 /* Las librerías de medición cargan al primer toque o 2,5 s después de cargar la página. Los eventos quedan en cola y no se pierden. */
@@ -1417,7 +1434,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <section class="dudas" id="dudas" data-oculto="si" data-ta="data-oculto:home_vis.dudas"><div class="wrap-w"><div class="top"><span data-t="home_dudas.t01" class="eyebrow rv">Dudas honestas</span><h2 data-t="home_dudas.t02" class="h-sec rv" style="--i:1">Lo que ya te dijiste en la ducha, <mark>con su respuesta</mark></h2></div><div class="dgrid"><article class="dd rv" style="--i:0"><button type="button" class="dq" aria-expanded="false" aria-controls="da0"><span data-t="home_dudas.t03" class="say">Dices</span><span data-t="home_dudas.t04" class="qt">“Es caro”</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="da" id="da0"><div><p data-t="home_dudas.t06">Son $33 al mes, menos de $1.10 al día. Con que dejes de rebajar un solo trabajo al mes, ya la recuperaste. Haz la cuenta en la calculadora y me cuentas.</p></div></div></article><article class="dd rv" style="--i:1"><button type="button" class="dq" aria-expanded="false" aria-controls="da1"><span data-t="home_dudas.t07" class="say">Dices</span><span data-t="home_dudas.t08" class="qt">“No tengo tiempo”</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="da" id="da1"><div><p data-t="home_dudas.t10">Las clases son en vivo dos veces por semana y quedan grabadas. Si te alcanza el tiempo para editar a las 3 AM, te alcanza para una clase que te devuelva esas horas.</p></div></div></article><article class="dd rv" style="--i:2"><button type="button" class="dq" aria-expanded="false" aria-controls="da2"><span data-t="home_dudas.t11" class="say">Dices</span><span data-t="home_dudas.t12" class="qt">“Ya hice cursos y no me sirvieron”</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="da" id="da2"><div><p data-t="home_dudas.t14">Entonces ya conoces el dolor de aprender y no aplicar. Aquí cada clase termina con una tarea para ese mismo día, y si te atoras escribes al grupo y alguien te responde en minutos.</p></div></div></article><article class="dd rv" style="--i:3"><button type="button" class="dq" aria-expanded="false" aria-controls="da3"><span data-t="home_dudas.t15" class="say">Dices</span><span data-t="home_dudas.t16" class="qt">“Mi nicho es muy raro”</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="da" id="da3"><div><p data-t="home_dudas.t18">Hay miembros de 17 países y de especialidades que ni sabías que existían. Un cliente que paga busca lo mismo en todos los nichos: que alguien le explique por qué elegirte.</p></div></div></article><article class="dd rv" style="--i:4"><button type="button" class="dq" aria-expanded="false" aria-controls="da4"><span data-t="home_dudas.t19" class="say">Dices</span><span data-t="home_dudas.t20" class="qt">“No sé nada de marketing”</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="da" id="da4"><div><p data-t="home_dudas.t22">Mejor. Nadie te enseñó malas mañas todavía. Empezamos desde cero, con un paso a paso con orden, y la primera tarea la haces hoy.</p></div></div></article><a class="dd cta rv" style="--i:5" href="#planes"><span data-t="home_dudas.t23" class="say gold">¿Otra duda?</span><span data-t="home_dudas.t24" class="qt">Escríbela en el grupo gratis o mira el plan</span><span class="arr">→</span></a></div></div></section><section class="pricing" id="planes">
     <div class="wrap center">
     <div class="ph">
-      <h2 data-t="home_planes.t02" class="h-sec rv" style="--i:1"><mark>Una sola decisión.</mark> La que te faltaba tomar.</h2>
+      <h2 data-t="home_planes.t02" class="h-sec rv" style="--i:1">Ahora pregúntame tú <mark>cuánto cobro.</mark></h2>
       <p data-t="home_planes.t03" class="lead rv" style="--i:2;margin-top:18px">Con una mala sesión recuperas tu mensualidad, con una buena pagas el año entero y te sobra dinero para irte a cenar.</p>
       <img class="hc hc-m hm-pre" src="/assets/hombre-camara/hc-5-moneda.webp" alt="" width="345" height="900" loading="lazy">
     </div>
@@ -1621,7 +1638,9 @@ document.querySelectorAll('.fi button').forEach(function(b){
     box.appendChild(v);
     frame.replaceWith(box);
     var p = v.play(); if(p && p.catch) p.catch(function(){});
-    document.getElementById('heroTilt').classList.add('playing'); 
+    document.getElementById('heroTilt').classList.add('playing');
+    /* si el video no entra completo, baja lo justo para que se vean sus controles */
+    if(box.getBoundingClientRect().bottom > innerHeight) box.scrollIntoView({block:'end'});
   }, {once:true});
 })();
 
@@ -1783,6 +1802,13 @@ document.addEventListener('click', function(e){
   if(!secs.length) return;
   var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ Object.keys(links).forEach(function(h){ links[h].classList.toggle('on', h==='#'+e.target.id); }); } }); },{rootMargin:'-45% 0px -50% 0px'});
   secs.forEach(function(s){ io2.observe(s); });
+})();
+
+/* ---------- WhatsApp: aparece cuando el video ya no se ve ---------- */
+(function(){
+  var wa=document.querySelector('.wa'), st=document.getElementById('stage');
+  if(!wa||!st) return;
+  new IntersectionObserver(function(es){ wa.classList.toggle('espera', es[es.length-1].isIntersecting); },{threshold:0}).observe(st);
 })();
 
 /* ---------- barra inferior en móvil: aparece tras el hero y se oculta en el precio ---------- */

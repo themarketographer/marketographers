@@ -1091,6 +1091,61 @@ main .h-sec,main .dg-txt .h-sec,main .about h2,main .final h2{font-size:clamp(1.
   .hc-precio{width:clamp(130px,14vw,200px)}
 }
 @media(max-width:900px){.hc-final{height:310px;margin-bottom:-150px}.flo{width:62px}}
+/* ---------- Celular: compacto y con el personaje presente ---------- */
+.hc-m{display:none}
+@media(max-width:700px){
+  :root{--sec:40px}
+  .hc-m{display:block;position:absolute;width:auto;pointer-events:none}
+  main .hero .head h1.h-hero{font-size:clamp(1.75rem,8.2vw,2.05rem)}
+  main .h-sec,main .dg-txt .h-sec,main .about h2,main .final h2{font-size:clamp(1.4rem,6.4vw,1.6rem);line-height:1.12}
+  .hero .lead,.dg-txt .lead,.pricing .lead{font-size:.94rem;line-height:1.45}
+  .hero{padding-top:92px}
+  .hero .cta .btn{font-size:.9rem;padding:12px 18px}
+  .hero .meta{font-size:.82rem}
+  .hgrid{gap:22px}
+  /* portada: asoma detrás del video, al lado del botón */
+  .hero .cta .btn svg{display:none}
+  .hm-hero{height:190px;right:2px;bottom:calc(100% - 76px);z-index:1}
+  #heroTilt{z-index:2}
+  /* problema: personaje junto al teléfono */
+  .dg{gap:20px}.dg-demo{grid-template-columns:88px minmax(0,1fr);justify-items:stretch;align-items:end;gap:14px 12px}
+  .dg-hc{display:block;position:static;height:auto;width:88px;grid-column:1;grid-row:1}
+  .phone{grid-column:2;grid-row:1;width:100%;padding:8px;border-radius:38px}
+  .phone-scr{border-radius:31px;min-height:0}.phone-isl{width:70px;height:20px;top:15px}
+  .phone-h{padding:40px 14px 10px;gap:9px}.phone-h .av{width:32px;height:32px}.phone-h b{font-size:.88rem}
+  .phone-msgs{padding:12px 10px 16px;gap:7px}.m{font-size:.84rem;padding:8px 12px;border-radius:18px;max-width:88%}
+  .dg-note{grid-column:1/-1;width:100%;padding:14px 18px;font-size:.88rem}.dg-note b{font-size:1.1rem}
+  .dg-list{margin-top:0;max-width:none}.dg-list li,.dlist li{padding:11px 0;gap:2px}
+  .dg-list b,.dlist b{font-size:1.05rem}.dg-list span,.dlist span{font-size:.86rem;line-height:1.45}
+  /* incluye: dos columnas, icono y nombre */
+  .incluye .rhead{position:relative;margin-bottom:0;min-height:118px;justify-content:center;padding-right:92px}
+  .hm-inc{height:176px;right:6px;top:0;clip-path:inset(0 -20px 58px -20px)}
+  .incluye .rows{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);position:relative}
+  .incluye .row{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:10px;padding:13px 0;margin:0}
+  .incluye .row>*{grid-row:1;align-self:center;margin:0}.incluye .row p{display:none}.incluye h3{font-size:.98rem;line-height:1.15}.incluye .row .pli{width:44px;height:44px;grid-row:1}
+  /* la lista repite lo que ya dice "Qué incluye", justo arriba */
+  .dwrap{gap:20px}.dlist{display:none}.dtxt .dcta{margin-top:16px}
+  .tpost{padding:16px 16px 18px}.tpost blockquote{font-size:.92rem;margin-top:12px}.tpost figcaption img{width:40px;height:40px}.tpost strong{font-size:.94rem}
+  .casos .rhead{margin-bottom:0;align-items:flex-start;justify-content:flex-start}.casos .h-sec{text-align:left;margin:0}.tcar{padding-block:18px 26px}
+  /* sobre Pablo: foto y nombre en la misma fila */
+  .ab{display:block}.ab .sq{float:left;width:124px;margin:0 16px 8px 0;border-radius:22px}.ab .sq img{border-radius:22px}
+  .about p{font-size:.9rem;line-height:1.5}.about::after,.ab::after{content:"";display:block;clear:both}
+  /* precio: primero el número, beneficios en dos columnas sin cajas */
+  .ph{position:relative;text-align:left;padding-right:104px;min-height:132px;display:flex;flex-direction:column;justify-content:center}
+  .ph .lead{margin:8px 0 0!important}
+  .hm-pre{height:236px;right:8px;top:0;z-index:0}
+  .pz{position:relative;z-index:1}
+  .price{padding:18px 16px 16px;border-radius:28px}.pricing .price .bill-note{margin-top:9px;font-size:.8rem}
+  .price .pt{margin-top:10px}.pnum{font-size:2.6rem}
+  .price .pl{grid-template-columns:1fr 1fr;gap:12px 10px;margin-block:16px}
+  .price .pi{padding:0;background:none;box-shadow:none;border-radius:0;gap:8px;align-items:center}
+  .price .pi p{display:none!important}.price .pi strong{font-size:.82rem;font-weight:500;line-height:1.25}
+  .price .pico,.price .pico svg{width:18px;height:18px;flex-basis:18px}
+  .price .btn{white-space:nowrap;padding-inline:14px;font-size:.94rem}
+  .fi button{font-size:1rem;padding-block:13px;min-height:44px}
+  .hc-final{height:270px;margin:20px auto -128px}
+}
+@media(max-width:380px){.price .btn{font-size:.88rem;padding-inline:10px}.hm-hero{height:168px;right:-6px;bottom:calc(100% - 70px)}.hero .cta .btn{font-size:.84rem;padding-inline:14px}}
 </style>
 <script>
 /* Las librerías de medición cargan al primer toque o 2,5 s después de cargar la página. Los eventos quedan en cola y no se pierden. */
@@ -1223,6 +1278,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       <p class="cta rv" style="--i:3"><a data-tx="home_hero.t09" class="btn btn-p cta-planes" href="#planes">Quiero entrar a la comunidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="meta"><b>+500</b> fotógrafos de <b>17</b> países</span></p>
     </div>
     <div class="stage rv" style="--i:2" id="stage">
+      <img class="hc hc-m hm-hero" src="/assets/hombre-camara/hc-6-senala.webp" alt="" width="367" height="900" loading="lazy">
       <div class="tilt" id="heroTilt">
         <button type="button" class="video" id="videoFrame" data-yt="Sr8jQoJZk3Y" aria-label="Reproducir el video">
           <img data-ta="src:home_hero.i1_src|alt:home_hero.i1_alt" srcset="/assets/hero-hook-800.jpg 800w, /assets/hero-hook.jpg 1280w" sizes="(max-width:900px) 100vw, 640px" src="/assets/hero-hook.jpg" alt="Pablo Villarroel, con las manos abiertas, en el video de The Marketographers" width="1280" height="720" fetchpriority="high">
@@ -1290,6 +1346,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   <div class="wrap-w">
     <div class="rhead">
       <h2 data-t="home_incluye.t02" class="h-sec rv">Todo lo que necesitas para <mark>vivir de tu arte</mark></h2>
+      <img class="hc hc-m hm-inc" src="/assets/hombre-camara/hc-4-saludo.webp" alt="" width="406" height="900" loading="lazy">
     </div>
     <ul class="rows" id="inc-list"></ul>
   </div>
@@ -1339,6 +1396,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     <div class="ph">
       <h2 data-t="home_planes.t02" class="h-sec rv" style="--i:1"><mark>Una sola decisión.</mark> La que te faltaba tomar.</h2>
       <p data-t="home_planes.t03" class="lead rv" style="--i:2;margin-top:18px">Cuesta menos que una entrada al cine y tiene mejor función: llenar tu agenda.</p>
+      <img class="hc hc-m hm-pre" src="/assets/hombre-camara/hc-5-moneda.webp" alt="" width="345" height="900" loading="lazy">
     </div>
     <div class="pz"><img class="hc hc-precio rv" style="--i:3" src="/assets/hombre-camara/hc-5-moneda.webp" alt="El hombre cabeza de cámara lanzando una moneda al aire" width="345" height="900" loading="lazy"><div class="pst rv" style="--i:3">
       <div class="price" id="price">

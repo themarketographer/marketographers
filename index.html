@@ -2,7 +2,7 @@
 <html lang="es">
 <head><script>document.documentElement.setAttribute("data-theme","light")</script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>The Marketographers | Marketing para fotógrafos - Pablo Villarroel</title>
 <meta name="description" content="La comunidad de marketing para fotógrafos más activa del mundo. Clases en vivo 2x por semana y una comunidad que te empuja a vender mejor tu trabajo.">
 <meta name="robots" content="index, follow">
@@ -83,7 +83,7 @@
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": "¿Tienen garantía de devolución?", "acceptedAnswer": { "@type": "Answer", "text": "JAJAJAJAJA. No. Aquí no devolvemos dinero porque sabemos que, si entras, vas a querer quedarte. Si pensabas entrar para pedir una devolución probablemente es porque esperabas milagros sin mover un dedo, y para eso... mejor nadota." } },
-    { "@type": "Question", "name": "¿Cuánto tiempo tengo que dedicarle?", "acceptedAnswer": { "@type": "Answer", "text": "Las clases en vivo son 2 veces por semana (2-3 horas). El resto del contenido lo puedes consumir a tu ritmo. El grupo está activo 24/7, pero tú decides cuánto participar." } },
+    { "@type": "Question", "name": "¿Cuánto tiempo tengo que dedicarle?", "acceptedAnswer": { "@type": "Answer", "text": "Las clases en vivo son 2 veces por semana (2-3 horas). El resto del contenido lo puedes consumir a tu ritmo. El grupo está activo 24/7, pero tú decides cuánto participar." } },
     { "@type": "Question", "name": "¿Y si no sé nada de marketing?", "acceptedAnswer": { "@type": "Answer", "text": "Mejor. Así no tienes que des-aprender pendejadas de gurús del marketing que te dijeron que \"el contenido de valor\" o \"hacer videos virales con IA\" era la solución a todo." } },
     { "@type": "Question", "name": "¿Y siempre dices groserías?", "acceptedAnswer": { "@type": "Answer", "text": "Sí ¡Un chingo! Porque decir \"cliente de mierda\" es más potente que decir \"cliente poco comprometido\"." } }
   ]
@@ -139,11 +139,11 @@ mark.neg{color:var(--neg)}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;transition:transform .18s var(--ease),background .25s,box-shadow .25s;will-change:transform;-webkit-tap-highlight-color:transparent}
 .btn:active{transform:scale(.96);transition-duration:.06s}
 .btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
-.btn:hover svg{transform:translateX(4px)}
+@media(hover:hover){.btn:hover svg{transform:translateX(4px)}}
 .btn-p{background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 30px -12px rgba(0,0,0,.7)}
-.btn-p:hover{box-shadow:0 14px 36px -10px rgba(0,0,0,.8)}
+@media(hover:hover){.btn-p:hover{box-shadow:0 14px 36px -10px rgba(0,0,0,.8)}}
 .btn-g{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%)}
-.btn-g:hover{background:rgba(255,255,255,.12)}
+@media(hover:hover){.btn-g:hover{background:rgba(255,255,255,.12)}}
 
 /* nav pill de vidrio */
 .nav{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:60;display:flex;align-items:center;gap:4px;padding:7px 7px 7px 22px;border-radius:999px;background:rgba(18,18,18,.5);border:1px solid var(--line);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);transition:background .3s,box-shadow .3s;max-width:calc(100vw - 24px)}
@@ -151,7 +151,7 @@ mark.neg{color:var(--neg)}
 .nav .mark{font-family:var(--fd);font-size:1.05rem;letter-spacing:-.01em;text-decoration:none;margin-right:14px;white-space:nowrap}
 .nav .mark i{font-style:normal;color:var(--accent)}
 .nav a.l{white-space:nowrap;font-size:.82rem;color:var(--mut);text-decoration:none;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
-.nav a.l:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+@media(hover:hover){.nav a.l:hover{color:var(--ink);background:rgba(255,255,255,.07)}}
 .nav .btn{padding:10px 20px;font-size:.85rem;margin-left:6px}
 .bar{position:fixed;inset:0 0 auto 0;height:2px;z-index:70;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
 
@@ -163,13 +163,13 @@ mark.neg{color:var(--neg)}
 .tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;will-change:transform}
 .video{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:28px;overflow:hidden;border:1px solid var(--glass-b);background:#000;box-shadow:0 50px 110px -30px rgba(0,0,0,.9);cursor:pointer}
 .video img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.video:hover img{transform:scale(1.03)}
+@media(hover:hover){.video:hover img{transform:scale(1.03)}}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video::after{content:"";position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.14),transparent 60%);pointer-events:none;opacity:0;transition:opacity .3s}
-.video:hover::after{opacity:1}
+@media(hover:hover){.video:hover::after{opacity:1}}
 .video.is-playing::after,.video.is-playing .play{display:none}
 .play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:rgba(20,20,20,.45);border:1px solid var(--glass-b);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);transition:transform .35s var(--ease)}
-.video:hover .play{transform:scale(1.08)}
+@media(hover:hover){.video:hover .play{transform:scale(1.08)}}
 .video:active .play{transform:scale(.94);transition-duration:.06s}
 .chip{position:absolute;z-index:3;padding:10px 16px;border-radius:999px;font-size:.82rem;font-weight:500;background:rgba(22,22,22,.55);border:1px solid var(--glass-b);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);transform:translateZ(80px);white-space:nowrap;box-shadow:0 20px 40px -16px rgba(0,0,0,.7)}
 .chip b{color:var(--accent);font-weight:600}
@@ -190,7 +190,7 @@ mark.neg{color:var(--neg)}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1100px}
 .pc{position:relative;padding:34px 28px 30px;border-radius:24px;background:linear-gradient(160deg,var(--s2),var(--s1));border:1px solid var(--line);overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;will-change:transform}
 .pc::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(255,92,92,.14),transparent 60%);opacity:0;transition:opacity .3s}
-.pc:hover::before{opacity:1}
+@media(hover:hover){.pc:hover::before{opacity:1}}
 .pc .n{font-family:var(--fd);font-size:4.6rem;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.28);display:block;margin-bottom:22px;transform:translateZ(40px)}
 .pc h3{font-size:1.5rem;margin-bottom:10px;transform:translateZ(24px)}
 .pc p{color:var(--mut);font-size:.98rem}
@@ -224,11 +224,13 @@ mark.neg{color:var(--neg)}
 .tc strong{display:block;font-weight:600}
 .tc .who span{color:var(--accent);font-size:.82rem}
 .tc q{quotes:none;font-size:1.04rem;line-height:1.6;color:#e8e8e8}
-.js .track:not(.in)>*{opacity:0}.track.in>*{animation:cardIn .9s var(--ease) backwards;animation-delay:calc(var(--k,0)*90ms)}@keyframes cardIn{from{translate:90px 0;opacity:0}}.track>*:hover{translate:0 -6px}.ic::before,.tc::before{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.08),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}.ic:hover::before,.tc:hover::before{opacity:1}.tc{position:relative;overflow:hidden}.tui{display:flex;align-items:center;justify-content:center;gap:20px;width:min(1080px,100% - var(--gut)*2);margin-inline:auto}
+.js .track:not(.in)>*{opacity:0}.track.in>*{animation:cardIn .9s var(--ease) backwards;animation-delay:calc(var(--k,0)*90ms)}@keyframes cardIn{from{translate:90px 0;opacity:0}}
+@media(hover:hover){.track>*:hover{translate:0 -6px}}.ic::before,.tc::before{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.08),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+@media(hover:hover){.ic:hover::before,.tc:hover::before{opacity:1}}.tc{position:relative;overflow:hidden}.tui{display:flex;align-items:center;justify-content:center;gap:20px;width:min(1080px,100% - var(--gut)*2);margin-inline:auto}
 .tp{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
 .tp i{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(.1)}
 .tb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .15s,opacity .2s,background .2s}
-.tb:hover:not(:disabled){background:rgba(255,255,255,.14)}
+@media(hover:hover){.tb:hover:not(:disabled){background:rgba(255,255,255,.14)}}
 .tb:active:not(:disabled){transform:scale(.92);transition-duration:.05s}
 .tb:disabled{opacity:.3;cursor:default}
 .tb svg{width:18px;height:18px}
@@ -325,7 +327,7 @@ footer .mark i{font-style:normal;color:var(--accent)}
 .btn{translate:var(--tx,0px) var(--ty,0px);transition:transform .18s var(--ease),background .25s,box-shadow .25s,translate .25s var(--ease)}
 .ticker{overflow:hidden;border-block:1px solid var(--line);background:var(--s1);padding:20px 0}
 .tk{display:flex;align-items:center;width:max-content;animation:tk 32s linear infinite}
-.ticker:hover .tk{animation-play-state:paused}
+@media(hover:hover){.ticker:hover .tk{animation-play-state:paused}}
 .tk span{font-family:var(--fd);font-size:clamp(1.3rem,3vw,2rem);letter-spacing:-.01em;margin-right:clamp(20px,3vw,36px);white-space:nowrap}
 .tk i{flex:0 0 9px;height:9px;border-radius:50%;background:var(--accent);margin-right:clamp(20px,3vw,36px)}
 @keyframes tk{to{transform:translateX(-50%)}}
@@ -512,11 +514,11 @@ h1,h2,h3,.wl{text-wrap:balance}
 
 /* ===== Tema claro ===== */
 :root[data-theme="light"]{
-  --bg:#f6f5f2;--s1:#ffffff;--s2:#efeeea;--s3:#e5e4df;
+  --bg:#f8f8f8;--s1:#ffffff;--s2:#efeeea;--s3:#e5e4df;
   --ink:#181818;--mut:#5c5c5c;--line:rgba(24,24,24,.12);
   --neg:#d63a3a;--accent-t:#7a5f00;
   --glass:rgba(255,255,255,.72);--glass-b:rgba(24,24,24,.12);
-  --cream:#f6f5f2;--cream-alt:#ffffff;--surface-2:#efeeea;--surface-3:#e5e4df;--white:#ffffff;
+  --cream:#f8f8f8;--cream-alt:#ffffff;--surface-2:#efeeea;--surface-3:#e5e4df;--white:#ffffff;
   --muted:#5c5c5c;--border:rgba(24,24,24,.12);--gold-text:#7a5f00;--red:#b02a2a;
   color-scheme:light;
 }
@@ -612,7 +614,7 @@ h1,h2,h3,.wl{text-wrap:balance}
    ================================================================ */
 :root[data-theme="light"]{
   --bg:#fbfaf7;--s1:#ffffff;--s2:#f1efe9;--s3:#e7e4dc;
-  --ink:#181818;--mut:#5a5a5a;--line:rgba(24,24,24,.14);
+  --ink:#181818;--mut:#5c5c5c;--line:rgba(24,24,24,.14);
   --accent-t:#181818;--neg:#c92f2f;
   --r:14px;
 }
@@ -633,13 +635,13 @@ h1,h2,h3{font-weight:400}
 
 /* nav y botones, sin vidrio */
 :root[data-theme="light"] .nav,:root[data-theme="light"] .nav.is-scrolled{background:#fff;border:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 8px 24px -16px rgba(24,24,24,.28)}
-.nav a.l:hover{background:var(--s2)}
+@media(hover:hover){.nav a.l:hover{background:var(--s2)}}
 .nav a.l.on{background:var(--s2);color:var(--ink)}
 .btn{translate:none}
 .btn-p{box-shadow:none}
-.btn-p:hover{background:#ffd93a;box-shadow:0 10px 22px -14px rgba(24,24,24,.6)}
+@media(hover:hover){.btn-p:hover{background:#ffd93a;box-shadow:0 10px 22px -14px rgba(24,24,24,.6)}}
 :root[data-theme="light"] .btn-g{background:transparent;border:1.5px solid var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}
-:root[data-theme="light"] .btn-g:hover{background:var(--ink);color:#fff}
+@media(hover:hover){:root[data-theme="light"] .btn-g:hover{background:var(--ink);color:#fff}}
 .bar{background:var(--ink)}
 
 /* personaje recortado: una sombra suave y nada más */
@@ -658,7 +660,7 @@ h1,h2,h3{font-weight:400}
 .tilt{transform:none!important}
 :root[data-theme="light"] .video{border-radius:18px;border:1px solid var(--line);box-shadow:0 36px 60px -34px rgba(24,24,24,.45)}
 .video::after{display:none}
-.video:hover img{transform:none}
+@media(hover:hover){.video:hover img{transform:none}}
 .hc-hero{position:absolute;right:-14px;bottom:-40px;width:clamp(96px,13vw,172px);z-index:2;pointer-events:none}
 
 /* ---------- ESCENAS: sin tarjetas ---------- */
@@ -744,7 +746,7 @@ h1,h2,h3{font-weight:400}
 :root[data-theme="light"] .bill button[aria-pressed=true]{color:#fff}
 :root[data-theme="light"] .bill button i,:root[data-theme="light"] .bill button:not([aria-pressed=true]) i{background:rgba(24,24,24,.14);color:#181818}
 :root[data-theme="light"] .price .btn-p{background:#181818;color:#fff}
-:root[data-theme="light"] .price .btn-p:hover{background:#000}
+@media(hover:hover){:root[data-theme="light"] .price .btn-p:hover{background:#000}}
 .pl{grid-template-columns:1fr 1fr;gap:10px 20px;margin:4px 0 24px}
 .pi{display:flex;align-items:center;gap:10px;font-weight:500;font-size:.96rem;margin:0}
 .tick{flex:0 0 18px;width:18px;height:18px;border-radius:50%;background:#181818;position:relative}
@@ -821,7 +823,7 @@ footer .mark i{color:#fddc5b}
 .poster.hook small{font-size:.7rem}
 :root[data-theme="light"] .chat .b.in{background:#efeee9;color:#181818}
 :root[data-theme="light"] .chat .b.out{background:#fddc5b;color:#181818}
-:root[data-theme="light"] .chat .seen{color:#5a5a5a}
+:root[data-theme="light"] .chat .seen{color:#5c5c5c}
 .hc-dentro{position:static;display:block;margin:clamp(18px,3vw,30px) 0 0 auto;width:clamp(96px,11vw,150px)}
 :root[data-theme="light"] .final mark:not(.neg){background:none;color:#181818;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em}
 .final h2{max-width:20ch}
@@ -906,7 +908,7 @@ footer .mark i{color:#fddc5b}
 /* ---------- Precio ---------- */
 .pz{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(20px,4vw,56px);align-items:center}
 .pst{max-width:640px}
-:root[data-theme="light"] .price{--ink:#f6f5f2;--mut:rgba(246,245,242,.62);--line:rgba(255,255,255,.12);--accent:#fddc5b;--accent-ink:#181818;--accent-t:#fddc5b;position:relative;overflow:hidden;color:#f6f5f2;border:0;border-radius:36px;padding:clamp(24px,3vw,40px);background:radial-gradient(90% 60% at 50% -8%,rgba(253,220,91,.26),transparent 60%),linear-gradient(180deg,#2a2a2e 0%,#151517 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.2),0 2px 4px rgba(24,24,24,.12),0 28px 50px -14px rgba(24,24,24,.38),0 70px 110px -34px rgba(24,24,24,.5)}
+:root[data-theme="light"] .price{--ink:#f8f8f8;--mut:rgba(246,245,242,.62);--line:rgba(255,255,255,.12);--accent:#fddc5b;--accent-ink:#181818;--accent-t:#fddc5b;position:relative;overflow:hidden;color:#f8f8f8;border:0;border-radius:36px;padding:clamp(24px,3vw,40px);background:radial-gradient(90% 60% at 50% -8%,rgba(253,220,91,.26),transparent 60%),linear-gradient(180deg,#2a2a2e 0%,#151517 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.2),0 2px 4px rgba(24,24,24,.12),0 28px 50px -14px rgba(24,24,24,.38),0 70px 110px -34px rgba(24,24,24,.5)}
 .price::after{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none}
 :root[data-theme="light"] .price .ribbon{background:rgba(253,220,91,.14);color:#fddc5b;box-shadow:inset 0 0 0 1px rgba(253,220,91,.35);margin-bottom:18px}
 :root[data-theme="light"] .price .pn{color:#fff;text-shadow:0 2px 30px rgba(253,220,91,.35)}
@@ -956,7 +958,7 @@ footer .mark i{color:#fddc5b}
 .dg-hc{position:absolute;left:clamp(-120px,-8vw,-40px);bottom:70px;height:clamp(230px,23vw,330px);width:auto;z-index:2;pointer-events:none}
 .phone{position:relative;width:min(340px,100%);padding:11px;border-radius:52px;background:linear-gradient(160deg,#3a3a3f,#101012 60%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),0 2px 4px rgba(24,24,24,.2),0 30px 50px -14px rgba(24,24,24,.4),0 80px 120px -40px rgba(24,24,24,.5)}
 .phone-isl{position:absolute;top:20px;left:50%;translate:-50% 0;width:92px;height:26px;border-radius:99px;background:#050506;z-index:3}
-.phone-scr{border-radius:42px;overflow:hidden;background:#f6f5f2;min-height:430px;display:flex;flex-direction:column}
+.phone-scr{border-radius:42px;overflow:hidden;background:#f8f8f8;min-height:430px;display:flex;flex-direction:column}
 .phone-h{display:flex;align-items:center;gap:12px;padding:58px 20px 14px;background:rgba(255,255,255,.82);border-bottom:1px solid rgba(24,24,24,.07)}
 .phone-h .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,#8e8e93,#5b5b60)}
 .phone-h b{display:block;font-size:.98rem;color:#181818;line-height:1.15}.phone-h small{display:block;color:#8e8e93;font-size:.76rem}
@@ -1022,7 +1024,7 @@ main>#incluye,main>#planes,main>#faq{padding-top:0;scroll-margin-top:112px}
 .tcar::-webkit-scrollbar{display:none}
 .tcar.drag{scroll-snap-type:none;cursor:grabbing;user-select:none;-webkit-user-select:none}
 .tpost{flex:0 0 min(80vw,384px);scroll-snap-align:start;margin:0;padding:24px 24px 28px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px rgba(24,24,24,.05),0 18px 30px -18px rgba(24,24,24,.2)}
-.tpost figcaption{display:flex;align-items:center;gap:12px;font-size:.88rem;line-height:1.35;color:#5a5a5a}
+.tpost figcaption{display:flex;align-items:center;gap:12px;font-size:.88rem;line-height:1.35;color:#5c5c5c}
 .tpost figcaption img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
 .tpost strong{display:block;color:#181818;font-weight:600;font-size:1rem}
 .tpost blockquote{margin:16px 0 0;font-size:1.05rem;line-height:1.5;color:#181818}
@@ -1209,7 +1211,7 @@ main .h-sec,main .dg-txt .h-sec,main .dentro .h-sec,main .about h2,main .final h
 .hero .lead,.dg-txt .lead,.dtxt .lead,.pricing .lead,.final .fin-p,.fi button,.pn small,.price .old,.nav .mark,.nav .mark i,footer .mark,footer .mark i{font-size:var(--t-l)}
 .incluye .row p,.about p,.about .h,.tpost blockquote,.tpost strong,.price .pi strong,.price .pd,.hero .meta,.m,.phone-h b,.phone-h .av,main .btn,.fi p{font-size:var(--t-m)}
 .nav a.l,.nav .btn,.m.seen,.phone-h small,.tpost figcaption span,.pricing .price .bill-note,.price .bill button,.price .note,.price .pib,footer p,footer a{font-size:var(--t-s)}
-.m.seen,.phone-h small{color:#66666b}
+.m.seen,.phone-h small{color:#5c5c5c}
 /* espacios: cada sección trae su aire arriba; si la anterior tiene el mismo fondo, no se suma */
 main>#incluye,main>#planes,main>#faq{padding-top:var(--sec);scroll-margin-top:0}
 main>section.about:not(.hero):not(.final),main>#planes{padding-bottom:0}
@@ -1271,8 +1273,8 @@ main .btn-p svg{flex:0 0 18px;width:18px;height:18px}
 :root{--g:32px;--c5:calc((100% - 11*var(--g))/12*5 + 4*var(--g))}
 .rhead{margin-bottom:32px}
 .incluye .row{padding-inline:0}
-.incluye .row:hover{background:none}
-.incluye .row:hover p{color:var(--mut)}
+@media(hover:hover){.incluye .row:hover{background:none}}
+@media(hover:hover){.incluye .row:hover p{color:var(--mut)}}
 .fi button{padding-inline:0}
 .fi p{padding-inline:0}
 .final .wrap{width:min(1120px,100% - var(--gut)*2)}
@@ -1414,27 +1416,51 @@ main h3,:root[data-theme="light"] .fi button{font-family:var(--fs);font-weight:6
 /* Button: primary tinta invertida, radio 16, sin salto; secondary con borde */
 main .btn,.nav .btn,.dock .btn,main .price .btn{border-radius:var(--r-md);font-weight:600;letter-spacing:-.01em;transition:transform .12s var(--ease),box-shadow .22s var(--ease),background-color .22s var(--ease)}
 :root[data-theme="light"] :is(main,.nav,.dock) .btn-p{background:#181818;color:#f8f8f8;box-shadow:none}
-:root[data-theme="light"] :is(main,.nav,.dock) .btn-p:hover{background:#181818;transform:none;box-shadow:0 8px 24px rgba(24,24,24,.22)}
+@media(hover:hover){:root[data-theme="light"] :is(main,.nav,.dock) .btn-p:hover{background:#181818;transform:none;box-shadow:0 8px 24px rgba(24,24,24,.22)}}
 :root[data-theme="light"] .dock .btn{box-shadow:0 8px 24px rgba(24,24,24,.22)}
 :root[data-theme="light"] .btn-g{border:1px solid var(--ink)}
-.btn:hover svg{transform:translateX(4px)}
+@media(hover:hover){.btn:hover svg{transform:translateX(4px)}}
 :root[data-theme="light"] :is(main,.nav,.dock) .btn:active{transform:scale(.97)}
 /* tarjeta de precio: superficie de Noche, sin brillos; botón y selector invertidos */
 :root[data-theme="light"] .price{background:#1f1f1f;--ink:#f8f8f8;--mut:#b3b3b3}
 .price::before,.price::after{display:none}
 :root[data-theme="light"] .price .pn{text-shadow:none;color:#f8f8f8}
 :root[data-theme="light"] .price .bill-thumb{background:#f8f8f8;box-shadow:none}
-:root[data-theme="light"] .price .bill button[aria-pressed=true]{color:#151515}
-:root[data-theme="light"] .price .btn-p{background:#f8f8f8;color:#151515;box-shadow:none}
-:root[data-theme="light"] .price .btn-p:hover{background:#fff;transform:none;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+:root[data-theme="light"] .price .bill button[aria-pressed=true]{color:#181818}
+:root[data-theme="light"] .price .btn-p{background:#f8f8f8;color:#181818;box-shadow:none}
+@media(hover:hover){:root[data-theme="light"] .price .btn-p:hover{background:#fff;transform:none;box-shadow:0 8px 24px rgba(0,0,0,.45)}}
 /* foco: anillo de 2px en tinta (claro sobre fondos oscuros) */
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .dentro :focus-visible,.price :focus-visible,footer :focus-visible{outline-color:#f8f8f8}
 :root[data-theme="light"] .hero .video .play{background:#f8f8f8;border-color:transparent}
 :root[data-theme="light"] .hero .video .play svg{fill:#181818}
 @media(min-width:761px){main>#incluye{padding-top:88px}}
-:root[data-theme="light"] main .dentro .btn-p{background:#f8f8f8;color:#151515}
-:root[data-theme="light"] main .dentro .btn-p:hover{background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+:root[data-theme="light"] main .dentro .btn-p{background:#f8f8f8;color:#181818}
+@media(hover:hover){:root[data-theme="light"] main .dentro .btn-p:hover{background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.45)}}
+.wa.tapa{opacity:0;visibility:hidden}
+@media(max-width:700px){
+  .hero .cta .btn svg{display:none}
+  .hm-pre{top:auto;bottom:-38px;height:calc(100% + 38px);max-height:230px;width:auto}
+}
+@media(max-width:380px){
+  .incluye .inc-h{grid-template-columns:36px minmax(0,1fr) 10px;gap:7px}
+  .incluye .row .pli{width:36px;height:36px}
+  .incluye h3{font-size:.9rem}
+}
+@media(max-width:340px){
+  main .hero .cta .btn{font-size:13px;padding-inline:12px}
+  .incluye .rows{grid-template-columns:minmax(0,1fr)}
+  .incluye .inc-h,.incluye .row.open p{order:0}
+  .incluye .inc-h{grid-template-columns:36px minmax(0,1fr) 14px;gap:10px;min-height:56px}
+  .incluye h3{font-size:var(--t-m)}
+}
+.price,.price .pz,.price .pl,.price .pl>*{min-width:0}
+@media(max-width:340px){main .price .btn{font-size:13px;padding-inline:8px;gap:6px}}
+.price .bill{border-radius:12px}.price .bill button,.price .bill-thumb{border-radius:8px}
+.phone .m{border-radius:16px}
+main .hero .lead{max-width:80ch}
+.final .fin-p{max-width:64ch}
+@media(max-width:700px){.fi button span,:root[data-theme="light"] .fi button{font-size:var(--t-m)}.ab .sq,.ab .sq img{border-radius:16px}main .hero .lead{font-size:var(--t-m)}.nav .mark,.nav .mark i{font-size:var(--t-m)}}
 /* movimiento: una curva, sin rebote */
 .js .rv{transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*60ms)}
 .js .rv.in,.js .asoma.rv{transform:none}
@@ -1670,11 +1696,11 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
 <section class="about" data-oculto="no" data-ta="data-oculto:home_vis.sobre">
   <div class="wrap-w ab">
-    <div class="sq rv"><img data-ta="src:home_sobre.i1_src|alt:home_sobre.i1_alt" src="https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1790061651/marketographers/pablo-villarroel-about-marketographers.jpg" alt="Pablo Villarroel, The Marketographer" loading="lazy"></div>
+    <div class="sq rv"><img data-ta="src:home_sobre.i1_src|alt:home_sobre.i1_alt" src="https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1790061651/marketographers/pablo-villarroel-about-marketographers.jpg" alt="Pablo Villarroel, The Marketographer" loading="lazy" width="800" height="800"></div>
     <div class="rv" style="--i:1;position:relative">
       <h2 data-t="home_sobre.t01">¿Y este loco quién es?</h2>
       <p class="h"><span data-t="home_sobre.t02">Pablo Villarroel</span><i aria-hidden="true"> · </i><span data-t="home_sobre.t03">@themarketographer</span></p>
-      <p data-t="home_sobre.t04">Lic. en Marketing y Publicidad, TEDx speaker, especialista en StorySelling, bla bla bla... Ya te aburriste, ¿no?</p>
+      <p data-t="home_sobre.t04">Lic. en Marketing y Publicidad, TEDx speaker, especialista en StorySelling, bla bla bla… Ya te aburriste, ¿no?</p>
       <p data-t="home_sobre.t05">Pues todo eso es verdad, pero lo único importante es que no voy a dormir hasta que tú consigas dormir tranquilo. (Por eso tengo esas ojeras.)</p>
     </div>
   </div>
@@ -1690,7 +1716,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     <div class="pz"><span class="hc hc-precio hcw rv" style="--i:3"><img src="/assets/hombre-camara/hc-1-precio.webp" alt="El hombre cabeza de cámara señalando una etiqueta con el precio" width="413" height="900" loading="lazy"><b class="tag" id="tagP" aria-hidden="true">$33</b></span><div class="pst rv" style="--i:3">
       <div class="price" id="price">
         <span data-t="home_planes.t04" class="ribbon">Precio de fundador</span>
-        <div class="bill" id="bill" role="group" aria-label="Frecuencia de pago"><span class="bill-thumb" aria-hidden="true"></span><button data-t="home_planes.t05" type="button" data-bill="m" aria-pressed="true">Mensual</button><button data-tx="home_planes.t06" type="button" data-bill="a" aria-pressed="false">Anual</button></div><p class="bill-note"><span data-t="home_planes.t07">2 meses gratis</span> con el plan anual</p><div class="pt"><span class="old" id="oldW"><span id="oldnum">$49</span></span><p class="pn"><span class="pnum" id="pnum">$49</span><small data-t="home_planes.t08">/mes</small></p></div>
+        <div class="bill" id="bill" role="group" aria-label="Frecuencia de pago"><span class="bill-thumb" aria-hidden="true"></span><button data-t="home_planes.t05" type="button" data-bill="m" aria-pressed="true">Mensual</button><button data-tx="home_planes.t06" type="button" data-bill="a" aria-pressed="false">Anual</button></div><p class="bill-note"><span data-t="home_planes.t07">2 meses gratis</span> con el plan anual</p><div class="pt"><span class="old" id="oldW"><span id="oldnum">$49</span></span><p class="pn"><span class="pnum" id="pnum">$33</span><small data-t="home_planes.t08">/mes</small></p></div>
         <p class="pd" id="pdesc">Menos de $1.10 al día.</p>
         <div class="pl" id="plist" style="text-align:left"></div>
         <a data-ta="href:home_planes.h1" class="btn btn-p" href="https://nas.com/marketographers/join-membership/690025802c8123e0f9b762ef" target="_blank" rel="noopener"><span id="priceCtaTxt">Quiero entrar a la comunidad</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1763,16 +1789,16 @@ const CINTA = [
 
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML;}
 const testimonios = [
-    {n:"Stephany Rodriguez",t:"Boudoir · Honduras",q:"Gracias por toda la chamba que has hecho con esto! Estoy llorando de felicidad Donde estuviste toda mi vidaa?!",img:"https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1772843204/12_zrfwsh.jpg"},
-    {n:"Daniela Munanatik",t:"Boudoir · México",q:"Weeee...en la mini mentoría con Pablo me quedé así 🤯 cuando me di cuenta que mi propósito tenía parte de mis heridas y yo, CLAAAARO, tiene TODO SENTIDO",img:"https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1772843220/Imagen_i0acjn.jpg"},
-    {n:"Carolina Rdz",t:"Newborn · México",q:"Estamos veniendo todas las semanas, navidad, smash, newborn, no puedo creer esto 🥹❤️‍🔥",img:"https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1772843597/Captura_de_pantalla_2026-03-06_a_la_s_20.32.36_k46ylo.png"},
+    {n:"Stephany Rodriguez",t:"Boudoir · Honduras",q:"Gracias por toda la chamba que has hecho con esto! Estoy llorando de felicidad Donde estuviste toda mi vidaa?!",img:"https://res.cloudinary.com/dplhu2z6j/image/upload/c_limit,w_160,q_auto,f_auto/v1772843204/12_zrfwsh.jpg"},
+    {n:"Daniela Munanatik",t:"Boudoir · México",q:"Weeee...en la mini mentoría con Pablo me quedé así 🤯 cuando me di cuenta que mi propósito tenía parte de mis heridas y yo, CLAAAARO, tiene TODO SENTIDO",img:"https://res.cloudinary.com/dplhu2z6j/image/upload/c_limit,w_160,q_auto,f_auto/v1772843220/Imagen_i0acjn.jpg"},
+    {n:"Carolina Rdz",t:"Newborn · México",q:"Estamos veniendo todas las semanas, navidad, smash, newborn, no puedo creer esto 🥹❤️‍🔥",img:"https://res.cloudinary.com/dplhu2z6j/image/upload/c_limit,w_160,q_auto,f_auto/v1772843597/Captura_de_pantalla_2026-03-06_a_la_s_20.32.36_k46ylo.png"},
     {n:"Carlos Moya",t:"Bodas · Ecuador",q:"Acabo de cerrar una boda aplicando el método del Pro Pro Pro! Gracias por tus enseñanzas hermano! Dios te bendiga siempre! 🥹🙏🏻",img:"https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1772843806/Imagen_2_znlftq.jpg"},
     {n:"Andrea Ríos",t:"Familias · México",q:"WUWUWUWUWUWU NO CHINGUEN! Llevo apenas 2 meses y esto me está cambiando la vida jajaja :).",img:"https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1772843594/Imagen_1_f5ilzm.jpg"},
     {n:"Cristy Palacios",t:"Retrato · México",q:"Es muchísima información demasiado valiosa. No me da la vida para entender, aplicar y disfrutar todo lo aprendido. Puro talento",img:"https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1772843657/11_tkhi9g.jpg"},
-    {n:"Victor Villarroel",t:"Bodas · Bolivia",q:"Es increíble como he subido mis precios y la gente los está pagando! Muero de la alegría!",img:"https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1772843874/Imagen_3_g8cuew.jpg"},
-    {n:"Ricardo Araque",t:"Cumpleaños · Venezuela",q:"Solo hay que seguir al pie de la letra lo que Pablo enseña. Es brutal como mi forma de atender al cliente ha cambiado 🤯 Gracias a esto pude cerrar 3 ventas esta semana!",img:"https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1772843914/Imagen_4_nyriq2.jpg"},
-    {n:"Lucas Milde",t:"Publicitario · Argentina",q:"Antes de entrar a la comunidad tenía 1 solo cliente, 2 meses después, al día de hoy... tengo que agendar para dentro de un mes porque no tengo un segundo de respiro 🤣",img:"https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1772843205/13_zulibg.jpg"},
-    {n:"Jair Lidioma",t:"Retrato · Ecuador",q:"Gracias a las pocas estrategias que pude revisar pude cerrar una sesión grande de casi $300 sin negociar ni nada, solo se acercó a mi estudio porque vio mi trabajo.",img:"https://res.cloudinary.com/dplhu2z6j/image/upload/q_auto,f_auto/v1772843970/Imagen_5_hit7q7.jpg"}
+    {n:"Victor Villarroel",t:"Bodas · Bolivia",q:"Es increíble como he subido mis precios y la gente los está pagando! Muero de la alegría!",img:"https://res.cloudinary.com/dplhu2z6j/image/upload/c_limit,w_160,q_auto,f_auto/v1772843874/Imagen_3_g8cuew.jpg"},
+    {n:"Ricardo Araque",t:"Cumpleaños · Venezuela",q:"Solo hay que seguir al pie de la letra lo que Pablo enseña. Es brutal como mi forma de atender al cliente ha cambiado 🤯 Gracias a esto pude cerrar 3 ventas esta semana!",img:"https://res.cloudinary.com/dplhu2z6j/image/upload/c_limit,w_160,q_auto,f_auto/v1772843914/Imagen_4_nyriq2.jpg"},
+    {n:"Lucas Milde",t:"Publicitario · Argentina",q:"Antes de entrar a la comunidad tenía 1 solo cliente, 2 meses después, al día de hoy... tengo que agendar para dentro de un mes porque no tengo un segundo de respiro 🤣",img:"https://res.cloudinary.com/dplhu2z6j/image/upload/c_limit,w_160,q_auto,f_auto/v1772843205/13_zulibg.jpg"},
+    {n:"Jair Lidioma",t:"Retrato · Ecuador",q:"Gracias a las pocas estrategias que pude revisar pude cerrar una sesión grande de casi $300 sin negociar ni nada, solo se acercó a mi estudio porque vio mi trabajo.",img:"https://res.cloudinary.com/dplhu2z6j/image/upload/c_limit,w_160,q_auto,f_auto/v1772843970/Imagen_5_hit7q7.jpg"}
   ];
 var ICONS = ["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/><path d=\"M16 10l6-3.5v11L16 14\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 2h9l5 5v15H6z\"/><path d=\"M15 2v5h5\"/><path d=\"M9 13h6M9 17h6M9 9h2\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 8.5a4 4 0 1 0-4-4\"/><path d=\"M2 20v-1.5A4.5 4.5 0 0 1 6.5 14h1A4.5 4.5 0 0 1 12 18.5V20\"/><path d=\"M13 14.5A4.5 4.5 0 0 1 17.5 10h.5A4.5 4.5 0 0 1 22.5 14.5V16\"/><circle cx=\"7\" cy=\"7\" r=\"4\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6h11M9 12h11M9 18h11\"/><path d=\"M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 6 13.5 15.5 8.5 10.5 1 18\"/><polyline points=\"17 6 23 6 23 12\"/></svg>"];
 var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1806,11 +1832,11 @@ const pricingFeatures = [
 ];
 const faqs = [
   {q:'¿Es caro?',a:'Son $33 al mes, menos de $1.10 al día. Con que dejes de rebajar un solo trabajo al mes, ya la recuperaste.'},
-  {q:'¿Tienen garantía de devolución?',a:'JAJAJAJAJA. No.\n\nAquí no devolvemos dinero porque sabemos que, si entras, vas a querer quedarte. Si pensabas entrar para pedir una devolución probablemente es porque esperabas milagros sin mover un dedo, y para eso... mejor nadota.'},
-  {q:'¿Cuánto tiempo tengo que dedicarle?',a:'Las clases en vivo son 2 veces por semana (2-3 horas). El resto del contenido lo puedes consumir a tu ritmo. El grupo está activo 24/7, pero tú decides cuánto participar.'},
-  {q:'¿Cómo sé si esto es para mí?',a:'Si eres fotógrafo y quieres más clientes, más tiempo libre y dejar de vivir del "boca a boca", esto es para ti. Si te encanta rascarte las pelotas, coleccionar cursos como estampitas para nunca abrirlos, mejor ahórrate el dinero… o mándamelo directo, igual de inútil va a ser.'},
-  {q:'¿Y si no sé nada de marketing?',a:'Mejor. Así no tienes que des-aprender pendejadas de gurús del marketing que te dijeron que "el contenido de valor" o "hacer videos virales con IA" era la solución a todo.'},
-  {q:'¿Y siempre dices groserías?',a:'Sí ¡Un chingo! Porque decir "cliente de mierda" es más potente que decir "cliente poco comprometido". Y si eso te ofende, vete a buscar otro curso gratis en YouTube de alguien que inicia sus videos con un "Holiii chicos y chicas ✨".'}
+  {q:'¿Tienen garantía de devolución?',a:'JAJAJAJAJA. No.\n\nAquí no devolvemos dinero porque sabemos que, si entras, vas a querer quedarte. Si pensabas entrar para pedir una devolución probablemente es porque esperabas milagros sin mover un dedo, y para eso… mejor nadota.'},
+  {q:'¿Cuánto tiempo tengo que dedicarle?',a:'Las clases en vivo son 2 veces por semana (2-3 horas). El resto del contenido lo puedes consumir a tu ritmo. El grupo está activo 24/7, pero tú decides cuánto participar.'},
+  {q:'¿Cómo sé si esto es para mí?',a:'Si eres fotógrafo y quieres más clientes, más tiempo libre y dejar de vivir del “boca a boca”, esto es para ti. Si te encanta rascarte las pelotas, coleccionar cursos como estampitas para nunca abrirlos, mejor ahórrate el dinero… o mándamelo directo, igual de inútil va a ser.'},
+  {q:'¿Y si no sé nada de marketing?',a:'Mejor. Así no tienes que des-aprender pendejadas de gurús del marketing que te dijeron que “el contenido de valor” o “hacer videos virales con IA” era la solución a todo.'},
+  {q:'¿Y siempre dices groserías?',a:'Sí ¡Un chingo! Porque decir “cliente de mierda” es más potente que decir “cliente poco comprometido”. Y si eso te ofende, vete a buscar otro curso gratis en YouTube de alguien que inicia sus videos con un “Holiii chicos y chicas ✨”.'}
 ];
 
 /* ---------- render ---------- */
@@ -2040,7 +2066,14 @@ document.addEventListener('click', function(e){
   }
 });
 
-/* ---------- precio: baja de $49 a $33, con plan anual ---------- */
+/* ---------- WhatsApp se quita mientras la tarjeta de precio está en pantalla (celular) ---------- */
+(function(){
+  var c=document.getElementById('price'), w=document.querySelector('.wa'); if(!c||!w||!window.IntersectionObserver) return;
+  var movil=window.matchMedia('(max-width:700px)');
+  new IntersectionObserver(function(es){ w.classList.toggle('tapa', movil.matches && es[es.length-1].isIntersecting); },{threshold:0}).observe(c);
+})();
+
+/* ---------- precio de $33, con plan anual ---------- */
 (function(){
   var card=document.getElementById('price'); if(!card) return;
   var elP=document.getElementById('pnum'), elO=document.getElementById('oldnum'), oldW=document.getElementById('oldW');
@@ -2056,7 +2089,7 @@ document.addEventListener('click', function(e){
   var cur={p:PLAN.m.o,o:PLAN.m.o}, tk={p:0,o:0}, mode='m', seen=false;
   function tween(key,el,to,dur,done){
     var from=cur[key];
-    if(reduce||dur<=0){ tk[key]++; cur[key]=to; el.textContent=fmt(to); if(done) done(); return; }
+    if(true){ tk[key]++; cur[key]=to; el.textContent=fmt(to); if(done) done(); return; }
     var my=++tk[key], t0=null;
     (function step(ts){
       if(tk[key]!==my) return;
@@ -2081,8 +2114,8 @@ document.addEventListener('click', function(e){
     if(!first) setText(k);
   }
   btns.forEach(function(b){ b.addEventListener('click',function(){ var k=b.getAttribute('data-bill'); if(k!==mode && seen) go(k,false); }); });
-  if(reduce){ seen=true; cur.p=PLAN.m.p; cur.o=PLAN.m.o; elP.textContent=fmt(PLAN.m.p); elO.textContent=fmt(PLAN.m.o); oldW.classList.add('struck'); return; }
-  new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ o.disconnect(); seen=true; go('m',true); } }); },{threshold:.5}).observe(card);
+  /* la cifra es fija: un conteo desde $49 mostraba precios que no existen */
+  seen=true; cur.p=PLAN.m.p; cur.o=PLAN.m.o; elP.textContent=fmt(PLAN.m.p); elO.textContent=fmt(PLAN.m.o); oldW.classList.add('struck');
 })();
 
 /* ---------- indicador de sección en el nav ---------- */

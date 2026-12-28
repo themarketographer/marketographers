@@ -1332,6 +1332,63 @@ main .btn-p svg{flex:0 0 18px;width:18px;height:18px}
   .pricing .pz,.pricing .pst{max-width:none;width:100%}
   .about .ab p:last-of-type{margin-bottom:0}
 }
+/* ================= Portada completa en la primera pantalla ================= */
+@media(min-width:901px){
+  .hero{padding-top:112px}
+  .hgrid{gap:36px}
+  .hero .lead{margin-top:20px}
+  .hero .cta{margin-top:28px}
+  /* 442px es lo que ocupan menú, textos y márgenes: el resto del alto es para el video */
+  .hgrid .stage{width:min(100%,clamp(560px,(100svh - 442px)*1.7778,1120px))}
+  .hero .hm-hero{display:block;position:absolute;left:calc(100% - 30px);bottom:-6px;height:88%;width:auto;z-index:3;transition:translate .4s var(--ease-out-strong)}
+  .stage:has(.playing) .hm-hero{translate:36px 0}
+}
+/* ================= Personajes ================= */
+.hm-hero,.dg-hc,.hm-inc,.hm-pre,.hc-precio,.hc-final{pointer-events:auto}
+@keyframes salto{30%{translate:0 -10px;rotate:-2deg}60%{translate:0 0;rotate:1.5deg}}
+.salto{animation:salto .5s var(--ease-out-strong)}
+/* se asoma desde atrás de la línea */
+.asoma{position:absolute;right:0;bottom:0;width:120px;height:118px;overflow:hidden}
+.js .asoma.rv{opacity:1;transform:none}
+.asoma .hm-inc{display:block;position:static;height:176px;width:auto;margin-inline:auto;clip-path:none;filter:none}
+@media(prefers-reduced-motion:no-preference){
+  .js .asoma .hm-inc{transform:translateY(100%);transition:transform .7s var(--ease-out-strong) .25s}
+  .js .asoma.in .hm-inc{transform:none}
+}
+@media(min-width:701px){
+  .incluye .rhead{position:relative;margin-bottom:0;padding-bottom:32px}
+  .asoma{right:24px;width:170px;height:152px}
+  .asoma .hm-inc{height:250px}
+}
+@media(min-width:901px){
+  .pricing .ph{grid-area:1/1/3/2;align-self:center;max-width:370px}
+  .pz .hc-precio{grid-area:1/1/3/2;position:relative;align-self:end;justify-self:end;width:192px;height:auto;margin:0 -48px 0 0;z-index:2}
+  .pricing .ph .lead{text-wrap:balance}
+  .hero .video .play{right:64px}
+}
+@media(min-width:901px) and (max-width:1180px){
+  .pricing .ph{max-width:290px}
+  .pz .hc-precio{width:150px}
+}
+:root[data-theme="light"] .hcw .tag{color:#181818;background:none;border:0;padding:0;top:29.5%;font-size:9cqw;transition:scale .16s var(--ease-out-strong)}
+.hcw .tag.gira{scale:0 1}
+/* la nota del plan anual no empuja la tarjeta, así el personaje sigue parado en su base */
+#pbill{text-align:left}
+@media(min-width:901px){.pz .pst{position:relative}#pbill{position:absolute;top:calc(100% + 14px);left:32px;margin:0}}
+:root[data-theme="light"] .hcw .tag.largo{font-size:5.8cqw}
+.hc-final{height:clamp(270px,22vw,330px);margin:32px auto 0}
+@media(max-width:900px){.hc-final{height:250px;margin:28px auto 0}}
+@media(max-width:700px){.hc-final{height:214px;margin:24px auto 0}}
+/* ================= Testimonios que avanzan solos ================= */
+.tcar{scroll-snap-type:none}
+.tk-btns button[hidden]{display:none}
+#tkPausa .i-sigue,#tkPausa.parado .i-pausa{display:none}
+#tkPausa.parado .i-sigue{display:inline}
+@media(max-width:700px){
+  .tk-btns{display:flex}#tkPrev,#tkNext{display:none}
+  .tk-btns button{width:44px;height:44px}
+  .casos .rhead{flex-direction:row;align-items:center;justify-content:space-between}
+}
 </style>
 <script>
 /* Las librerías de medición cargan al primer toque o 2,5 s después de cargar la página. Los eventos quedan en cola y no se pierden. */
@@ -1467,7 +1524,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       <img class="hc hc-m hm-hero" src="/assets/hombre-camara/hc-6-senala.webp" alt="" width="367" height="900" loading="lazy">
       <div class="tilt" id="heroTilt">
         <button type="button" class="video" id="videoFrame" data-yt="Sr8jQoJZk3Y" aria-label="Reproducir el video">
-          <img data-ta="src:home_hero.i1_src|alt:home_hero.i1_alt" srcset="/assets/hero-hook-800.jpg 800w, /assets/hero-hook.jpg 1280w" sizes="(max-width:900px) 100vw, 640px" src="/assets/hero-hook.jpg" alt="Pablo Villarroel, con las manos abiertas, en el video de The Marketographers" width="1280" height="720" fetchpriority="high">
+          <img data-ta="src:home_hero.i1_src|alt:home_hero.i1_alt" srcset="/assets/hero-hook-800.jpg 800w, /assets/hero-hook.jpg 1280w" sizes="(max-width:900px) 100vw, 900px" src="/assets/hero-hook.jpg" alt="Pablo Villarroel, con las manos abiertas, en el video de The Marketographers" width="1280" height="720" fetchpriority="high">
           <span class="play"><svg viewBox="0 0 24 24" width="30" height="30" fill="#181818" style="margin-left:4px"><path d="M8 5v14l11-7z"/></svg></span>
         </button>
       </div>
@@ -1526,7 +1583,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   <div class="wrap-w">
     <div class="rhead">
       <h2 data-t="home_incluye.t02" class="h-sec rv">¿Y qué hay adentro?</h2>
-      <img class="hc hc-m hm-inc" src="/assets/hombre-camara/hc-4-saludo.webp" alt="" width="406" height="900" loading="lazy">
+      <span class="asoma rv"><img class="hc hc-m hm-inc" src="/assets/hombre-camara/hc-4-saludo.webp" alt="" width="406" height="900" loading="lazy"></span>
     </div>
     <ul class="rows" id="inc-list"></ul>
   </div>
@@ -1551,7 +1608,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   <div class="wrap-w">
     <div class="rhead">
       <h2 data-t="home_casos.t02" class="h-sec rv">Marketographers que ya la están rompiendo</h2>
-      <div class="tk-btns"><button type="button" id="tkPrev" aria-label="Testimonios anteriores"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="tkNext" aria-label="Más testimonios"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <div class="tk-btns"><button type="button" id="tkPausa" aria-label="Detener el movimiento de los testimonios"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="i-pausa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-sigue" d="M8 5v14l11-7z"/></svg></button><button type="button" id="tkPrev" aria-label="Testimonios anteriores"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="tkNext" aria-label="Más testimonios"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     </div>
     
   </div>
@@ -1578,7 +1635,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       <p data-t="home_planes.t03" class="lead rv" style="--i:2;margin-top:18px">Con una mala sesión recuperas tu mensualidad, con una buena pagas el año entero y te sobra dinero para irte a cenar.</p>
       <img class="hc hc-m hm-pre" src="/assets/hombre-camara/hc-5-moneda.webp" alt="" width="345" height="900" loading="lazy">
     </div>
-    <div class="pz"><img class="hc hc-precio rv" style="--i:3" src="/assets/hombre-camara/hc-5-moneda.webp" alt="El hombre cabeza de cámara lanzando una moneda al aire" width="345" height="900" loading="lazy"><div class="pst rv" style="--i:3">
+    <div class="pz"><span class="hc hc-precio hcw rv" style="--i:3"><img src="/assets/hombre-camara/hc-1-precio.webp" alt="El hombre cabeza de cámara señalando una etiqueta con el precio" width="413" height="900" loading="lazy"><b class="tag" id="tagP" aria-hidden="true">$33</b></span><div class="pst rv" style="--i:3">
       <div class="price" id="price">
         <span data-t="home_planes.t04" class="ribbon">Precio de fundador</span>
         <div class="bill" id="bill" role="group" aria-label="Frecuencia de pago"><span class="bill-thumb" aria-hidden="true"></span><button data-t="home_planes.t05" type="button" data-bill="m" aria-pressed="true">Mensual</button><button data-tx="home_planes.t06" type="button" data-bill="a" aria-pressed="false">Anual</button></div><p class="bill-note"><span data-t="home_planes.t07">2 meses gratis</span> con el plan anual</p><div class="pt"><span class="old" id="oldW"><span id="oldnum">$49</span></span><p class="pn"><span class="pnum" id="pnum">$49</span><small data-t="home_planes.t08">/mes</small></p></div>
@@ -1610,7 +1667,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       <p data-t="home_cierre.t04" class="fin-p rv" style="--i:1">El próximo cliente te va a preguntar por qué debería contratarte a ti, entres o no a la comunidad. A mí me gustaría que te agarre con una buena respuesta y no un "por la calidad de mi trabajo". Todos pueden responder eso.</p>
       <a data-tx="home_cierre.t03" class="btn btn-p cta-planes rv" style="--i:2" href="#planes">Quiero entrar a la comunidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-    <img class="hc hc-final rv" style="--i:2" src="/assets/hombre-camara/hc-6-senala.webp" alt="El hombre cabeza de cámara señalándote con el dedo" width="367" height="900" loading="lazy">
+    <img class="hc hc-final rv" style="--i:2" src="/assets/hombre-camara/hc-3-laptop.webp" alt="El hombre cabeza de cámara agotado frente a su laptop, con vasos de café vacíos" width="848" height="900" loading="lazy">
   </div>
 </section>
 
@@ -1727,18 +1784,50 @@ var destacados = ['Lucas Milde','Victor Villarroel','Jair Lidioma','Ricardo Araq
   /* los 10 testimonios: primero los de resultado concreto, después el resto */
   var pos=function(t){ var i=destacados.indexOf(t.n); return i<0?99:i; };
   var tk=document.getElementById('tes-list'), bar=document.getElementById('tkBar'), prev=document.getElementById('tkPrev'), next=document.getElementById('tkNext');
-  tk.innerHTML=testimonios.slice().sort(function(a,b){ return pos(a)-pos(b); }).map(function(t){
+  var tarjetas=testimonios.slice().sort(function(a,b){ return pos(a)-pos(b); }).map(function(t){
     return '<figure class="tpost"><figcaption><img src="'+t.img+'" alt="" loading="lazy" width="48" height="48" draggable="false"><span><strong>'+esc(t.n)+'</strong>'+esc(t.t)+'</span></figcaption><blockquote>'+esc(t.q)+'</blockquote></figure>';
-  }).join('');
-  function upd(){ var max=tk.scrollWidth-tk.clientWidth, x=tk.scrollLeft, w=tk.clientWidth/tk.scrollWidth; bar.style.transform='translateX('+(max>0?x/max*(1-w)/w*100:0)+'%)'; bar.style.width=w*100+'%'; prev.disabled=x<8; next.disabled=x>max-8; }
-  function go(d){ var c=tk.firstElementChild, step=c.offsetWidth+20, n=Math.max(1,Math.floor(tk.clientWidth/step)-1); tk.scrollBy({left:d*n*step,behavior:reduce?'auto':'smooth'}); }
+  });
+  /* la segunda copia permite que la vuelta no tenga corte; los lectores de pantalla la ignoran */
+  tk.innerHTML=tarjetas.join('')+tarjetas.map(function(h){ return h.replace('<figure','<figure aria-hidden="true"'); }).join('');
+  var n=tarjetas.length, paso=0, vuelta=0;
+  function medir(){ var c=tk.children; paso=c[1].offsetLeft-c[0].offsetLeft; vuelta=c[n].offsetLeft-c[0].offsetLeft; upd(); }
+  function upd(){ var w=Math.min(1,tk.clientWidth/vuelta), x=(tk.scrollLeft%vuelta)/vuelta; bar.style.width=w*100+'%'; bar.style.transform='translateX('+x*(1-w)/w*100+'%)'; }
+  function go(d){
+    var k=Math.max(1,Math.floor(tk.clientWidth/paso)-1), x=tk.scrollLeft;
+    if(d<0 && x<k*paso) tk.scrollLeft=x+vuelta; else if(d>0 && x>=vuelta) tk.scrollLeft=x-vuelta;
+    espera(4500); tk.scrollBy({left:d*k*paso,behavior:reduce?'auto':'smooth'});
+  }
   prev.addEventListener('click',function(){go(-1);}); next.addEventListener('click',function(){go(1);});
-  tk.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
+  tk.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',medir); medir();
+
+  /* avance solo: lento, en bucle, y se detiene con el dedo, el cursor, el teclado o el botón */
+  var hasta=0, dedo=false, encima=false, visible=false, pausa=!!reduce, pos0=0, antes=0, bp=document.getElementById('tkPausa');
+  function espera(ms){ hasta=Math.max(hasta,performance.now()+ms); }
+  if(reduce) bp.hidden=true;
+  bp.addEventListener('click',function(){ pausa=!pausa; bp.classList.toggle('parado',pausa); bp.setAttribute('aria-label',pausa?'Mover los testimonios':'Detener el movimiento de los testimonios'); if(!pausa) hasta=0; });
+  tk.addEventListener('touchstart',function(){ dedo=true; },{passive:true});
+  ['touchend','touchcancel'].forEach(function(t){ tk.addEventListener(t,function(e){ dedo=e.touches.length>0; espera(2500); },{passive:true}); });
+  tk.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') encima=true; });
+  tk.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse'){ encima=false; espera(500); } });
+  new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(visible) requestAnimationFrame(andar); },{threshold:.2}).observe(tk);
+  var corriendo=false;
+  function andar(ts){
+    if(corriendo===ts) return; corriendo=ts;
+    if(!visible||reduce){ antes=0; return; }
+    var dt=antes?Math.min(ts-antes,50):0; antes=ts;
+    /* si alguien movió la fila (dedo, rueda, flechas, inercia) se respeta y se espera */
+    if(Math.abs(tk.scrollLeft-pos0)>2){ pos0=tk.scrollLeft; espera(2000); }
+    if(!pausa && !dedo && !encima && !down && ts>hasta && !tk.matches(':focus-visible')){
+      pos0+=dt*.032; if(pos0>=vuelta) pos0-=vuelta;
+      tk.scrollLeft=pos0;
+    }
+    requestAnimationFrame(andar);
+  }
   /* arrastre con mouse; el dedo usa el scroll nativo */
   var down=false,x0=0,s0=0,v=0,lx=0;
   tk.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse'||e.button) return; down=true; x0=lx=e.clientX; s0=tk.scrollLeft; v=0; });
   addEventListener('pointermove',function(e){ if(!down) return; if(Math.abs(e.clientX-x0)>4) tk.classList.add('drag'); v=e.clientX-lx; lx=e.clientX; tk.scrollLeft=s0-(e.clientX-x0); });
-  function end(){ if(!down) return; down=false; if(!tk.classList.contains('drag')) return; var step=tk.firstElementChild.offsetWidth+20, to=Math.round((tk.scrollLeft-v*12)/step)*step; tk.scrollTo({left:to,behavior:reduce?'auto':'smooth'}); setTimeout(function(){ if(!down) tk.classList.remove('drag'); },450); }
+  function end(){ if(!down) return; down=false; if(!tk.classList.contains('drag')) return; var to=tk.scrollLeft-v*12; tk.scrollTo({left:to,behavior:reduce?'auto':'smooth'}); setTimeout(function(){ if(!down) tk.classList.remove('drag'); },450); }
   addEventListener('pointerup',end); addEventListener('pointercancel',end);
 })();
 /* portada: inclinación leve con el mouse, se apaga al reproducir */
@@ -1747,6 +1836,13 @@ var destacados = ['Lucas Milde','Victor Villarroel','Jair Lidioma','Ricardo Araq
   st.addEventListener('pointermove',function(e){ if(t.classList.contains('playing')) return; var r=st.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; t.style.setProperty('--ry',(x*5).toFixed(2)+'deg'); t.style.setProperty('--rx',(-y*4).toFixed(2)+'deg'); });
   st.addEventListener('pointerleave',function(){ t.style.setProperty('--ry','0deg'); t.style.setProperty('--rx','0deg'); });
 })();
+/* los personajes dan un saltito cuando los tocas o les pasas el mouse */
+if(!reduce) document.querySelectorAll('.hm-hero,.dg-hc,.hm-inc,.hm-pre,.hc-precio,.hc-final').forEach(function(c){
+  function salta(){ c.classList.add('salto'); }
+  c.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') salta(); });
+  c.addEventListener('click',salta);
+  c.addEventListener('animationend',function(e){ if(e.animationName==='salto') c.classList.remove('salto'); });
+});
 var PICO = {cam:ICONS[0],play:PLAY,chat:ICONS[2],book:ICONS[1],mail:MAIL,chat2:ICONS[4]};
 document.getElementById('plist').innerHTML = pricingFeatures.map(function(f){
   return '<div class="pi"><span class="pico" aria-hidden="true">'+PICO[f.i]+'</span><div><strong>'+esc(f.t)+'</strong><p>'+esc(f.p)+'</p></div></div>';
@@ -1924,6 +2020,8 @@ document.addEventListener('click', function(e){
   }
   function go(k,first){
     mode=k; oldW.classList.remove('struck');
+    var tg=document.getElementById('tagP');
+    if(tg && !first){ tg.classList.add('gira'); setTimeout(function(){ tg.textContent=fmt(PLAN[k].p); tg.classList.toggle('largo',PLAN[k].p%1>0); tg.classList.remove('gira'); },reduce?0:160); }
     bill.classList.toggle('annual',k==='a');
     btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-bill')===k?'true':'false'); });
     tween('o',elO,PLAN[k].o,first?0:700);

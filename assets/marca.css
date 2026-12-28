@@ -1,0 +1,43 @@
+/* Capa de marca clara: la misma de la landing. Se carga al final de cada página. */
+:root:root[data-theme="light"]{
+  --bg:#f8f8f8;--s1:#fff;--s2:#f0f0f0;--s3:#e2e2e2;--ink:#181818;--mut:#5c5c5c;--muted:#5c5c5c;
+  --cream:#f8f8f8;--cream-alt:#fff;--surface-2:#f0f0f0;--surface-3:#e2e2e2;--white:#fff;
+  --line:rgba(24,24,24,.12);--border:rgba(24,24,24,.12);--gold-text:#181818;--accent-t:#181818;
+}
+html[data-theme="light"] body:not(.tema){background:var(--bg);color:var(--ink)}
+/* la landing no lleva cambio de tema ni rótulos sobre los títulos */
+html[data-fixed-theme] .thm,html[data-theme="light"] .eyebrow{display:none!important}
+/* resaltado: tinta con subrayado amarillo */
+html[data-theme="light"][data-theme="light"] :is(h1,h2) mark:not(.neg),html[data-theme="light"] .hub-page .hub-hero h1 mark,html[data-theme="light"] .tema .c-hero h1 mark{color:inherit;background:linear-gradient(transparent 88%,#fddc5b 88% 97%,transparent 97%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* botones de tinta, radio 16 */
+html[data-theme="light"] .btn{border-radius:16px}
+html[data-theme="light"] body .btn:is(.btn-gold,.btn-dark,.btn-p),html[data-theme="light"] body.tema .btn.btn-gold,html[data-theme="light"] header .nav .btn-gold{background:#181818;color:#f8f8f8;border-color:transparent}
+html[data-theme="light"] header .nav .btn{border-radius:12px}
+/* portada del índice de cursos en claro */
+html[data-theme="light"] body.hub-page{background:var(--bg);color:var(--ink)}
+html[data-theme="light"] .hub-page .hub-hero{background:var(--bg)}
+html[data-theme="light"] .hub-page .hub-hero :is(h1,h2){color:var(--ink)}
+html[data-theme="light"] .hub-page .hub-hero .lead{color:var(--mut)}
+/* celular: un botón que va solo ocupa el ancho y queda centrado */
+@media(max-width:700px){
+  html[data-theme="light"] body :is(section,article,main,.hero) .btn:not(header .btn){display:flex;width:100%;justify-content:center;text-align:center;margin-inline:auto}
+}
+/* paneles que venían oscuros dentro de páginas claras */
+html[data-theme="light"] .res.dark.tool-hero-dark{--ink:#181818;--mut:#5c5c5c;--muted:#5c5c5c;--line:rgba(24,24,24,.12);--glass:#f8f8f8;--glass-b:rgba(24,24,24,.12);--accent-t:#181818;--s1:#fff;--s2:#f0f0f0;--s3:#e2e2e2;--neg:#b02a2a;--gold-text:#181818;background:#fff;color:#181818;border:1px solid rgba(24,24,24,.12);box-shadow:0 8px 24px rgba(24,24,24,.08)}
+html[data-theme="light"] .res.dark.tool-hero-dark .big{color:#181818}
+html .btn-primary,html[data-theme="light"] body .btn.btn-buy{background:#181818;color:#f8f8f8;border-color:transparent}
+html[data-theme="light"] .res-card{background:#fff;color:#181818;border:1px solid rgba(24,24,24,.12);box-shadow:0 8px 24px rgba(24,24,24,.08)}
+html[data-theme="light"][data-theme="light"] .res-card :is(.big,.eyebrow,b){color:#181818}
+/* índice de cursos: textos que venían en blanco */
+html[data-theme="light"] .hub-page .cat h2,html[data-theme="light"] .hub-page .ccard h3{color:#181818}
+html[data-theme="light"] .hub-page .cat-sub,html[data-theme="light"] .hub-page .ccard-body p{color:#5c5c5c}
+html[data-theme="light"] .hub-page .ccard .price .now,html[data-theme="light"] .hub-page .ccard .go{color:#181818}
+html[data-theme="light"] .hub-page section{background-color:#f8f8f8}
+/* precio junto al botón en cada curso */
+html[data-theme="light"] body.tema .sticky-buy strong{color:#181818}
+/* link de WhatsApp */
+html[data-theme="light"] .insert-name-btn{color:#181818;border-color:rgba(24,24,24,.2)}
+/* bloque final de comunidad: claro, con el amarillo solo aquí */
+html[data-theme="light"] body .community-card{background:#fddc5b;color:#181818;border:0;--ink:#181818;--mut:#181818;--muted:#181818}
+html[data-theme="light"] body .community-card :is(h2,p,.eyebrow){color:#181818}
+html[data-theme="light"] body .community-sub,html[data-theme="light"] body .community-sub a{color:#181818}

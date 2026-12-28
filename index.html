@@ -1512,6 +1512,14 @@ main>#cursos:not(.hero){padding-top:0}
   .cursos .wrap-w>h2,.cursos .wrap-w>p,.cursos .cgrupo[data-g="vender"]{grid-column:1/-1}
   .cursos .cgrupo:not([data-g="vender"]) .crail{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+/* piezas que van solas: centradas. Con un personaje al lado, a la izquierda */
+#price,#price>*:not(.pl){text-align:center}
+#price>*:not(.pl):not(.ribbon):not(.bill){justify-content:center;margin-inline:auto}
+#price>.btn{width:100%}
+@media(max-width:700px){
+  main .dentro .btn,main .final .ftxt .btn{display:flex;width:100%;justify-content:center;text-align:center}
+  main .final .ftxt{align-items:stretch}
+}
 </style>
 <script>
 /* Las librerías de medición cargan al primer toque o 2,5 s después de cargar la página. Los eventos quedan en cola y no se pierden. */

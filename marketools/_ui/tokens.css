@@ -1,13 +1,17 @@
-/* The Marketographers: fondo casi negro, texto claro, dorado como relleno o como texto sobre oscuro. */
+/* The Marketographers: fondo claro, texto tinta, amarillo solo como acento. */
 @font-face{font-family:"Working";font-weight:400 800;font-display:swap;src:url("/assets/fonts/Working-400.woff2") format("woff2"),url("/assets/fonts/Working-400.otf") format("opentype")}
 :root{
-  color-scheme:dark;
-  --bg:#0c0c0c; --surface:#151515; --surface-2:#1d1d1d;
-  --text:#f8f8f8; --text-2:#b3b3b3;
+  color-scheme:light;
+  --bg:#f8f8f8; --surface:#fff; --surface-2:#f0f0f0;
+  --text:#181818; --text-2:#5c5c5c;
   --accent:#fddc5b; --accent-hover:#ffe680; --on-accent:#181818;
-  --line:rgba(255,255,255,.12); --line-strong:rgba(255,255,255,.3);
-  --ok:#5fd08b; --ok-bg:rgba(95,208,139,.12); --warn:#fddc5b; --warn-bg:rgba(253,220,91,.12); --err:#ff7b7b; --err-bg:rgba(255,92,92,.12);
+  --line:rgba(24,24,24,.12); --line-strong:rgba(24,24,24,.32);
+  --ok:#14703e; --ok-bg:rgba(20,112,62,.1); --warn:#7a5f00; --warn-bg:rgba(253,220,91,.25); --err:#b02a2a; --err-bg:rgba(176,42,42,.08);
   --font-display:"Working","Poppins",system-ui,sans-serif;
   --font-body:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -14px rgba(0,0,0,.8);
+  --shadow:0 8px 24px rgba(24,24,24,.08);
 }
+
+/* marca: botones con radio 16 */
+html .btn{border-radius:16px}
+html .btn-primary{background:#181818;color:#f8f8f8} html .btn-primary:hover{background:#333}

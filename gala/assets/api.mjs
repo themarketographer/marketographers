@@ -37,9 +37,22 @@ function crearDemo() {
   return { quin, memoria: MEMORIA, gente, nom, fin, res, mapa: {}, fase: q.get('demo') || 'nominar', evento: { ...EVENTO, fecha: 'jueves a las 8 pm (fecha de prueba)' } };
 }
 async function demo(b) {
-  D ||= crearDemo();
+  D ||= Object.assign(crearDemo(), { vistos: { ganadores: [], desiertas: [], extras: [] }, enVivo: location.pathname.includes('escenario') ? { sala: 'DEMO', ronda: -1, estado: 'espera', dentro: [], votaron: 0 } : null });
   const base = { yo: D.gente[0], fase: D.fase, evento: D.evento };
   if (b.op === 'guardar') { D.mapa = b.mapa; return { ok: true }; }
+  const listas = () => [...new Set(CATEGORIAS.map((c) => c.grupo))];
+  if (b.op === 'estado') return { fase: D.fase, ronda: 0, estado: 'votando' };
+  if (b.op === 'sala') return { evento: D.evento, miembros: D.gente.map((g, i) => ({ ...g, ocupado: i % 4 === 1 })) };
+  if (b.op === 'tomar') return { codigo: 'PRUEBA' };
+  if (b.op === 'entrar' && D.fase === 'vivo') return { ...base, ronda: 0, estado: 'votando', de: 4, categorias: CATEGORIAS.filter((c) => c.grupo === listas()[0]), miembros: D.gente, mapa: D.mapa };
+  // Ensayo del escenario: la gente entra y vota sola
+  if (D.enVivo && (b.op === 'vivo' || b.op === 'escenario')) {
+    const v = D.enVivo;
+    if (b.que === 'abrir' && b.ronda === v.ronda + 1) Object.assign(v, { ronda: b.ronda, estado: 'votando', votaron: 0 });
+    if (b.que === 'cerrar' && v.estado === 'votando') { v.estado = 'cerrada'; const ids = new Set(CATEGORIAS.filter((c) => c.grupo === listas()[b.ronda]).map((c) => c.id)); D.vistos.ganadores.push(...D.res.ganadores.filter((g) => ids.has(g.cat))); if (b.ronda === 3) D.vistos.extras = D.res.extras; }
+    if (b.op === 'escenario') { if (v.dentro.length < 21) v.dentro.push(...D.gente.slice(v.dentro.length, v.dentro.length + 3).map((g) => g.id)); if (v.estado === 'votando') v.votaron = Math.min(21, v.votaron + 4); }
+    return { fase: 'vivo', evento: D.evento, categorias: CATEGORIAS, finalistas: D.fin, resultados: structuredClone(D.vistos), miembros: D.gente, memoria: D.memoria, quiniela: null, vivo: structuredClone(v) };
+  }
   if (b.op === 'entrar') {
     if (D.fase === 'final') return { ...base, ganadores: D.res.ganadores.map((g) => { const c = CATEGORIAS.find((x) => x.id === g.cat); return { id: g.id, nombre: D.gente.find((m) => m.id === g.id).nombre, categoria: c.nombre, frase: c.frase }; }), extra: D.res.extras.find((e) => e.id === 'd0'), quiniela: { bien: 6, de: 10, puesto: 3, jugaron: 22 }, vidente: null };
     if (D.fase === 'gala') return { ...base, abierta: D.quin.abierta, categorias: D.quin.cats.map((i) => CATEGORIAS.find((c) => c.id === i)), finalistas: D.fin, miembros: D.gente, mapa: D.mapa };

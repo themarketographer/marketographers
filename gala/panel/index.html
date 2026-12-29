@@ -72,18 +72,20 @@ function confirmar(titulo, texto, boton, accion) {
 }
 async function copiar(t, ok) { try { await navigator.clipboard.writeText(t); avisar(ok); } catch { avisar('El navegador no dejó copiar.'); } }
 
-const FASES = [['nominar', 'Nominar'], ['votar', 'Votar'], ['gala', 'Gala'], ['final', 'Certificados']];
+const FASES0 = [['nominar', 'Nominar'], ['votar', 'Votar'], ['gala', 'Gala'], ['final', 'Certificados']];
 const seccion = (id, titulo, dato, ...hijos) => el('details', { open: abiertos.has(id), ontoggle: (e) => (e.target.open ? abiertos.add(id) : abiertos.delete(id)) }, el('summary', {}, titulo, el('span', {}, dato)), el('div', { class: 'dentro' }, hijos));
 const cuando = () => (P.evento.fecha ? ` Gala: ${P.evento.fecha}.` : '');
 function mensaje(m) {
   const n = m.nombre.split(' ')[0], link = `${sitio}#${m.codigo}`;
   if (P.fase === 'final') return `${n}, ya puedes descargar tu certificado de los ${P.evento.titulo} aquí: ${link}`;
+  if (P.fase === 'vivo') return `${n}, la gala es ahora. Entra con este link, es solo tuyo: ${link}`;
   if (P.fase === 'gala') return `${n}, ya cerró la votación y se abrió la quiniela. Adivina quién gana ${P.quiniela?.total || 10} sobres antes de que se abra el telón: ${link}${cuando()}`;
   if (P.fase === 'votar') return `${n}, ya están los finalistas de los ${P.evento.titulo}. Vota aquí, el link es solo tuyo: ${link}${cuando()}`;
   return `${n}, este año los certificados se ganan por votación. Nomina a quien se lo merezca aquí, el link es solo tuyo: ${link}${cuando()}`;
 }
 
 function pintar() {
+  const FASES = P.fase === 'vivo' || (P.fase === 'final' && P.vivo) ? [['vivo', 'Gala en vivo'], ['final', 'Certificados']] : FASES0;
   const y = scrollY, i = FASES.findIndex(([f]) => f === P.fase), M = P.miembros, cats = P.categorias.filter((c) => c.activa);
   const total = P.fase === 'votar' ? cats.filter((c) => (P.finalistas[c.id] || []).length).length : cats.length;
   const av = P.fase === 'gala' && P.quiniela ? Object.fromEntries(P.quiniela.jugaron.map((x) => [x, 99])) : P.avance[P.fase] || {}, ya = M.filter((m) => av[m.id]).length;
@@ -92,7 +94,7 @@ function pintar() {
     el('ol', { class: 'fases' }, FASES.map(([, t], k) => el('li', { class: k < i ? 'ya' : k === i ? 'hoy' : '', 'aria-current': k === i ? 'step' : null }, t))),
     ahora(ya, M.length),
     el('div', { style: 'margin-top:40px' },
-      seccion('gente', 'Miembros', i < 3 && M.length ? `${ya} de ${M.length} ${i === 2 ? 'jugaron' : 'ya entraron'}` : `${M.length}`, miembros(av, total, i < 3)),
+      seccion('gente', 'Miembros', P.fase === 'vivo' ? `${P.dentro.length} de ${M.length} adentro` : P.fase !== 'final' && M.length ? `${ya} de ${M.length} ${i === 2 ? 'jugaron' : 'ya entraron'}` : `${M.length}`, miembros(av, total, i < 3 && P.fase !== 'vivo' && P.fase !== 'final')),
       seccion('evento', 'Fecha y firma', P.evento.fecha || 'Sin fecha', evento()),
       seccion('cats', 'Categorías', `${cats.length} activas`, categorias()),
       seccion('mem', 'In memoriam', `${P.memoria.length} difuntos`, memorial()),
@@ -104,10 +106,19 @@ function pintar() {
 function ahora(ya, n) {
   const fase = (f, ok) => () => hacer({ op: 'fase', fase: f }, ok), esc = '/gala/escenario/' + (DEMO ? '?demo' : '');
   if (!n) return el('div', { class: 'col' }, el('h2', {}, 'Primero carga a los miembros'), el('p', { class: 'suave' }, 'Sube el archivo gala-miembros.json. Se crea un código para cada persona.'), subir());
+  const iniciar = () => confirmar('¿Empezar la gala en vivo?', 'Se crea el código de la sala. Todos votan durante la gala, ronda por ronda, así que las nominaciones previas no se usan.', 'Crear la sala', () => hacer({ op: 'vivo', que: 'iniciar' }, 'La sala está lista'));
+  if (P.fase === 'vivo') {
+    const link = `${sitio}?s=${P.vivo.sala}`;
+    return el('div', { class: 'col' }, el('h2', {}, `Sala ${P.vivo.sala}`), el('p', { class: 'suave' }, `${P.dentro.length} de ${n} ya entraron. ${P.vivo.ronda < 0 ? 'Todavía no se abrió ninguna ronda.' : `Van en la ronda ${P.vivo.ronda + 1}.`}`),
+      el('p', { class: 'suave' }, 'Abre el escenario en la computadora y compártelo en Zoom con la opción de compartir sonido. Las rondas se abren y se cierran desde ahí, con la barra espaciadora.'),
+      el('div', { class: 'botones' }, el('a', { class: 'btn', href: esc }, 'Abrir el escenario'), el('button', { class: 'btn sec', onclick: () => copiar(`Entren desde el celular y elijan su nombre, ahí van a votar: ${link}`, 'Mensaje copiado') }, 'Copiar mensaje para el chat'), el('button', { class: 'btn sec', onclick: () => hacer({ op: 'panel' }) }, 'Actualizar'),
+        el('button', { class: 'btn sec', onclick: () => confirmar('¿Ya terminó la gala?', 'Cada miembro va a poder ver a los ganadores y descargar su certificado.', 'Entregar certificados', fase('final', 'Certificados entregados')) }, 'Entregar certificados')));
+  }
+  if (P.fase === 'nominar' && !ya) return el('div', { class: 'col' }, el('h2', {}, 'Todo listo para empezar'), el('p', { class: 'suave' }, 'En vivo, cada quien entra desde el celular durante la clase y vota ronda por ronda. Los sobres se abren ahí mismo.'), el('div', { class: 'botones' }, el('button', { class: 'btn', onclick: iniciar }, 'Hacer la gala en vivo'), el('a', { class: 'btn sec', href: '/gala/escenario/?demo' }, 'Ensayar con gente inventada')));
   if (P.fase === 'nominar') return el('div', { class: 'col' }, el('h2', {}, `${ya} de ${n} ya nominaron`), el('p', { class: 'suave' }, 'Al cerrar, los 4 más nominados de cada categoría pasan a la votación. Todavía los puedes corregir después.'), el('button', { class: 'btn', disabled: !ya, onclick: () => confirmar('¿Cerrar nominaciones?', `Faltan ${n - ya} personas por nominar. Se eligen los finalistas y se abre la votación.`, 'Abrir votación', fase('votar', 'La votación está abierta')) }, 'Cerrar y abrir votación'), el('a', { href: '/gala/escenario/?demo' }, 'Ensayar la gala con gente inventada'));
   if (P.fase === 'votar') return el('div', { class: 'col' }, el('h2', {}, `${ya} de ${n} ya votaron`), el('p', { class: 'suave' }, 'Al cerrar se cuentan los votos. Tú tampoco ves a los ganadores hasta abrir los sobres.'), el('div', { class: 'botones' }, el('button', { class: 'btn', disabled: !ya, onclick: () => confirmar('¿Cerrar la votación?', `Faltan ${n - ya} personas por votar. Los sobres quedan listos para la gala.`, 'Cerrar votación', fase('gala', 'Los sobres están listos')) }, 'Cerrar la votación'), el('button', { class: 'btn sec', onclick: () => confirmar('¿Volver a nominaciones?', 'Los finalistas se eligen otra vez cuando cierres de nuevo.', 'Volver', fase('nominar', 'Nominaciones abiertas')) }, 'Volver a nominar')));
   if (P.fase === 'gala') return el('div', { class: 'col' }, el('h2', {}, 'Los sobres están listos'), P.quiniela ? el('p', { class: 'suave' }, P.quiniela.abierta ? `La quiniela está abierta y ya jugaron ${P.quiniela.jugaron.length} de ${n}. Se cierra sola cuando pases del aviso al telón.` : `La quiniela está cerrada. Jugaron ${P.quiniela.jugaron.length} de ${n}. Si fue un ensayo, ábrela otra vez.`) : null, el('p', { class: 'suave' }, 'Abre el escenario en la computadora y compártelo en Zoom con la opción de compartir sonido. Avanzas con la barra espaciadora o las flechas.'), el('div', { class: 'botones' }, el('a', { class: 'btn', href: esc }, 'Abrir el escenario'), P.quiniela && !P.quiniela.abierta ? el('button', { class: 'btn sec', onclick: () => hacer({ op: 'quiniela', abierta: true }, 'Quiniela abierta') }, 'Abrir la quiniela') : null, el('button', { class: 'btn sec', onclick: () => confirmar('¿Ya terminó la gala?', 'Cada miembro va a poder ver a los ganadores y descargar su certificado.', 'Entregar certificados', fase('final', 'Certificados entregados')) }, 'Entregar certificados'), el('button', { class: 'btn sec', onclick: () => confirmar('¿Reabrir la votación?', 'Se borra el conteo y se cuenta otra vez cuando cierres.', 'Reabrir', fase('votar', 'La votación está abierta')) }, 'Reabrir votación')));
-  return el('div', { class: 'col' }, el('h2', {}, 'Gala terminada'), el('p', { class: 'suave' }, 'Cada quien ya puede descargar su certificado con su link.'), el('div', { class: 'botones' }, el('a', { class: 'btn', href: esc }, 'Ver el escenario'), el('button', { class: 'btn sec', onclick: fase('gala', 'Certificados ocultos') }, 'Ocultar certificados')));
+  return el('div', { class: 'col' }, el('h2', {}, 'Gala terminada'), el('p', { class: 'suave' }, 'Cada quien ya puede descargar su certificado con su link.'), el('div', { class: 'botones' }, el('a', { class: 'btn', href: esc }, 'Ver el escenario'), el('button', { class: 'btn sec', onclick: fase(P.vivo ? 'vivo' : 'gala', 'Certificados ocultos') }, 'Ocultar certificados')));
 }
 
 function subir() {
@@ -123,8 +134,8 @@ function miembros(av, total, activo) {
   return [
     P.miembros.length ? el('div', { class: 'botones' }, el('button', { class: 'btn sec min', onclick: () => copiar(P.miembros.map(mensaje).join('\n\n'), 'Mensajes copiados') }, 'Copiar todos los mensajes'), activo ? el('button', { class: 'btn sec min', onclick: () => { const f = P.miembros.filter((m) => !av[m.id]); copiar(f.map((m) => m.nombre).join(', '), `${f.length} pendientes copiados`); } }, 'Copiar pendientes') : null) : null,
     el('ul', { class: 'gente' }, P.miembros.map((m) => el('li', {}, cara(m),
-      el('div', { class: 'n' }, m.nombre, el('small', {}, activo ? (av[m.id] ? (P.fase === 'gala' ? 'Llenó la quiniela' : av[m.id] >= total ? 'Terminó' : `Lleva ${av[m.id]} de ${total}`) : 'Pendiente') : m.codigo, m.nuevo ? ', nuevo' : '')),
-      m.tel ? el('a', { class: 'btn min', target: '_blank', rel: 'noopener', href: `https://wa.me/${m.tel}?text=${encodeURIComponent(mensaje(m))}`, 'aria-label': `Mandar WhatsApp a ${m.nombre}` }, 'WhatsApp') : el('button', { class: 'btn sec min', onclick: () => copiar(mensaje(m), 'Mensaje copiado'), 'aria-label': `Copiar mensaje para ${m.nombre}` }, 'Copiar'),
+      el('div', { class: 'n' }, m.nombre, el('small', {}, activo ? (av[m.id] ? (P.fase === 'gala' ? 'Llenó la quiniela' : av[m.id] >= total ? 'Terminó' : `Lleva ${av[m.id]} de ${total}`) : 'Pendiente') : P.fase === 'vivo' ? (P.dentro.includes(m.id) ? 'Adentro' : 'No entró') : m.codigo, m.nuevo ? ', nuevo' : '')),
+      P.fase === 'vivo' && P.dentro.includes(m.id) ? el('button', { class: 'btn sec min', onclick: () => confirmar(`¿Liberar a ${m.nombre}?`, 'Sirve si alguien entró con ese nombre por error. La persona correcta lo puede elegir de nuevo.', 'Liberar', () => hacer({ op: 'vivo', que: 'liberar', id: m.id }, 'Nombre liberado')) }, 'Liberar') : m.tel ? el('a', { class: 'btn min', target: '_blank', rel: 'noopener', href: `https://wa.me/${m.tel}?text=${encodeURIComponent(mensaje(m))}`, 'aria-label': `Mandar WhatsApp a ${m.nombre}` }, 'WhatsApp') : el('button', { class: 'btn sec min', onclick: () => copiar(mensaje(m), 'Mensaje copiado'), 'aria-label': `Copiar mensaje para ${m.nombre}` }, 'Copiar'),
       el('button', { class: 'btn sec min quita', 'aria-label': `Quitar a ${m.nombre}`, onclick: () => confirmar(`¿Quitar a ${m.nombre}?`, 'Su link deja de funcionar y sale de las nominaciones.', 'Quitar', () => lista(P.miembros.filter((x) => x.id !== m.id))) }, el('span', { 'aria-hidden': 'true' }, '×'))))),
     el('form', { class: 'botones', style: 'flex-wrap:nowrap', onsubmit: (e) => { e.preventDefault(); if (nuevo.value.trim()) lista([...P.miembros, { nombre: nuevo.value }]); } }, nuevo, el('button', { class: 'btn min' }, 'Agregar')),
   ];

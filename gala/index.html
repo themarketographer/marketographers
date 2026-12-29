@@ -26,6 +26,7 @@
 .portada .txt{display:grid;gap:16px;justify-items:start;padding-top:16px}
 .portada h1{font-size:clamp(32px,9vw,36px)}
 .portada .estatua{align-self:end;justify-self:center;width:min(74vw,340px);height:clamp(230px,46svh,520px);object-fit:cover;object-position:top}
+.sala{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sala button{border:0;text-align:left;width:100%}.sala button[disabled]{opacity:.5;cursor:default}
 .codigo{display:flex;gap:8px;width:100%}
 .codigo input{text-transform:uppercase;letter-spacing:.18em}
 .codigo input::placeholder{letter-spacing:0;text-transform:none;color:var(--ink2)}
@@ -64,7 +65,7 @@ fieldset{border:0;margin:0;padding:0}
   .portada{width:min(100%,1040px);grid-template:1fr/1.1fr .9fr;align-items:center;padding-top:0}
   .portada .txt{padding:0}.portada h1{font-size:52px}
   .portada .estatua{width:100%;height:92svh}
-  .lista:not(.cuatro){grid-template-columns:repeat(3,1fr)}
+  .sala{grid-template-columns:repeat(3,1fr)}.lista:not(.cuatro){grid-template-columns:repeat(3,1fr)}
   .hoja.ancha{width:min(100%,820px)}
   .lista.cuatro{grid-template-columns:repeat(4,1fr)}.lista.cuatro .op:nth-child(3):last-child{grid-column:auto}
 }
@@ -89,13 +90,45 @@ const estatua = (f = 'estatuilla', alt = 'Estatuilla dorada de un hombre con cab
 const portada = (...txt) => el('div', { class: 'hoja portada' }, el('div', { class: 'txt' }, txt), estatua());
 
 function pedirCodigo(error) {
-  const inp = el('input', { type: 'text', name: 'codigo', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', maxlength: 6, placeholder: 'Tu código', 'aria-label': 'Tu código de 6 letras', 'aria-describedby': 'err' });
+  const inp = el('input', { type: 'text', name: 'codigo', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', maxlength: 6, placeholder: 'Tu código', 'aria-label': 'Código de la sala o tu código personal', 'aria-describedby': 'err' });
   const err = el('p', { id: 'err', class: 'chico mal', role: 'status' }, error || '');
-  const f = el('form', { class: 'codigo', onsubmit: (e) => { e.preventDefault(); const v = inp.value.trim().toUpperCase(); if (v.length < 6) { err.textContent = 'El código tiene 6 letras y números.'; inp.focus(); return; } entrar(v); } }, inp, el('button', { class: 'btn' }, 'Entrar'));
-  pintar(portada(el('h1', {}, 'MarketAwards 2026'), el('p', { class: 'suave' }, 'Los premios de fin de año de The Marketographers. El código te llegó por WhatsApp.'), f, err));
+  const f = el('form', { class: 'codigo', onsubmit: (e) => { e.preventDefault(); const v = inp.value.trim().toUpperCase(); if (v.length === 4) return entrarSala(v); if (v.length < 6) { err.textContent = 'El de la sala tiene 4 letras y el personal tiene 6.'; inp.focus(); return; } entrar(v); } }, inp, el('button', { class: 'btn' }, 'Entrar'));
+  pintar(portada(el('h1', {}, 'MarketAwards 2026'), el('p', { class: 'suave' }, 'Los premios de fin de año de The Marketographers. Escribe el código que sale en la pantalla de Zoom, o el que te llegó por WhatsApp.'), f, err));
 }
 
 const FALLOS = { codigo: 'Ese código no existe. Revisa el mensaje de WhatsApp o pídeselo a Pablo.', mucho: 'Demasiados intentos seguidos. Espera un minuto y prueba otra vez.' };
+/* Gala en vivo: se entra con el código de la sala y cada quien elige su nombre */
+async function entrarSala(s) {
+  let d; try { d = await pedir({ op: 'sala', sala: s }); }
+  catch (e) { return pedirCodigo(e.codigo === 'sala' ? 'Esa sala no existe o todavía no se abrió. Revisa el código en la pantalla.' : 'No pudimos conectar. Prueba otra vez.'); }
+  const elegir = (aviso = '') => { pintar(el('div', { class: 'hoja' },
+    el('div', { class: 'pregunta' }, el('h1', {}, '¿Quién eres?'), el('p', { class: 'suave' }, 'Toca tu nombre. Los que salen apagados ya entraron.'), el('p', { class: 'chico mal', role: 'status' }, aviso)),
+    el('div', { class: 'sala' }, [...d.miembros].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')).map((m) => el('button', { class: 'op', type: 'button', disabled: m.ocupado, onclick: () => soy(m) }, cara(m), el('span', {}, m.nombre)))),
+    el('p', { class: 'chico suave', style: 'margin-top:24px' }, 'Si tu nombre está apagado o no aparece, avísale a Pablo por el chat de Zoom.'))); foco(); };
+  const soy = (m) => {
+    const si = el('button', { class: 'btn', onclick: async () => {
+      si.disabled = true;
+      try { entrar((await pedir({ op: 'tomar', sala: s, id: m.id })).codigo); }
+      catch (e) { if (e.codigo === 'ocupado') { m.ocupado = true; elegir(`Alguien ya entró como ${m.nombre}. Si eres tú, dile a Pablo que lo libere.`); } else { si.disabled = false; elegir('No se pudo entrar. Prueba otra vez.'); } }
+    } }, 'Sí, soy yo');
+    pintar(portada(el('h1', {}, `¿Eres ${m.nombre}?`), el('p', { class: 'suave' }, 'Con este nombre vas a votar toda la noche y a recibir tu certificado.'), el('div', { class: 'codigo' }, si, el('button', { class: 'btn sec', onclick: () => elegir() }, 'Me equivoqué')))); foco();
+  };
+  elegir();
+}
+function vivo() {
+  const n = S.yo.nombre.split(' ')[0];
+  if (S.estado === 'votando') { const i = S.categorias.findIndex((c) => !mapa[c.id]); return i < 0 ? resumen() : preguntar(i); }
+  const antes = S.ronda < 0;
+  pintar(portada(el('h1', {}, antes ? `Ya estás adentro, ${n}` : S.ronda + 1 < S.de ? 'Se están abriendo los sobres' : 'Últimos sobres de la noche'),
+    el('p', { class: 'suave' }, antes ? 'Deja esta página abierta. Cuando Pablo abra la primera ronda, las categorías aparecen aquí solas.' : S.ronda + 1 < S.de ? `Mira la pantalla de Zoom. La ronda ${S.ronda + 2} aparece aquí sola cuando se abra.` : 'Mira la pantalla de Zoom. Al final de la gala tu certificado se descarga desde esta misma página.')));
+  foco();
+}
+async function revisar() {
+  if (S?.fase !== 'vivo' || document.hidden || enviando) return;
+  try { const e = await pedir({ op: 'estado' }); if (S.fase === 'vivo' && (e.fase !== S.fase || e.ronda !== S.ronda || e.estado !== S.estado)) { clearTimeout(irA); entrar(codigo); } } catch {}
+}
+setInterval(revisar, 5000); document.addEventListener('visibilitychange', revisar);
+
 async function entrar(c) {
   try { S = await pedir({ op: 'entrar', codigo: c }); }
   catch (e) { return pedirCodigo(FALLOS[e.codigo] || 'No pudimos conectar. Revisa tu internet y prueba otra vez.'); }
@@ -116,6 +149,7 @@ function inicio() {
   if (S.fase === 'gala' && S.categorias?.length && S.categorias.some((c) => mapa[c.id])) { resumen(); return; }
   if (S.fase === 'gala') return pintar(portada(el('h1', {}, 'Ya se cerró la votación'), el('p', { class: 'suave' }, `${nombre}, los sobres están cerrados. Los ganadores se anuncian en vivo por Zoom.${cuando ? ` Gala: ${cuando}.` : ''}`), el('p', { class: 'suave' }, 'Después de la gala tu certificado se descarga desde esta misma página.')));
   if (S.fase === 'final') return final();
+  if (S.fase === 'vivo') return vivo();
   const total = S.categorias.length, van = S.categorias.filter((c) => mapa[c.id]).length, votar = S.fase === 'votar';
   const lead = votar
     ? `Estos son los finalistas de ${total} categorías. Eliges a uno en cada una y nadie ve por quién votaste.`
@@ -135,9 +169,10 @@ async function guardar() {
   sucio = true; if (enviando) return; enviando = true;
   while (sucio) {
     sucio = false; estado = 'guardando';
-    try { await pedir({ op: 'guardar', codigo, fase: S.fase, mapa }); estado = 'ok'; }
+    try { await pedir({ op: 'guardar', codigo, fase: S.fase, ronda: S.ronda, mapa }); estado = 'ok'; }
     catch (e) {
       if (e.codigo === 'fase') { enviando = false; return entrar(codigo); }
+      if (e.codigo === 'codigo') { enviando = false; estado = 'ok'; S = null; poner('gala-codigo', ''); return pedirCodigo('Pablo liberó este nombre. Escribe el código de la sala para entrar otra vez.'); }
       estado = 'error';
     }
     aviso();
@@ -146,7 +181,7 @@ async function guardar() {
 }
 const aviso = () => { const a = document.getElementById('aviso'); if (!a) return; a.className = 'aviso chico ' + (estado === 'error' ? 'mal' : 'suave'); a.textContent = estado === 'error' ? 'No se guardó lo último. Cuando vuelva tu internet se guarda solo, no cierres la página.' : ''; };
 addEventListener('online', () => { if (estado === 'error') guardar(); });
-setInterval(() => { if (estado === 'error' && !enviando && S && ['nominar', 'votar', 'gala'].includes(S.fase)) guardar(); }, 8000);
+setInterval(() => { if (estado === 'error' && !enviando && S && ['nominar', 'votar', 'gala', 'vivo'].includes(S.fase)) guardar(); }, 8000);
 addEventListener('beforeunload', (e) => { if (enviando || estado === 'error') e.preventDefault(); });
 
 // Cada persona ve a los finalistas en otro orden: así nadie gana ventaja por salir primero ni se nota quién va arriba.
@@ -177,7 +212,7 @@ function preguntar(i) {
     el('div', { class: 'pregunta' }, el('h1', { id: 'preg' }, c.nombre), el('p', { class: 'suave' }, c.frase + '.')),
     el('fieldset', { 'aria-labelledby': 'preg' }, el('div', { class: 'lista' + (votar ? ' cuatro' : '') }, ops)),
     el('p', { id: 'aviso', class: 'aviso chico suave', role: 'status' }),
-    el('div', { class: 'pie' }, el('button', { class: 'btn sec', type: 'button', onclick: () => (i ? preguntar(i - 1) : inicio()) }, 'Atrás'), sig)));
+    el('div', { class: 'pie' }, S.fase === 'vivo' && !i ? '' : el('button', { class: 'btn sec', type: 'button', onclick: () => (i ? preguntar(i - 1) : inicio()) }, 'Atrás'), sig)));
   aviso(); foco();
 }
 
@@ -185,12 +220,12 @@ function resumen() {
   const faltan = S.categorias.filter((c) => !mapa[c.id]).length, votar = S.fase === 'votar', quin = S.fase === 'gala', fija = quin && !S.abierta;
   const nom = Object.fromEntries(S.miembros.map((m) => [m.id, m.nombre]));
   pintar(el('div', { class: 'hoja' }, [
-    el('div', { class: 'pregunta' }, el('h1', {}, fija ? 'Tu quiniela' : faltan ? `Te ${faltan === 1 ? 'falta 1' : 'faltan ' + faltan}` : quin ? 'Quiniela lista' : votar ? 'Listo, ya votaste' : 'Listo, ya nominaste'),
-      el('p', { class: 'suave' }, fija ? 'Ya se abrió el telón, así que no se puede cambiar. Ve contando los aciertos.' : `${estado === 'error' ? '' : 'Está guardado. '}Puedes tocar cualquiera para cambiarla mientras ${quin ? 'el telón siga cerrado.' : (votar ? 'la votación' : 'la nominación') + ' siga abierta.'}`)),
+    el('div', { class: 'pregunta' }, el('h1', {}, fija ? 'Tu quiniela' : faltan ? `Te ${faltan === 1 ? 'falta 1' : 'faltan ' + faltan}` : quin ? 'Quiniela lista' : votar ? 'Listo, ya votaste' : S.fase === 'vivo' ? 'Listo, ya votaste' : 'Listo, ya nominaste'),
+      el('p', { class: 'suave' }, fija ? 'Ya se abrió el telón, así que no se puede cambiar. Ve contando los aciertos.' : `${estado === 'error' ? '' : 'Está guardado. '}Puedes tocar cualquiera para cambiarla mientras ${quin ? 'el telón siga cerrado.' : (votar ? 'la votación' : S.fase === 'vivo' ? 'la ronda' : 'la nominación') + ' siga abierta.'}`)),
     el('p', { id: 'aviso', class: 'aviso chico', role: 'status' }),
     el('ul', { class: 'renglones' }, S.categorias.map((c, i) => el('li', {}, el(fija ? 'div' : 'button', { class: fija ? 'r' : null, type: fija ? null : 'button', onclick: fija ? null : () => preguntar(i) }, el('span', {}, c.nombre), mapa[c.id] ? el('b', {}, nom[mapa[c.id]] || '') : el('span', { class: 'suave' }, 'Sin elegir'))))),
-    quin ? null : enMemoria(),
-    fija ? null : el('button', { class: 'btn sec', type: 'button', onclick: inicio }, 'Volver al inicio')].filter(Boolean)));
+    quin || S.fase === 'vivo' ? null : enMemoria(),
+    fija || S.fase === 'vivo' ? null : el('button', { class: 'btn sec', type: 'button', onclick: inicio }, 'Volver al inicio')].filter(Boolean)));
   aviso(); foco();
 }
 
@@ -227,8 +262,14 @@ async function final() {
 
 addEventListener('hashchange', () => location.hash.length > 1 && location.reload());
 const h = location.hash.slice(1).trim().toUpperCase();
+const sala = (new URLSearchParams(location.search).get('s') || '').toUpperCase();
 if (h) history.replaceState(null, '', location.pathname + location.search);
-if (DEMO) entrar('PRUEBA'); else if (h || leer('gala-codigo')) entrar(h || leer('gala-codigo')); else pedirCodigo();
+if (DEMO) entrar('PRUEBA'); else if (h) entrar(h);
+else if (sala) {
+  // Si este teléfono ya entró, sigue con el mismo nombre aunque vuelva a abrir el link de la sala.
+  const c = leer('gala-codigo');
+  if (c) { try { S = await pedir({ op: 'entrar', codigo: c }); codigo = c; mapa = S.mapa || {}; inicio(); } catch { entrarSala(sala); } } else entrarSala(sala);
+} else if (leer('gala-codigo')) entrar(leer('gala-codigo')); else pedirCodigo();
 </script>
 </body>
 </html>

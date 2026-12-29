@@ -75,6 +75,19 @@ body{background:#050505;display:grid;place-items:center;cursor:default}
 .tabla li{display:flex;align-items:center;gap:calc(var(--u)*1.6);padding:calc(var(--u)*.9) 0;border-top:1px solid var(--linea);font-family:var(--fd);font-size:calc(var(--u)*2.4)}
 .tabla li:first-child{border-top:0;color:var(--oro)}.tabla li b{margin-left:auto;font-weight:400}
 .tabla .cara{width:calc(var(--u)*4.4);font-size:calc(var(--u)*1.5)}
+.sala2{grid-template-columns:1fr 34%;align-items:center;gap:calc(var(--u)*4);padding:0 calc(var(--u)*7)}
+.sala2 .t{display:grid;gap:calc(var(--u)*2)}.sala2 h1{font-size:calc(var(--u)*5.4)}
+.sala2 canvas{width:100%;height:auto;image-rendering:pixelated;border-radius:calc(var(--u)*.8)}
+.sala2 .cod{font-family:var(--fd);font-size:calc(var(--u)*3);line-height:1.25}
+.sala2 .cod b{font-weight:400;color:var(--oro);letter-spacing:.12em}
+.sala2 .num{font-size:calc(var(--u)*2.3);color:var(--ink)}
+.sala2 .gente{font-size:calc(var(--u)*1.4);line-height:1.45;color:var(--ink2);max-height:calc(var(--u)*8.2);overflow:hidden}
+.votar{grid-template-columns:1fr 24%;align-items:center;gap:calc(var(--u)*4);padding:0 calc(var(--u)*6)}
+.votar .t{display:grid;gap:calc(var(--u)*1.6)}.votar h1{font-size:calc(var(--u)*4.4)}
+.votar ul{list-style:none;margin:0;padding:0}.votar li{padding:calc(var(--u)*.55) 0;line-height:1.3;color:var(--ink2);font-size:calc(var(--u)*1.5)}
+.votar li b{display:block;font:400 calc(var(--u)*2.2)/1.2 var(--fd);color:var(--ink)}
+.votar .lado{display:grid;gap:calc(var(--u)*1.4);text-align:center}.votar .reloj{font-size:calc(var(--u)*8)}
+.votar canvas{width:100%;height:auto;image-rendering:pixelated;border-radius:calc(var(--u)*.6)}.votar .cod{font-family:var(--fd);font-size:calc(var(--u)*1.9)}
 /* Telón negro con flecos dorados */
 .telon{position:absolute;inset:0;z-index:3;pointer-events:none}
 .telon i{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(#0000 60%,#000a),repeating-linear-gradient(90deg,#101010 0,#2f2e2c 2.2%,#3b3936 3.4%,#1a1a19 5.6%,#0b0b0b 7.4%);border-bottom:calc(var(--u)*1.1) solid var(--oro2);transition:transform 2.2s cubic-bezier(.7,0,.2,1)}
@@ -99,7 +112,8 @@ body{background:#050505;display:grid;place-items:center;cursor:default}
 <script type="module">
 import { pedir, cara, el, DEMO } from '/gala/assets/api.mjs';
 import { certificado } from '/gala/assets/certificado.mjs';
-import { VIDENTE, fraseVidente } from '/gala/assets/datos.mjs';
+import { VIDENTE, fraseVidente, rondasDe } from '/gala/assets/datos.mjs';
+import qrcode from '/gala/assets/qr.mjs';
 const $ = (i) => document.getElementById(i), cuadro = $('cuadro'), calmado = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const leer = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const poner = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
@@ -139,7 +153,46 @@ const img = (f) => el('img', { src: `/gala/assets/${f}.webp`, alt: '' });
 const pose = (c) => ({ 'En el negocio': 'estatuilla-moneda', 'En el grupo': 'estatuilla-extra' }[c.grupo] || 'estatuilla');
 const telon = (abierto) => el('div', { class: 'telon' + (abierto ? ' abierto' : '') }, el('i'), el('i'));
 
+/* Gala en vivo: el código QR, quién entró y cuántos votaron se refrescan solos */
+const linkSala = () => `https://marketographers.com/gala/?s=${G.vivo.sala}`;
+function qr() {
+  const q = qrcode(0, 'M'); q.addData(linkSala()); q.make();
+  const n = q.getModuleCount(), m = 3, t = 12, c = document.createElement('canvas'); c.width = c.height = (n + m * 2) * t;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#0c0c0c';
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (q.isDark(i, j)) x.fillRect((j + m) * t, (i + m) * t, t, t);
+  c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Código QR para entrar a votar'); return c;
+}
+function mirar(pinta) {
+  const v = vez; pinta();
+  const otra = async () => { try { const d = await pedir({ op: 'escenario' }, leer('gala-clave') || ''); if (v !== vez) return; if (d.vivo) { G.vivo = d.vivo; pinta(); } } catch {} if (v === vez) sondeo = setTimeout(otra, 4000); };
+  sondeo = setTimeout(otra, 1200);
+}
+let sondeo;
+
 const ESC = {
+  sala() {
+    const num = el('p', { class: 'num' }), quien = el('p', { class: 'gente' });
+    mirar(() => { const d = G.vivo.dentro; num.textContent = d.length ? `${d.length} ${d.length === 1 ? 'persona ya entró' : 'personas ya entraron'}` : 'Todavía no entró nadie'; quien.textContent = d.map((i) => gente(i).nombre).join(', '); });
+    return el('div', { class: 'escena sala2' }, el('div', { class: 't' }, el('h1', {}, 'Agarren el celular'), el('p', { class: 'frase' }, 'Escaneen el código, elijan su nombre y dejen la página abierta. Ahí van a votar toda la noche.'),
+      el('p', { class: 'cod' }, 'marketographers.com/gala', el('br'), 'Sala ', el('b', {}, G.vivo.sala)), num, quien), qr());
+  },
+  votar({ r, nombre, cats }) {
+    const abierta = G.vivo.ronda === r && G.vivo.estado === 'votando', num = el('p', { class: 'num', id: 'vtxt' }), rel = el('p', { class: 'reloj', 'aria-live': 'off' }, '3:00');
+    if (G.vivo.ronda >= r && !abierta) { num.textContent = 'Esta ronda ya se cerró'; rel.textContent = ''; }
+    else {
+      const seguir = () => {
+        contar();
+        const fin = (finRonda[r] ||= Date.now() + 180000);
+        solo = setInterval(() => { const s = Math.max(0, Math.ceil((fin - Date.now()) / 1000)); rel.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; if (!s) clearInterval(solo); }, 250);
+        mirar(() => { num.textContent = `Votaron ${G.vivo.votaron} de ${G.vivo.dentro.length}`; });
+      };
+      if (abierta) queueMicrotask(seguir);
+      else { num.textContent = 'Abriendo la ronda'; const v = vez, abrir = async () => { try { const d = await pedir({ op: 'vivo', que: 'abrir', ronda: r, escena: true }, leer('gala-clave') || ''); if (v !== vez) return; G.vivo = d.vivo; seguir(); } catch { if (v !== vez) return; num.textContent = 'Sin conexión, probando otra vez'; sondeo = setTimeout(abrir, 2500); } }; abrir(); }
+    }
+    return el('div', { class: 'escena votar' }, el('div', { class: 't' }, el('h1', { class: 'oro' }, nombre), el('ul', {}, cats.map((c) => el('li', {}, el('b', {}, c.nombre), c.frase)))),
+      el('div', { class: 'lado' }, rel, num, qr(), el('p', { class: 'cod' }, 'Sala ', el('b', { class: 'oro' }, G.vivo.sala))));
+  },
+
   cerrado: () => el('div', { class: 'escena' }, telon(false)),
   apertura(d, e) {
     const t = telon(false);
@@ -206,10 +259,27 @@ const ESC = {
     if (e) li.forEach((n, i) => mover(n, [{ opacity: 0, transform: 'translateX(4%)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 300 + (li.length - 1 - i) * 900 }));
     return el('div', { class: 'escena tabla' }, img('estatuilla-moneda'), el('div', { class: 't' }, el('h1', {}, 'Los que más adivinaron'), el('ol', {}, li)));
   },
-  cierre(d, e) { if (e) acorde(); return el('div', { class: 'escena apertura luz' }, el('div', { class: 't' }, el('h1', {}, 'Se acabó, a cobrar mejor el 2027'), el('p', { class: 'frase' }, 'Los certificados se descargan en marketographers.com/gala con el mismo código que usaron para votar.')), img('estatuilla')); },
+  cierre(d, e) { if (e) acorde(); return el('div', { class: 'escena apertura luz' }, el('div', { class: 't' }, el('h1', {}, 'Se acabó, a cobrar mejor el 2027'), el('p', { class: 'frase' }, 'Los certificados se descargan en marketographers.com/gala, desde el mismo celular con el que votaron.')), img('estatuilla')); },
 };
 
+const finRonda = {};
+// En vivo el guion crece: los sobres de una ronda recién existen cuando se cierra esa ronda.
+function armarVivo() {
+  const v = G.vivo, porCat = Object.fromEntries(G.resultados.ganadores.map((g) => [g.cat, g])), rondas = rondasDe(G.categorias), medio = Math.ceil(rondas.length / 2);
+  guion = [['cerrado'], ['sala'], ['apertura']];
+  for (const [r, nombre] of rondas.entries()) {
+    if (r === medio && rondas.length > 1) { if (G.memoria?.length) guion.push(['memoria', { titulo: true }], ...G.memoria.map((x) => ['memoria', { x }]), ['memoria', { fin: true }]); guion.push(['intermedio']); }
+    const cats = G.categorias.filter((c) => c.activa && c.grupo === nombre);
+    guion.push(['votar', { r, nombre, cats }]);
+    if (!(r < v.ronda || (r === v.ronda && v.estado === 'cerrada'))) return;
+    for (const c of cats) { const g = porCat[c.id]; if (g) guion.push(['categoria', { c }], ['nominados', { c }], ['sobre', { c }], ['ganador', { c, g }]); else guion.push(['desierta', { c }]); }
+  }
+  const x = G.resultados.extras, partes = Math.ceil(x.length / 12);
+  for (let i = 0; i < partes; i++) guion.push(['extras', { lista: x.slice(i * 12, i * 12 + 12), parte: i + 1, partes }]);
+  guion.push(['cierre']);
+}
 function armar() {
+  if (G.vivo && G.fase !== 'gala') return armarVivo();
   const r = G.resultados, porCat = Object.fromEntries(r.ganadores.map((g) => [g.cat, g]));
   guion = [['cerrado']]; if (G.quiniela?.cats.length) guion.push(['quiniela']); guion.push(['apertura']);
   const cats = G.categorias.filter((c) => c.activa && (G.finalistas[c.id] || []).length), grupos = [...new Set(cats.map((c) => c.grupo))];
@@ -233,7 +303,7 @@ function armar() {
 }
 
 /* Al pasar de la quiniela al telón se cierra. Si no hay internet avisa una vez, sigue igual y lo reintenta después. */
-let solo, porCerrar = false, avisado = false;
+let cerrando = false, solo, porCerrar = false, avisado = false;
 async function cerrarQuiniela() {
   try {
     G = await pedir({ op: 'quiniela', abierta: false, escena: true }, leer('gala-clave') || ''); porCerrar = false; avisado = false;
@@ -241,7 +311,16 @@ async function cerrarQuiniela() {
   } catch { porCerrar = true; return false; }
 }
 async function ir(n, entrada = true) {
-  clearTimeout(solo); clearInterval(solo);
+  if (guion[pos]?.[0] === 'votar' && n > pos) {
+    const r = guion[pos][1].r;
+    if (G.vivo.ronda < r) return;
+    if (G.vivo.ronda === r && G.vivo.estado === 'votando') {
+      if (cerrando) return; cerrando = true; $('vtxt').textContent = 'Contando los votos';
+      try { G = await pedir({ op: 'vivo', que: 'cerrar', ronda: r, escena: true }, leer('gala-clave') || ''); armar(); } catch { $('vtxt').textContent = 'Sin conexión. Avanza otra vez para reintentar.'; cerrando = false; return; }
+      cerrando = false;
+    }
+  }
+  clearTimeout(solo); clearInterval(solo); clearTimeout(sondeo);
   n = Math.max(0, Math.min(guion.length - 1, n)); const v = ++vez, [antes] = guion[pos] || [];
   if (antes === 'quiniela' && n > pos && G.quiniela.abierta) {
     const ok = await cerrarQuiniela(); if (v !== vez) return;
@@ -266,7 +345,7 @@ async function ir(n, entrada = true) {
   pos = n; poner(CLAVE_POS, n); const [t, d] = guion[n];
   cuadro.replaceChildren(ESC[t](d || {}, entrada)); contar();
 }
-const contar = () => { $('cuenta').textContent = `${pos + 1} de ${guion.length}`; $('atras').disabled = !pos; $('sigue').disabled = pos === guion.length - 1; };
+const contar = () => { const enV = guion[pos]?.[0] === 'votar'; $('cuenta').textContent = G.vivo && G.fase !== 'gala' ? `Pantalla ${pos + 1}` : `${pos + 1} de ${guion.length}`; $('sigue').textContent = enV && G.vivo.estado === 'votando' ? 'Cerrar ronda' : 'Siguiente'; $('atras').disabled = !pos; $('sigue').disabled = pos === guion.length - 1 && !enV; };
 let CLAVE_POS = 'gala-escena';
 
 let reloj; const despertar = () => { $('mando').classList.remove('quieto'); document.body.style.cursor = ''; clearTimeout(reloj); reloj = setTimeout(() => { $('mando').classList.add('quieto'); document.body.style.cursor = 'none'; }, 2500); };
@@ -294,11 +373,11 @@ const parar = (t, p) => $('msj').replaceChildren(el('h1', {}, t), el('p', { clas
   G.miembros.forEach((m) => { if (m.foto) { const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = m.foto; } });
   const e = new URLSearchParams(location.search).get('escena'); if (e != null) return ir(+e, false);
   const antes = +(leer(CLAVE_POS) || 0);
-  if (antes < 1 || antes >= guion.length) return ir(0, false);
+  if (antes < 1 || antes >= guion.length || (G.fase === 'vivo' && G.vivo.ronda < 0)) return ir(0, false);
   // Si se recargó en plena gala se puede seguir; si era un ensayo, se empieza con el telón cerrado.
   cuadro.hidden = $('mando').hidden = true; $('msj').hidden = false;
   const listo = (n) => { $('msj').hidden = true; cuadro.hidden = $('mando').hidden = false; ir(n, false); };
-  $('msj').replaceChildren(el('h1', {}, 'Ya habías abierto el escenario'), el('p', { class: 'suave' }, `Te quedaste en la pantalla ${antes + 1} de ${guion.length}.`), el('button', { class: 'btn', onclick: () => listo(0) }, 'Empezar desde el telón'), el('button', { class: 'btn sec', onclick: () => listo(antes) }, 'Seguir donde me quedé'));
+  $('msj').replaceChildren(el('h1', {}, 'Ya habías abierto el escenario'), el('p', { class: 'suave' }, `Te quedaste en la pantalla ${antes + 1}.`), el('button', { class: 'btn', onclick: () => listo(0) }, 'Empezar desde el telón'), el('button', { class: 'btn sec', onclick: () => listo(antes) }, 'Seguir donde me quedé'));
 })();
 </script>
 </body>

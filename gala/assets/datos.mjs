@@ -3,36 +3,32 @@
 export const EVENTO = { titulo: 'MarketAwards 2026', fecha: '', firma: { nombre: '', cargo: '' } };
 
 export const CATEGORIAS = [
-  ['camara-de-seguridad', 'En clase', 'Cámara de seguridad', 'Siempre está mirando y nadie la ha escuchado hablar'],
-  ['licuadora', 'En clase', 'Licuadora', 'Prende el micrófono y ya nadie escucha la clase'],
-  ['senal-de-ascensor', 'En clase', 'Señal de ascensor', 'Se corta justo cuando iba a decir lo importante'],
-  ['refri-a-medianoche', 'En clase', 'Refri a medianoche', 'Abre la clase, mira qué hay y se va'],
-  ['guardia-nocturno', 'En clase', 'Guardia nocturno', 'Sigue conectado cuando ya todos se fueron a dormir'],
-  ['repeticion-de-novela', 'En clase', 'Repetición de novela', 'Pregunta lo que se explicó hace cinco minutos'],
-  ['restaurante-de-carretera', 'En clase', 'Restaurante de carretera', 'A la hora que entres, está comiendo'],
-  ['karaoke', 'En clase', 'Karaoke', 'Cree que está en silencio y ya escuchamos toda su casa'],
-  ['audio-de-8-minutos', 'En el grupo', 'Audio de 8 minutos', 'La duda era de una línea, pero primero te presenta a la familia'],
-  ['visto-azul', 'En el grupo', 'Visto azul', 'Lee todo y no contesta nada'],
-  ['terminos-y-condiciones', 'En el grupo', 'Términos y condiciones', 'Dice cosas importantes que nadie leyó completas'],
-  ['tupper-de-mama', 'En el grupo', 'Tupper de mamá', 'Ayudó a todos y nadie le devolvió nada'],
-  ['google-maps', 'En el grupo', 'Google Maps', 'Le preguntas cualquier cosa y te dice por dónde ir'],
-  ['reenviado-muchas-veces', 'En el grupo', 'Reenviado muchas veces', 'Si hay un meme en el grupo, salió de su teléfono'],
-  ['notificacion-3-am', 'En el grupo', 'Notificación a las 3 am', 'Escribe cuando todos duermen y encima espera respuesta'],
-  ['lente-prestado', 'En el grupo', 'Lente prestado', 'Se fue por una semana y nadie sabe cuándo lo devuelven'],
-  ['black-friday', 'En el negocio', 'Black Friday', 'Da descuentos todo el año sin que se los pidan'],
-  ['dentista', 'En el negocio', 'Dentista', 'Duele cuando te cobra, pero sales sonriendo'],
-  ['taximetro', 'En el negocio', 'Taxímetro', 'Empieza a cobrar desde que lo saludas'],
-  ['tarjeta-de-credito', 'En el negocio', 'Tarjeta de crédito', 'Compra el lente hoy y después ve cómo lo paga'],
-  ['carrito-abandonado', 'En el negocio', 'Carrito abandonado', 'Lleva meses a punto de lanzar su página'],
-  ['cuarenta-pestanas', 'En el negocio', 'Navegador con 40 pestañas', 'Tiene mil proyectos abiertos y uno está sonando'],
-  ['gimnasio-en-enero', 'En el negocio', 'Gimnasio en enero', 'Empezó el reto con todo y en febrero ya no lo vimos'],
-  ['microondas', 'En el negocio', 'Microondas', 'Quiere resultados en 30 segundos'],
-  ['menu-sin-precios', 'En el negocio', 'Menú sin precios', 'Te manda todo el catálogo menos lo que preguntaste'],
-  ['nutricionista-con-hamburguesa', 'En el negocio', 'Nutricionista con hamburguesa', 'Da los mejores consejos y no aplica ninguno'],
-  ['olla-a-presion', 'En el negocio', 'Olla a presión', 'Calladito todo el año hasta que explotó de clientes'],
-  ['colado-de-boda', 'Recién llegados', 'Colado de boda', 'Llegó hace poco y ya está bailando con la tía'],
-  ['fotocopiadora', 'Recién llegados', 'Fotocopiadora', 'Aplica la clase tal cual y le funciona'],
-  ['auto-nuevo', 'Recién llegados', 'Auto nuevo', 'Todavía huele a recién salido y ya lo quieren manejar todos'],
+  ['wifi-de-hotel', 'Ronda 1: en clase', 'Wifi de hotel', 'Aparece conectado, pero no responde'],
+  ['la-suegra', 'Ronda 1: en clase', 'La suegra', 'Llega sin avisar y opina de todo'],
+  ['diarrea', 'Ronda 1: en clase', 'Diarrea', 'Cuando empieza, no hay quien la pare'],
+  ['modo-incognito', 'Ronda 1: en clase', 'Modo incógnito', 'Entra, mira todo y no deja rastro'],
+  ['el-tio-borracho', 'Ronda 1: en clase', 'El tío borracho', 'Nadie le pidió un discurso y ya tiene el micrófono'],
+  ['la-cuenta-del-restaurante', 'Ronda 1: en clase', 'La cuenta del restaurante', 'Llega al final y todos se quedan callados'],
+  ['viagra', 'Ronda 2: en la comunidad', 'Viagra', 'Levanta hasta al más caído'],
+  ['examen-de-prostata', 'Ronda 2: en la comunidad', 'Examen de próstata', 'Incomoda, pero alguien tenía que decírtelo a tiempo'],
+  ['papel-higienico', 'Ronda 2: en la comunidad', 'Papel higiénico', 'Nadie lo valora hasta que falta'],
+  ['el-apendice', 'Ronda 2: en la comunidad', 'El apéndice', 'Lleva años adentro y nadie sabe qué hace'],
+  ['alarma-de-auto', 'Ronda 2: en la comunidad', 'Alarma de auto', 'Suena a las 3 de la mañana y nadie le hace caso'],
+  ['donante-de-organos', 'Ronda 2: en la comunidad', 'Donante de órganos', 'Da todo de sí y no cobra ni un peso'],
+  ['la-funeraria', 'Ronda 3: en el negocio', 'La funeraria', 'Tarde o temprano todos terminan siendo sus clientes'],
+  ['el-motel', 'Ronda 3: en el negocio', 'El motel', 'Cobra por hora y nadie sale quejándose'],
+  ['el-divorcio', 'Ronda 3: en el negocio', 'El divorcio', 'Sale caro, pero vale cada peso'],
+  ['tinder', 'Ronda 3: en el negocio', 'Tinder', 'Muchos mensajes y nadie llega a la cita'],
+  ['el-dealer', 'Ronda 3: en el negocio', 'El dealer', 'La primera te la regala y después ya no puedes dejar de pagarle'],
+  ['condon-de-billetera', 'Ronda 3: en el negocio', 'Condón de billetera', 'Lleva años guardado esperando su momento'],
+  ['el-ginecologo', 'Ronda 3: en el negocio', 'El ginecólogo', 'Trabaja donde los demás se divierten'],
+  ['kamasutra-de-soltero', 'Ronda 4: el año de cada uno', 'Kamasutra de soltero', 'Se sabe toda la teoría y le falta la práctica'],
+  ['tramite-publico', 'Ronda 4: el año de cada uno', 'Trámite público', 'Lleva meses casi listo y siempre le falta un papelito'],
+  ['eyaculacion-precoz', 'Ronda 4: el año de cada uno', 'Eyaculación precoz', 'Termina cuando los demás recién están empezando'],
+  ['embarazo-de-ocho-meses', 'Ronda 4: el año de cada uno', 'Embarazo de ocho meses', 'Creció tanto este año que ya no lo puede esconder'],
+  ['zombi', 'Ronda 4: el año de cada uno', 'Zombi', 'Lo dábamos por muerto y un día volvió'],
+  ['la-primera-vez', 'Ronda 4: el año de cada uno', 'La primera vez', 'Llegó con nervios y ya le agarró el gusto'],
+  ['el-cunado-nuevo', 'Ronda 4: el año de cada uno', 'El cuñado nuevo', 'Acaba de llegar y ya abre el refri sin pedir permiso'],
 ].map(([id, grupo, nombre, frase]) => ({ id, grupo, nombre, frase, activa: true }));
 
 // Si el panel ya guardó sus categorías, las que se agregan después entran al final de su grupo.
@@ -77,9 +73,9 @@ export function tablaQuiniela(papeletas, cats, res, miembros) {
 export const VIDENTE = 'Bola de cristal';
 export const fraseVidente = (bien, de) => `Adivinó ${bien} de ${de} sobres y nadie le revisó el teléfono`;
 
-// En las categorías de recién llegados solo se puede elegir a miembros nuevos (si hay alguno marcado).
-export const GRUPO_NUEVOS = 'Recién llegados';
-export const elegibles = (c, miembros) => { const n = miembros.filter((m) => m.nuevo); return c.grupo === GRUPO_NUEVOS && n.length > 1 ? n : miembros; };
+// En las categorías de gente nueva solo se puede elegir a miembros nuevos (si hay alguno marcado).
+const PARA_NUEVOS = new Set(['la-primera-vez', 'el-cunado-nuevo']);
+export const elegibles = (c, miembros) => { const n = miembros.filter((m) => m.nuevo); return PARA_NUEVOS.has(c.id) && n.length > 1 ? n : miembros; };
 
 // papeletas: { idMiembro: { idCategoria: idElegido } }  ->  { idCategoria: { idElegido: n } }
 export function contar(papeletas, categorias, miembros) {
@@ -137,6 +133,14 @@ export function resultados(conteo, final, categorias, miembros, nominaciones = {
     return { id: m.id, frase: fraseExtra(mejor, mejor && nombre[mejor.cat], veces[m.id] || 0) };
   });
   return { ganadores, desiertas, extras };
+}
+
+// Gala en vivo: se vota una ronda (un grupo de categorías) y se abren esos sobres antes de pasar a la siguiente.
+export const rondasDe = (cats) => [...new Set(cats.filter((c) => c.activa).map((c) => c.grupo))];
+// Quien ya ganó sale de la lista, mientras quede gente suficiente para repartir la ronda.
+export function disponibles(miembros, ganadores, cuantas) {
+  const ya = new Set(ganadores.map((g) => g.id)), libres = miembros.filter((m) => !ya.has(m.id));
+  return libres.length >= cuantas + 3 ? libres : miembros;
 }
 
 export function fraseExtra(m, cat, veces = 0) {

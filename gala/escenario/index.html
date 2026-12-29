@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escenario | MarketAwards 2026</title>
+<meta name="description" content="Pantalla de la gala en vivo.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap">
+<link rel="stylesheet" href="/gala/assets/estilos.css">
+<style>
+/* --u: 1% del ancho de un cuadro 16:9 que siempre entra en la pantalla */
+:root{--u:min(1vw,1.7778vh)}
+html,body{height:100%;overflow:hidden;scrollbar-gutter:auto}
+body{background:#050505;display:grid;place-items:center;cursor:default}
+#cuadro{position:relative;width:calc(var(--u)*100);height:calc(var(--u)*56.25);overflow:hidden;background:var(--bg);user-select:none}
+.escena{position:absolute;inset:0;display:grid;font-size:calc(var(--u)*1.7)}
+.escena h1{font-size:calc(var(--u)*7)}
+.escena .frase{font-size:calc(var(--u)*2.3);line-height:1.35;color:var(--ink2)}
+.escena .oro{color:var(--oro)}
+/* Piso con luz de escenario detrás de la estatuilla */
+.luz{background:radial-gradient(ellipse 46% 62% at 73% 60%,#4a3714 0%,#221a0c 45%,var(--bg) 78%)}
+.apertura{grid-template-columns:55% 45%;align-items:center;padding-left:calc(var(--u)*7)}
+.apertura .t{display:grid;gap:calc(var(--u)*2)}
+.apertura img,.categoria img{align-self:end;justify-self:center;height:calc(var(--u)*53);width:auto}
+.categoria{grid-template-columns:62% 38%;align-items:center;padding-left:calc(var(--u)*7)}
+.categoria .t{display:grid;gap:calc(var(--u)*2)}
+.categoria img{height:calc(var(--u)*46)}
+/* Nominados */
+.nominados{grid-template-rows:auto 1fr;padding:calc(var(--u)*5) calc(var(--u)*6) calc(var(--u)*4)}
+.nominados h2{font-size:calc(var(--u)*3.4)}
+.nominados ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;align-items:center;gap:calc(var(--u)*3)}
+.nominados li{flex:0 1 calc(var(--u)*19);display:grid;justify-items:center;gap:calc(var(--u)*1.8);text-align:center;font-family:var(--fd);font-size:calc(var(--u)*2.3);line-height:1.15;align-content:start;min-height:calc(var(--u)*25)}
+.nominados .cara{width:calc(var(--u)*17);font-size:calc(var(--u)*5);font-family:var(--fd);font-weight:400;box-shadow:0 0 0 calc(var(--u)*.25) var(--oro2)}
+/* Sobre */
+.sobre{place-items:center;background:radial-gradient(ellipse 60% 70% at 50% 55%,#3a2c12,var(--bg) 80%)}
+.sobre .t{position:absolute;top:calc(var(--u)*5);font-family:var(--fd);font-size:calc(var(--u)*3.4)}
+.carta{position:relative;width:calc(var(--u)*40);height:calc(var(--u)*26);margin-top:calc(var(--u)*7);perspective:calc(var(--u)*120)}
+.carta>*{position:absolute}
+.carta .fondo{inset:0;background:#b98d33;border-radius:calc(var(--u)*.6)}
+.carta .hoja{inset:calc(var(--u)*1.2) calc(var(--u)*2) auto;height:calc(var(--u)*24);background:#f6f0e4 center/cover;border-radius:calc(var(--u)*.3)}
+.carta .cuerpo{inset:0;background:#efe5d0;border-radius:calc(var(--u)*.6);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.carta .solapa{inset:0 0 auto;height:62%;transform-origin:top;background:#f8f0de;clip-path:polygon(0 0,100% 0,50% 100%);filter:brightness(1)}
+.carta .sello{left:50%;top:60%;width:calc(var(--u)*7);aspect-ratio:1;margin:calc(var(--u)*-3.5);border-radius:50%;background:radial-gradient(circle at 38% 32%,#ffe9a0,#d9a93e 45%,#8a5f17);display:grid;place-items:center;color:#5a3c0c;font-family:var(--fd);font-size:calc(var(--u)*3.6);box-shadow:0 calc(var(--u)*.3) calc(var(--u)*.8) #0005}
+/* Ganador */
+.ganador{place-items:center;align-content:center;gap:calc(var(--u)*1.4);background:radial-gradient(ellipse 70% 80% at 50% 50%,#4a3714,var(--bg) 85%)}
+.ganador p{font-family:var(--fd);font-size:calc(var(--u)*4);line-height:1.1;color:var(--oro)}
+.ganador canvas{height:calc(var(--u)*43);width:auto;border-radius:calc(var(--u)*.4);box-shadow:0 calc(var(--u)*1.5) calc(var(--u)*5) #000a}
+.destello{position:absolute;width:calc(var(--u)*26);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0,#fff8 12%,#fff0 60%);opacity:0;pointer-events:none}
+/* Extras */
+.extras{grid-template-columns:34% 1fr;align-items:center;padding-right:calc(var(--u)*5)}
+.extras img{align-self:end;justify-self:center;height:calc(var(--u)*46)}
+.extras .t{display:grid;gap:calc(var(--u)*1.6)}
+.extras h1{font-size:calc(var(--u)*5)}
+.extras ul{list-style:none;margin:0;padding:0;columns:2;column-gap:calc(var(--u)*3)}
+.extras li{break-inside:avoid;padding:calc(var(--u)*.7) 0;line-height:1.25;font-size:calc(var(--u)*1.35);color:var(--ink2)}
+.extras li b{display:block;color:var(--ink);font-family:var(--fd);font-weight:400;font-size:calc(var(--u)*1.8)}
+.extras.muchos li{padding:calc(var(--u)*.45) 0;font-size:calc(var(--u)*1.15)}.extras.muchos li b{font-size:calc(var(--u)*1.5)}
+/* Telón negro con flecos dorados */
+.telon{position:absolute;inset:0;z-index:3;pointer-events:none}
+.telon i{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(#0000 60%,#000a),repeating-linear-gradient(90deg,#101010 0,#2f2e2c 2.2%,#3b3936 3.4%,#1a1a19 5.6%,#0b0b0b 7.4%);border-bottom:calc(var(--u)*1.1) solid var(--oro2);transition:transform 2.2s cubic-bezier(.7,0,.2,1)}
+.telon i:first-child{left:0}.telon i:last-child{right:0;transform:scaleX(-1)}
+.telon.abierto i:first-child{transform:translateX(-101%)}.telon.abierto i:last-child{transform:translateX(101%) scaleX(-1)}
+/* Controles: se esconden solos */
+#mando{position:fixed;right:16px;bottom:16px;z-index:5;display:flex;align-items:center;gap:8px;padding:8px;border-radius:var(--r3);background:#000d;transition:opacity .3s}
+#mando.quieto:not(:focus-within){opacity:0}
+#mando span{padding:0 8px;font-size:var(--t5);font-variant-numeric:tabular-nums;white-space:nowrap}
+#msj{padding:32px;text-align:center;display:grid;gap:16px;justify-items:center;max-width:560px}
+@media(max-width:700px){#mando{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));justify-content:center;flex-wrap:wrap;border-radius:var(--r2)}#mando.quieto{opacity:1}}
+@media(prefers-reduced-motion:reduce){.telon i{transition:none}}
+</style>
+</head>
+<body>
+<div id="cuadro" hidden aria-live="polite"></div>
+<div id="msj"><h1>Preparando los sobres</h1></div>
+<div id="mando" hidden>
+  <button class="btn sec min" id="atras">Atrás</button><span id="cuenta"></span><button class="btn min" id="sigue">Siguiente</button>
+  <button class="btn sec min" id="son" aria-pressed="true">Sonido</button><button class="btn sec min" id="llena">Pantalla completa</button>
+</div>
+<script type="module">
+import { pedir, cara, el, DEMO } from '/gala/assets/api.mjs';
+import { certificado } from '/gala/assets/certificado.mjs';
+const $ = (i) => document.getElementById(i), cuadro = $('cuadro'), calmado = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const leer = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const poner = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const pausa = (ms) => new Promise((r) => setTimeout(r, calmado ? 0 : ms));
+const mover = (n, cuadros, op) => calmado ? null : n.animate(cuadros, { fill: 'both', easing: 'cubic-bezier(.22,1,.36,1)', ...op });
+let G, guion = [], pos = 0, vez = 0;
+
+/* Sonido hecho en el momento, sin archivos: redoble y acorde */
+let ctx, sonido = true, redoble;
+const audio = () => (ctx ||= new AudioContext());
+function ruido(t, dur, vol, corte, tipo = 'highpass') {
+  const a = audio(), n = a.sampleRate * dur, b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2;
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = b; f.type = tipo; f.frequency.value = corte; g.gain.value = vol; s.connect(f).connect(g).connect(redoble?.sal || a.destination); s.start(t);
+}
+function tambores(seg) {
+  callar(); if (!sonido) return; const a = audio(); a.resume();
+  const sal = a.createGain(); sal.connect(a.destination); redoble = { sal };
+  for (let t = 0; t < seg; t += 0.055) ruido(a.currentTime + t, .09, .05 + .16 * Math.min(1, t / 12), 900, 'bandpass');
+}
+function callar() { if (redoble) { redoble.sal.gain.setTargetAtTime(0, ctx.currentTime, .02); redoble = null; } }
+function acorde() {
+  callar(); if (!sonido) return; const a = audio(), t = a.currentTime; a.resume(); ruido(t, 1.8, .16, 5000);
+  [261.6, 329.6, 392, 523.3, 659.3].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(), l = a.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = f; l.type = 'lowpass'; l.frequency.value = 1800; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.045, t + .04 + i * .02); g.gain.exponentialRampToValueAtTime(.0001, t + 2.4); o.connect(l).connect(g).connect(a.destination); o.start(t); o.stop(t + 2.5); });
+}
+
+const gente = (id) => G.miembros.find((m) => m.id === id) || { id, nombre: 'Alguien que ya se fue' };
+const img = (f) => el('img', { src: `/gala/assets/${f}.webp`, alt: '' });
+const pose = (c) => ({ 'En el negocio': 'estatuilla-moneda', 'En el grupo': 'estatuilla-extra' }[c.grupo] || 'estatuilla');
+const telon = (abierto) => el('div', { class: 'telon' + (abierto ? ' abierto' : '') }, el('i'), el('i'));
+
+const ESC = {
+  cerrado: () => el('div', { class: 'escena' }, telon(false)),
+  apertura(d, e) {
+    const t = telon(false);
+    if (e) requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('abierto'))); else t.classList.add('abierto');
+    if (e) acorde();
+    return el('div', { class: 'escena apertura luz' }, el('div', { class: 't' }, el('h1', {}, G.evento.titulo), el('p', { class: 'frase' }, 'La comunidad The Marketographers tiene el placer gustoso y el gusto placeroso de recibirlos.')), img('estatuilla'), t);
+  },
+  categoria({ c }, e) {
+    const h = el('h1', {}, c.nombre), f = el('p', { class: 'frase' }, c.frase);
+    if (e) { mover(h, [{ transform: 'translateY(30%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 700 }); mover(f, [{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 700 }); }
+    return el('div', { class: 'escena categoria luz' }, el('div', { class: 't' }, h, f), img(pose(c)));
+  },
+  nominados({ c }, e) {
+    // En orden alfabético, para que el orden no delate quién iba ganando.
+    const li = (G.finalistas[c.id] || []).map(gente).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')).map((m) => el('li', {}, cara(m), m.nombre));
+    if (e) li.forEach((n, i) => mover(n, [{ transform: 'scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 500, delay: 300 + i * 650 }));
+    return el('div', { class: 'escena nominados' }, el('h2', {}, li.length === 1 ? 'La única nominación a ' : 'Nominados a ', el('span', { class: 'oro' }, c.nombre)), el('ul', {}, li));
+  },
+  sobre({ c }, e) {
+    if (e) tambores(45);
+    const n = el('div', { class: 'carta' }, el('div', { class: 'fondo' }), el('div', { class: 'hoja' }), el('div', { class: 'cuerpo' }), el('div', { class: 'solapa' }), el('div', { class: 'sello' }, 'M'));
+    if (e) mover(n, [{ transform: 'translateY(60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 700 });
+    return el('div', { class: 'escena sobre' }, el('p', { class: 't' }, c.nombre + ' es para'), n);
+  },
+  ganador({ c, g }, e) {
+    const m = gente(g.id), caja = el('div', { class: 'escena ganador' });
+    certificado({ nombre: m.nombre, categoria: c.nombre, frase: c.frase, firma: G.evento.firma }).then((cv) => {
+      cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', `${c.nombre} es para ${m.nombre}`); const quien = el('p', {}, m.nombre); caja.prepend(cv, quien); if (e) mover(quien, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 700 });
+      if (!e) return; acorde();
+      mover(cv, [{ transform: 'translateY(10%) scale(.8)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 800 });
+      [[4, 8], [70, 4], [38, 62]].forEach(([x, y], i) => { const d = el('i', { class: 'destello', style: `left:${x}%;top:${y}%` }); caja.append(d); mover(d, [{ opacity: 0 }, { opacity: .8, offset: .2 }, { opacity: 0 }], { duration: 420, delay: 500 + i * 520 }); });
+    });
+    return caja;
+  },
+  desierta: ({ c }) => el('div', { class: 'escena categoria luz' }, el('div', { class: 't' }, el('h1', {}, c.nombre), el('p', { class: 'frase' }, 'Nadie votó en esta, así que el premio se queda en la vitrina.')), img(pose(c))),
+  extras({ lista, parte, partes }, e) {
+    const li = lista.map((x) => el('li', {}, el('b', {}, gente(x.id).nombre), x.frase));
+    if (e) li.forEach((n, i) => mover(n, [{ opacity: 0, transform: 'translateY(20%)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 200 + i * 120 }));
+    return el('div', { class: 'escena extras' + (lista.length > 8 ? ' muchos' : '') }, img('estatuilla-extra'), el('div', { class: 't' }, el('h1', { class: 'oro' }, 'Extra de película' + (partes > 1 ? ` ${parte}/${partes}` : '')), el('p', { class: 'frase' }, 'Nadie se acuerda de su nombre, pero sin esa persona la escena se veía vacía.'), el('ul', {}, li)));
+  },
+  cierre(d, e) { if (e) acorde(); return el('div', { class: 'escena apertura luz' }, el('div', { class: 't' }, el('h1', {}, 'Se acabó, a cobrar mejor el 2027'), el('p', { class: 'frase' }, 'Los certificados se descargan en marketographers.com/gala con el mismo código que usaron para votar.')), img('estatuilla')); },
+};
+
+function armar() {
+  const r = G.resultados, porCat = Object.fromEntries(r.ganadores.map((g) => [g.cat, g]));
+  guion = [['cerrado'], ['apertura']];
+  for (const c of G.categorias.filter((c) => c.activa && (G.finalistas[c.id] || []).length)) {
+    const g = porCat[c.id]; guion.push(['categoria', { c }], ['nominados', { c }]);
+    if (g) guion.push(['sobre', { c }], ['ganador', { c, g }]); else guion.push(['desierta', { c }]);
+  }
+  const partes = Math.ceil(r.extras.length / 12);
+  for (let i = 0; i < partes; i++) guion.push(['extras', { lista: r.extras.slice(i * 12, i * 12 + 12), parte: i + 1, partes }]);
+  guion.push(['cierre']);
+}
+
+async function ir(n, entrada = true) {
+  n = Math.max(0, Math.min(guion.length - 1, n)); const v = ++vez, [antes] = guion[pos] || [];
+  if (antes === 'sobre' && n === pos + 1 && entrada && !calmado) {
+    // Se rompe el sello, se levanta la solapa y sube la hoja antes de mostrar el certificado.
+    const q = (s) => cuadro.querySelector('.carta ' + s);
+    if (q('.sello')) {
+      pos = n; poner(CLAVE_POS, n); contar();
+      mover(cuadro.querySelector('.sobre .t'), [{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
+      mover(q('.sello'), [{ transform: 'none', opacity: 1 }, { transform: 'scale(1.5)', opacity: 0 }], { duration: 260 });
+      await pausa(200); if (v !== vez) return;
+      mover(q('.solapa'), [{ transform: 'none' }, { transform: 'rotateX(180deg)', filter: 'brightness(.75)' }], { duration: 420, easing: 'ease-in-out' });
+      await pausa(400); if (v !== vez) return;
+      // La solapa abierta queda detrás de la hoja, y el frente del sobre delante.
+      q('.solapa').style.zIndex = 0; q('.hoja').style.zIndex = 1; for (const x of [".cuerpo"]) q(x).style.zIndex = 2;
+      mover(q('.hoja'), [{ transform: 'none' }, { transform: 'translateY(-48%)' }], { duration: 480 });
+      await pausa(420); if (v !== vez) return;
+    }
+  } else callar();
+  pos = n; poner(CLAVE_POS, n); const [t, d] = guion[n];
+  cuadro.replaceChildren(ESC[t](d || {}, entrada)); contar();
+}
+const contar = () => { $('cuenta').textContent = `${pos + 1} de ${guion.length}`; $('atras').disabled = !pos; $('sigue').disabled = pos === guion.length - 1; };
+let CLAVE_POS = 'gala-escena';
+
+let reloj; const despertar = () => { $('mando').classList.remove('quieto'); document.body.style.cursor = ''; clearTimeout(reloj); reloj = setTimeout(() => { $('mando').classList.add('quieto'); document.body.style.cursor = 'none'; }, 2500); };
+addEventListener('pointermove', despertar);
+const sigue = () => ir(pos + 1), atras = () => ir(pos - 1, false);
+const llenar = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.());
+const alternar = () => { sonido = !sonido; if (!sonido) callar(); $('son').setAttribute('aria-pressed', sonido); $('son').textContent = sonido ? 'Sonido' : 'Sin sonido'; };
+$('sigue').onclick = () => { sigue(); $('sigue').blur(); }; $('atras').onclick = () => { atras(); $('atras').blur(); }; $('llena').onclick = () => { llenar(); $('llena').blur(); }; $('son').onclick = () => { alternar(); $('son').blur(); };
+cuadro.onclick = sigue;
+addEventListener('keydown', (e) => {
+  if (!guion.length || cuadro.hidden || e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.target.closest?.('button,a')) return;
+  if ([' ', 'ArrowRight', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); sigue(); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); atras(); }
+  else if (e.key === 'f') llenar(); else if (e.key === 'm') alternar(); else if (e.key === 'Home') ir(0);
+});
+
+const parar = (t, p) => $('msj').replaceChildren(el('h1', {}, t), el('p', { class: 'suave' }, p), el('a', { class: 'btn', href: '/gala/panel/' + (DEMO ? '?demo' : '') }, 'Ir al panel'));
+(async () => {
+  try { G = await pedir({ op: 'escenario' }, leer('gala-clave') || ''); }
+  catch (e) { return parar(e.codigo === 'clave' ? 'Falta la clave' : 'No hay conexión', e.codigo === 'clave' ? 'Abre primero el panel con tu link y después vuelve aquí.' : 'Revisa tu internet y recarga la página.'); }
+  if (!G.resultados) return parar('Todavía no hay ganadores', 'Cierra la votación desde el panel y los sobres se arman solos.');
+  if (DEMO) CLAVE_POS = 'gala-escena-demo';
+  document.title = 'Escenario | ' + G.evento.titulo; armar(); $('msj').hidden = true; cuadro.hidden = false; $('mando').hidden = false; despertar();
+  certificado({ nombre: 'x', categoria: 'x', frase: 'x' });
+  G.miembros.forEach((m) => { if (m.foto) { const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = m.foto; } });
+  const e = new URLSearchParams(location.search).get('escena'); if (e != null) return ir(+e, false);
+  const antes = +(leer(CLAVE_POS) || 0);
+  if (antes < 1 || antes >= guion.length) return ir(0, false);
+  // Si se recargó en plena gala se puede seguir; si era un ensayo, se empieza con el telón cerrado.
+  cuadro.hidden = $('mando').hidden = true; $('msj').hidden = false;
+  const listo = (n) => { $('msj').hidden = true; cuadro.hidden = $('mando').hidden = false; ir(n, false); };
+  $('msj').replaceChildren(el('h1', {}, 'Ya habías abierto el escenario'), el('p', { class: 'suave' }, `Te quedaste en la pantalla ${antes + 1} de ${guion.length}.`), el('button', { class: 'btn', onclick: () => listo(0) }, 'Empezar desde el telón'), el('button', { class: 'btn sec', onclick: () => listo(antes) }, 'Seguir donde me quedé'));
+})();
+</script>
+</body>
+</html>

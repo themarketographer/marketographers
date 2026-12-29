@@ -1,0 +1,35 @@
+/* MarketAwards. Identidad marketographers.com: Working + Poppins, negro, blanco y dorado. */
+@font-face{font-family:"Working";src:url("/assets/fonts/Working-400.woff2") format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  color-scheme:dark;
+  --bg:#0c0c0c;--sup:#161616;--sup2:#212121;--ink:#f8f8f8;--ink2:#b9b9b9;--oro:#fddc5b;--oro2:#c99a35;--sobre:#181818;
+  --linea:rgba(255,255,255,.14);--linea2:rgba(255,255,255,.42);--mal:#ff8f8f;
+  --t1:clamp(30px,8vw,40px);--t2:24px;--t3:18px;--t4:16px;--t5:14px;
+  --r1:8px;--r2:14px;--r3:999px;
+  --fd:"Working","Poppins",system-ui,sans-serif;--fb:"Poppins",system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t4)/1.5 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:var(--t1)}h2{font-size:var(--t2)}h3{font-size:var(--t3);line-height:1.25}
+p{margin:0;text-wrap:pretty}
+a{color:var(--oro)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.suave{color:var(--ink2)}.chico{font-size:var(--t5)}.mal{color:var(--mal)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border:0;border-radius:var(--r3);background:var(--oro);color:var(--sobre);font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .15s,transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--linea2)}
+.btn.min{min-height:44px;padding:8px 16px;font-size:var(--t5)}
+.btn[disabled]{opacity:.45;cursor:default}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:#ffe680}.btn.sec:hover{background:var(--sup2)}}
+
+.cara{display:grid;place-items:center;flex:none;width:40px;aspect-ratio:1;border-radius:50%;background:var(--sup2);color:var(--oro);font-size:var(--t5);font-weight:600;overflow:hidden}
+.cara img{width:100%;height:100%;object-fit:cover;background:#767676}
+input[type=text],input[type=search],textarea{width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--linea2);border-radius:var(--r1);background:var(--bg);font-size:16px}
+label.campo{display:grid;gap:8px;font-size:var(--t5);color:var(--ink2)}
+label.campo input,label.campo textarea{color:var(--ink)}

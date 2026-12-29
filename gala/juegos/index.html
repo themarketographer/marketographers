@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juegos de fin de año | The Marketographers</title>
+<meta name="description" content="Pantalla de los juegos de la última clase.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap">
+<link rel="stylesheet" href="/gala/assets/estilos.css">
+<style>
+:root{--u:min(1vw,1.7778vh)}
+html,body{height:100%;overflow:hidden;scrollbar-gutter:auto}
+body{background:#050505;display:grid;place-items:center;cursor:default}
+#cuadro{position:relative;width:calc(var(--u)*100);height:calc(var(--u)*56.25);overflow:hidden;background:var(--bg)}
+.escena{position:absolute;inset:0;display:grid;padding:calc(var(--u)*4) calc(var(--u)*6) calc(var(--u)*6);font-size:calc(var(--u)*1.7);line-height:1.35}
+.escena h1{font-size:calc(var(--u)*5.4);line-height:1.08;text-wrap:balance}
+.escena h2{font-size:calc(var(--u)*3);line-height:1.1}
+.sub{color:var(--ink2);font-size:calc(var(--u)*2)}.num{font-family:var(--fd);font-size:calc(var(--u)*2.6);color:var(--oro)}
+.centro{place-content:center;justify-items:center;text-align:center;gap:calc(var(--u)*2.4)}
+.luz{background:radial-gradient(ellipse 60% 75% at 50% 60%,#4a3714 0%,#221a0c 48%,var(--bg) 82%)}
+/* Menú */
+.menu{grid-template-columns:1fr 23%;gap:calc(var(--u)*5);align-items:center}
+.menu h1{font-size:calc(var(--u)*4);margin-bottom:calc(var(--u)*1.2)}
+.menu .fila{display:grid;grid-template-columns:1fr auto;gap:0 calc(var(--u)*2);width:100%;padding:calc(var(--u)*.85) 0;border:0;border-top:1px solid var(--linea);background:none;color:var(--ink2);font:400 calc(var(--u)*1.35)/1.35 var(--fb);text-align:left;cursor:pointer}
+.menu .fila b{font:400 calc(var(--u)*2.5)/1.2 var(--fd);color:var(--ink)}.menu .fila i{font-style:normal;color:var(--oro);align-self:center}.menu .fila span{grid-column:1/-1}
+@media(hover:hover){.menu .fila:hover b{color:var(--oro)}}
+.lado{display:grid;gap:calc(var(--u)*1.2);text-align:center}.lado canvas{width:100%;height:auto;image-rendering:pixelated;border-radius:calc(var(--u)*.6)}
+.cod{font-family:var(--fd);font-size:calc(var(--u)*1.9);line-height:1.25}.cod b{font-weight:400;color:var(--oro);letter-spacing:.1em}
+/* Personas */
+.gente{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*1.6) calc(var(--u)*1.4)}
+.gente div{width:calc(var(--u)*9);display:grid;justify-items:center;gap:calc(var(--u)*.6);font-size:calc(var(--u)*1.2);line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.gente .cara{width:calc(var(--u)*6);font-size:calc(var(--u)*2)}
+.gente.grande div{width:calc(var(--u)*17);gap:calc(var(--u)*1.3);font:400 calc(var(--u)*2.1)/1.15 var(--fd)}.gente.grande .cara{width:calc(var(--u)*12);font-size:calc(var(--u)*3.6);box-shadow:0 0 0 calc(var(--u)*.2) var(--oro2)}
+.muchos .cara{width:calc(var(--u)*4.4);font-size:calc(var(--u)*1.5)}.muchos{gap:calc(var(--u)*.9)}.muchos div{width:calc(var(--u)*8);font-size:calc(var(--u)*1.05)}
+/* Yo nunca */
+.resto{grid-template-rows:auto 1fr;gap:calc(var(--u)*2)}.resto h1{font-size:calc(var(--u)*3.6)}
+.lados{display:grid;grid-template-columns:1fr 24%;gap:calc(var(--u)*4);align-items:center}
+.lados>div{display:grid;gap:calc(var(--u)*1.8);justify-items:center;text-align:center}
+.cifra{font-family:var(--fd);font-size:calc(var(--u)*8);line-height:1;color:var(--oro)}.cifra.gris{color:var(--ink2)}
+/* Listas */
+.tabla{width:100%;list-style:none;margin:0;padding:0}
+.tabla li{display:flex;align-items:center;gap:calc(var(--u)*1.6);padding:calc(var(--u)*.8) 0;border-top:1px solid var(--linea);font:400 calc(var(--u)*2.2)/1.2 var(--fd)}
+.tabla li:first-child{border-top:0}.tabla li b{margin-left:auto;font-weight:400;color:var(--oro);white-space:nowrap}.tabla li small{display:block;font:400 calc(var(--u)*1.2)/1.3 var(--fb);color:var(--ink2)}
+.tabla .cara{width:calc(var(--u)*4);font-size:calc(var(--u)*1.4);flex:none}
+.dos{grid-template-columns:1fr 1fr;gap:calc(var(--u)*5);align-content:center}.dos>h1{grid-column:1/-1}.dos h2{color:var(--oro);margin-bottom:calc(var(--u)*1)}
+/* Cementerio */
+.campo2{grid-template-rows:auto 1fr;gap:calc(var(--u)*3);background:linear-gradient(#0c0c0c 0,#1b1a22 62%,#241c12 62%,#120e09 100%)}
+.lapidas{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*2.4) calc(var(--u)*2.4);align-content:center}.lapidas.pocas{grid-template-columns:repeat(auto-fit,calc(var(--u)*24));justify-content:center}
+.lap{display:grid;align-content:center;justify-items:center;gap:calc(var(--u)*.6);min-height:calc(var(--u)*17);padding:calc(var(--u)*2.6) calc(var(--u)*1.4) calc(var(--u)*1.2);border-radius:calc(var(--u)*10) calc(var(--u)*10) calc(var(--u)*.4) calc(var(--u)*.4);background:linear-gradient(100deg,#8b8882,#66635e);color:#141414;text-align:center;font:400 calc(var(--u)*1.95)/1.14 var(--fd);overflow-wrap:anywhere}
+.lap small{font:600 calc(var(--u)*1.05)/1 var(--fb)}
+.entierro{overflow:hidden;background:linear-gradient(#0c0c0c,#1b1a22)}.entierro .t{position:relative;z-index:2;text-align:center;display:grid;gap:calc(var(--u)*.8);align-content:start}
+.entierro .lap{position:absolute;left:50%;bottom:calc(var(--u)*9);width:calc(var(--u)*24);height:calc(var(--u)*30);margin-left:calc(var(--u)*-12);font-size:calc(var(--u)*8);transition:transform 1s cubic-bezier(.22,1,.36,1)}.entierro .lap small{font-size:calc(var(--u)*1.7)}
+.tierra{position:absolute;inset:auto 0 0;height:calc(var(--u)*11);background:linear-gradient(#4b3720,#1c140b);z-index:1}
+.reto{font-family:var(--fd);font-size:calc(var(--u)*3.2);line-height:1.2;color:var(--oro);max-width:calc(var(--u)*74)}
+.girando{font-family:var(--fd);font-size:calc(var(--u)*8);line-height:1.1}
+.promesa{font-size:calc(var(--u)*5);line-height:1.12;max-width:calc(var(--u)*82);overflow-wrap:anywhere}
+#mando{position:fixed;right:16px;bottom:16px;z-index:5;display:flex;align-items:center;gap:8px;padding:8px;border-radius:var(--r3);background:#000d;transition:opacity .3s}
+#mando.quieto:not(:focus-within){opacity:0}#mando span{padding:0 8px;font-size:var(--t5);white-space:nowrap}
+#msj{padding:32px;text-align:center;display:grid;gap:16px;justify-items:center;max-width:560px}
+@media(max-width:700px){#mando{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));justify-content:center;flex-wrap:wrap;border-radius:var(--r2)}#mando.quieto{opacity:1}}
+@media(prefers-reduced-motion:reduce){.entierro .lap{transition:none}}
+</style>
+</head>
+<body>
+<div id="cuadro" hidden></div>
+<div id="msj"><h1>Preparando los juegos</h1></div>
+<div id="mando" hidden>
+  <button class="btn sec min" id="menu">Menú</button><button class="btn sec min" id="fin">Terminar</button><span id="cuenta" role="status"></span><button class="btn min" id="sigue">Siguiente</button><button class="btn sec min" id="llena">Pantalla completa</button>
+</div>
+<script type="module">
+import { cara, el, DEMO } from '/gala/assets/api.mjs';
+import { BINGO, JUEGOS, NUNCA, RETOS, carton, linea } from '/gala/assets/juegos-datos.mjs';
+import { pedirF } from '/gala/assets/juegos-cel.mjs';
+import { demoF } from '/gala/assets/juegos-demo.mjs';
+import qrcode from '/gala/assets/qr.mjs';
+const $ = (i) => document.getElementById(i), cuadro = $('cuadro');
+const leerL = (k) => { try { return localStorage.getItem(k); } catch { return null; } }, ponerL = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const calmado = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const F = DEMO ? demoF : (b) => pedirF(b, leerL('gala-clave') || '');
+const mezcla = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let D, ocupado = false, reloj, ultima = '', girado = [];
+const gente = (id) => D.miembros.find((m) => m.id === id) || { id, nombre: 'Alguien que ya se fue' };
+const corto = (id) => { const m = gente(id); return { id: m.id, nombre: m.nombre, foto: m.foto }; };
+const persona = (id) => el('div', {}, cara(gente(id)), gente(id).nombre);
+const grupo = (ids, clase = '') => el('div', { class: `gente ${clase} ${ids.length > 18 ? 'muchos' : ''}` }, ids.map(persona));
+const esc = (clase, ...h) => el('div', { class: 'escena ' + clase }, h);
+const pl = (n, u, v) => `${n} ${n === 1 ? u : v}`;
+
+// Puntaje que se junta entre preguntas; sobrevive a una recarga
+const puntos = () => { try { return JSON.parse(leerL('jp' + D.juego.run)) || {}; } catch { return {}; } };
+const anotar = (ids) => { const p = puntos(); if (Object.keys(p).includes('p' + D.juego.paso)) return; p['p' + D.juego.paso] = ids; ponerL('jp' + D.juego.run, JSON.stringify(p)); };
+const ranking = () => { const c = {}; for (const l of Object.values(puntos())) for (const i of l) c[i] = (c[i] || 0) + 1; return Object.entries(c).sort((a, b) => b[1] - a[1]); };
+const lista = (r, u, v) => el('ol', { class: 'tabla' }, r.slice(0, 5).map(([id, n]) => el('li', {}, cara(gente(id)), gente(id).nombre, el('b', {}, pl(n, u, v)))));
+
+const poner = (x) => F({ op: 'poner', tipo: D.juego.tipo, paso: D.juego.paso, priv: D.juego.priv, ...x });
+const votos = () => Object.entries(D.votos).filter(([, v]) => v != null), quien = (x) => votos().filter(([, v]) => v === x).map(([i]) => i);
+const escribiendo = (h, t, verbo) => ({ e: () => esc('centro luz', el('h1', {}, h), el('p', { class: 'sub' }, t), el('p', { class: 'num', 'data-n': '' })), n: () => (D.textos.length ? `${pl(D.textos.length, 'persona', 'personas')} ya ${D.textos.length === 1 ? verbo[0] : verbo[1]}` : 'Escriban en el celular') });
+const textoDe = (id) => D.textos.find((t) => t.id === id)?.t || '';
+
+/* Cada juego: ver() dibuja la pantalla y sigue() dice qué viene después */
+const J = {
+  nunca: {
+    ini: { paso: 0, estado: 'votar', pub: {} },
+    ver(j) {
+      if (j.pub.fin) { const r = ranking(); return { e: () => esc('dos', el('h1', {}, 'Los que ya no tienen salvación'), el('div', {}, r.length ? lista(r, 'pecado', 'pecados') : el('p', { class: 'sub' }, 'Nadie confesó nada, así que mienten todos.')), el('p', { class: 'sub', style: 'align-self:center' }, 'El primero de la lista elige una historia y la cuenta completa.')) }; }
+      const f = NUNCA[j.paso];
+      if (j.estado === 'votar') return { e: () => esc('centro luz', el('p', { class: 'sub' }, `Yo nunca nunca, ${j.paso + 1} de ${NUNCA.length}`), el('h1', {}, f), el('p', { class: 'num', 'data-n': '' })), n: () => `Contestaron ${votos().length} de ${D.dentro.length}` };
+      const si = quien('si'), no = quien('no'); anotar(si);
+      return { e: () => esc('resto', el('h1', {}, f), el('div', { class: 'lados' }, el('div', {}, el('p', { class: 'cifra' }, String(si.length)), el('h2', {}, si.length === 1 ? 'dijo que sí' : 'dijeron que sí'), grupo(si)), el('div', {}, el('p', { class: 'cifra gris' }, String(no.length)), el('p', { class: 'sub' }, no.length === 1 ? 'dice que nunca' : 'dicen que nunca')))) };
+    },
+    boton: (j) => (j.pub.fin ? '' : j.estado === 'votar' ? 'Ver quiénes' : j.paso < NUNCA.length - 1 ? 'Siguiente frase' : 'Ver el final'),
+    sigue: (j) => (j.estado === 'votar' ? { estado: 'ver' } : j.paso < NUNCA.length - 1 ? { paso: j.paso + 1, estado: 'votar' } : J.nunca.fin(j)),
+    fin: (j) => ({ paso: j.paso, estado: 'ver', pub: { fin: 1 } }),
+  },
+  confesion: {
+    ini: { paso: 0, estado: 'escribir' },
+    ver(j) {
+      if (j.pub.fin) { const r = ranking(); return { e: () => esc('dos', el('h1', {}, 'Los que mejor conocen a los demás'), el('div', {}, r.length ? lista(r, 'acierto', 'aciertos') : el('p', { class: 'sub' }, 'Nadie adivinó nada. Se conocen poquito.')), el('p', { class: 'sub', style: 'align-self:center' }, 'Se acabó el confesionario. Quedan todos perdonados.')) }; }
+      if (j.estado === 'escribir') return escribiendo('El confesionario', 'Cuenten algo vergonzoso que les pasó con un cliente este año. Sale sin nombre y entre todos adivinan de quién es.', ['confesó', 'confesaron']);
+      const t = el('h1', { style: `font-size:calc(var(--u)*${j.pub.texto.length > 120 ? 3.4 : 4.4})` }, `"${j.pub.texto}"`);
+      if (j.estado === 'votar') return { e: () => esc('centro luz', el('p', { class: 'sub' }, `Confesión ${j.paso} de ${j.priv.orden.length}. ¿De quién es?`), t, grupo(j.pub.ops.map((o) => o.id), 'grande'), el('p', { class: 'num', 'data-n': '' })), n: () => `Votaron ${votos().length} de ${D.dentro.filter((i) => i !== j.priv.autor).length}` };
+      const ok = quien(j.pub.autor.id); anotar(ok);
+      return { e: () => esc('centro luz', el('p', { class: 'sub' }, `"${j.pub.texto}"`), grupo([j.pub.autor.id], 'grande'), el('p', { class: 'num' }, ok.length ? `${pl(ok.length, 'persona adivinó', 'personas adivinaron')}` : 'No adivinó nadie'), ok.length ? el('p', { class: 'sub' }, ok.map((i) => gente(i).nombre).join(', ')) : '') };
+    },
+    boton: (j) => (j.pub.fin ? '' : j.estado === 'escribir' ? (D.textos.length ? 'Empezar a adivinar' : '') : j.estado === 'votar' ? 'Revelar' : j.paso < j.priv.orden.length ? 'Siguiente confesión' : 'Ver el final'),
+    sigue(j) {
+      if (j.estado === 'votar') return { estado: 'ver', pub: { texto: j.pub.texto, ops: j.pub.ops, autor: corto(j.priv.autor) } };
+      const orden = j.priv.orden || mezcla(D.textos.map((t) => t.id)), k = j.paso; if (k >= orden.length) return J.confesion.fin(j);
+      const autor = orden[k], otros = mezcla([...new Set([...D.dentro, ...orden])].filter((i) => i !== autor)).slice(0, 3);
+      return { paso: k + 1, estado: 'votar', pub: { texto: textoDe(autor), ops: mezcla([autor, ...otros]).map(corto) }, priv: { orden, autor } };
+    },
+    fin: (j) => ({ paso: j.paso, estado: 'ver', pub: { fin: 1 }, priv: { ...j.priv, autor: null } }),
+  },
+  funeral: {
+    ini: { paso: 0, estado: 'escribir' },
+    ver(j) {
+      if (j.estado === 'escribir') return escribiendo('El funeral del 2026', 'Escriban qué quieren enterrar de este año: una costumbre, un precio, un cliente. Sale sin nombre.', ['trajo su muerto', 'trajeron su muerto']);
+      if (j.pub.fin) return { e: () => esc('centro luz', el('h1', { style: 'font-size:calc(var(--u)*8)' }, 'Que en paz descuenten'), el('p', { class: 'sub' }, `${pl(j.priv.orden.length, 'difunto', 'difuntos')} bajo tierra. Prohibido desenterrar en enero.`)) };
+      if (j.estado === 'votar') return { e: () => esc('entierro', el('div', { class: 't' }, el('h1', {}, 'Échenle tierra'), el('p', { class: 'num', 'data-n': '' })), el('div', { class: 'lap', id: 'gran' }, '2026', el('small', {}, 'Enero a diciembre')), el('div', { class: 'tierra' })), n: () => { const a = votos().length, b = Math.max(1, D.dentro.length); const g = $('gran'); if (g) g.style.transform = `translateY(${Math.min(1, a / b) * 100}%)`; return a >= b ? 'Ya está bien enterrado' : `${a} de ${b} con la pala`; } };
+      const pag = j.priv.orden.slice((j.paso - 1) * 8, j.paso * 8);
+      return { e: () => esc('campo2', el('h1', { style: 'font-size:calc(var(--u)*3.6)' }, 'Hoy despedimos a'), el('div', { class: 'lapidas' + (pag.length < 4 ? ' pocas' : '') }, pag.map((id) => el('div', { class: 'lap' }, el('small', {}, 'Aquí yace'), textoDe(id))))) };
+    },
+    boton: (j) => (j.pub.fin ? '' : j.estado === 'escribir' ? (D.textos.length ? 'Empezar el entierro' : '') : j.estado === 'votar' ? 'Cerrar el cementerio' : j.paso * 8 < j.priv.orden.length ? 'Más difuntos' : 'Echar tierra'),
+    sigue(j) {
+      const orden = j.priv.orden || mezcla(D.textos.map((t) => t.id)), k = j.paso;
+      if (j.estado === 'votar') return J.funeral.fin(j);
+      return k * 8 < orden.length ? { paso: k + 1, estado: 'ver', pub: {}, priv: { orden } } : { paso: k + 1, estado: 'votar', pub: {}, priv: { orden } };
+    },
+    fin: (j) => ({ paso: j.paso + 1, estado: 'ver', pub: { fin: 1 }, priv: { orden: j.priv.orden || D.textos.map((t) => t.id) } }),
+  },
+  bingo: {
+    ini: { paso: 0, estado: 'votar' },
+    ver(j) {
+      const ganan = votos().filter(([, v]) => v.b).sort((a, b) => a[1].b - b[1].b), c = {}; votos().forEach(([, v]) => v.m?.forEach((k) => (c[k] = (c[k] || 0) + 1)));
+      const top = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const cuerpo = () => esc('dos', el('h1', {}, j.estado === 'votar' ? 'Bingo del fotógrafo' : 'Esto fue el 2026'),
+        el('div', {}, el('h2', {}, 'Cantaron bingo'), ganan.length ? el('ol', { class: 'tabla' }, ganan.slice(0, 5).map(([id, v]) => { const l = linea(carton(id), v.m); return el('li', {}, cara(gente(id)), el('span', {}, gente(id).nombre, l ? el('small', {}, l.map((i) => BINGO[carton(id)[i]]).join(', ')) : '')); })) : el('p', { class: 'sub' }, 'Todavía nadie. Marquen en el celular lo que les pasó este año.')),
+        el('div', {}, el('h2', {}, 'Lo que más nos pasó'), top.length ? el('ol', { class: 'tabla' }, top.map(([k, n]) => el('li', {}, BINGO[k], el('b', {}, String(n))))) : el('p', { class: 'sub' }, 'Aquí sale el resumen del grupo.')));
+      return { e: cuerpo, vivo: j.estado === 'votar' };
+    },
+    boton: (j) => (j.estado === 'votar' ? 'Cerrar el bingo' : ''), sigue: () => ({ estado: 'ver' }), fin: () => ({ estado: 'ver' }),
+  },
+  propositos: {
+    ini: { paso: 0, estado: 'escribir' },
+    ver(j) {
+      if (j.estado === 'escribir') return escribiendo('La cápsula del 2027', 'Prometan una sola cosa para el próximo año. Sale con nombre y se guarda hasta diciembre.', ['prometió', 'prometieron']);
+      if (j.pub.fin) return { e: () => esc('centro luz', el('h1', {}, 'La cápsula quedó cerrada'), el('p', { class: 'sub' }, `${pl(j.priv.orden.length, 'promesa guardada', 'promesas guardadas')}. Se abren en la última clase del 2027.`), el('button', { class: 'btn sec', onclick: async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(D.textos.map((t) => `${gente(t.id).nombre}: ${t.t}`).join('\n')); b.textContent = 'Copiadas'; } catch { b.textContent = 'No se pudo copiar'; } } }, 'Copiar todas las promesas')) };
+      const id = j.priv.orden[j.paso - 1];
+      return { e: () => esc('centro luz', grupo([id], 'grande'), el('h1', { class: 'promesa' }, textoDe(id)), el('p', { class: 'sub' }, `Promesa ${j.paso} de ${j.priv.orden.length}`)) };
+    },
+    boton: (j) => (j.pub.fin ? '' : j.estado === 'escribir' ? (D.textos.length ? 'Leer las promesas' : '') : j.paso < j.priv.orden.length ? 'Siguiente promesa' : 'Cerrar la cápsula'),
+    sigue(j) { const orden = j.priv.orden || mezcla(D.textos.map((t) => t.id)); return j.paso < orden.length ? { paso: j.paso + 1, estado: 'ver', pub: { testigos: Math.max(D.dentro.length, orden.length) - 1 }, priv: { orden } } : J.propositos.fin(j); },
+    fin: (j) => ({ paso: j.paso + 1, estado: 'ver', pub: { fin: 1, testigos: Math.max(D.dentro.length, 1) - 1 }, priv: { orden: j.priv.orden || D.textos.map((t) => t.id) } }),
+  },
+  ruleta: {
+    ini: { paso: 0, estado: 'ver' },
+    ver: (j) => ({ e: () => (j.pub.id ? esc('centro luz', grupo([j.pub.id], 'grande'), el('p', { class: 'reto' }, j.pub.reto)) : esc('centro luz', el('h1', { style: 'font-size:calc(var(--u)*8)' }, 'La ruleta'), el('p', { class: 'sub' }, 'Elige a una persona y le pone un reto de 30 segundos.'))) }),
+    boton: () => 'Girar',
+    async sigue(j) {
+      let n = D.dentro.length ? D.dentro : D.miembros.map((m) => m.id), libres = n.filter((i) => !girado.includes(i)); if (!libres.length) { girado = []; libres = n; } if (!libres.length) return null;
+      const id = mezcla(libres)[0], usados = j.priv.retos || [], r = mezcla(RETOS.map((_, i) => i).filter((i) => !usados.includes(i)))[0] ?? Math.floor(Math.random() * RETOS.length); girado.push(id);
+      if (!calmado) { const t = el('p', { class: 'girando' }); cuadro.replaceChildren(esc('centro luz', t)); for (let i = 0, ms = 50; ms < 380; i++, ms *= 1.12) { t.textContent = gente(n[Math.floor(Math.random() * n.length)]).nombre; await new Promise((s) => setTimeout(s, ms)); } }
+      return { paso: j.paso + 1, estado: 'ver', pub: { ...corto(id), reto: RETOS[r] }, priv: { retos: usados.length >= RETOS.length - 1 ? [] : [...usados, r] } };
+    },
+    fin: () => null,
+  },
+};
+
+function qr() {
+  const q = qrcode(0, 'M'); q.addData(`https://marketographers.com/gala/?s=${D.sala}`); q.make();
+  const n = q.getModuleCount(), t = 10, c = el('canvas', { role: 'img', 'aria-label': 'Código QR para entrar' }); c.width = c.height = (n + 6) * t; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#0c0c0c';
+  for (let i = 0; i < n; i++) for (let k = 0; k < n; k++) if (q.isDark(i, k)) x.fillRect((k + 3) * t, (i + 3) * t, t, t); return c;
+}
+const escMenu = () => esc('menu', el('div', {}, el('h1', {}, '¿Qué jugamos?'), JUEGOS.map((g) => el('button', { class: 'fila', type: 'button', onclick: () => hacer(() => F({ op: 'poner', tipo: g.id, nuevo: true, ...J[g.id].ini })) }, el('b', {}, g.nombre), el('i', {}, g.min), el('span', {}, g.que)))),
+  el('div', { class: 'lado' }, qr(), el('p', { class: 'cod' }, 'marketographers.com/gala', el('br'), 'Sala ', el('b', {}, D.sala)), el('p', { class: 'num', 'data-n': '' })));
+
+function pintar(forzar) {
+  const j = D.juego, firma = j ? `${j.run}.${j.paso}.${j.estado}.${j.pub.fin || ''}` : 'menu';
+  $('msj').hidden = true; cuadro.hidden = $('mando').hidden = false;
+  const v = j ? J[j.tipo].ver(j) : { e: escMenu, n: () => (D.dentro.length ? `${pl(D.dentro.length, 'persona', 'personas')} en la sala` : 'La sala está vacía') };
+  if (forzar || v.vivo || firma !== ultima) { const e = v.e(); cuadro.replaceChildren(e); if (firma !== ultima && !calmado) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' }); ultima = firma; }
+  if (v.n) { const n = cuadro.querySelector('[data-n]'), t = v.n(); if (n && n.textContent !== t) n.textContent = t; }
+  const b = j ? J[j.tipo].boton(j) : ''; $('sigue').hidden = !b; $('sigue').textContent = b; $('menu').hidden = !j;
+  $('fin').hidden = !j || j.pub.fin || j.estado === 'escribir' || !['nunca', 'confesion', 'propositos'].includes(j.tipo);
+}
+function aviso(h, t, ...x) { cuadro.hidden = $('mando').hidden = true; $('msj').hidden = false; $('msj').replaceChildren(el('h1', {}, h), el('p', { class: 'suave' }, t), ...x); }
+const enlace = (t) => el('a', { class: 'btn', href: '/gala/panel/' }, t);
+async function hacer(f) {
+  if (ocupado) return; ocupado = true; clearTimeout(reloj); $('cuenta').textContent = ''; $('sigue').disabled = true;
+  try { const d = await f(); if (d) { D = d; pintar(); } } catch (e) { if (e.codigo === 'clave') return aviso('Falta la clave', 'Abre primero el panel en este navegador y entra con tu clave.', enlace('Ir al panel')); $('cuenta').textContent = 'Se cortó, prueba otra vez'; pintar(true); }
+  finally { ocupado = false; $('sigue').disabled = false; sondear(); }
+}
+// Antes de cerrar una parte vuelve a leer, así no se pierde el último que contestó
+const avanzar = (que) => hacer(async () => { D = await F({ op: 'leer' }); if (!D.juego) return D; const x = await J[D.juego.tipo][que](D.juego); return x ? poner(x) : D; });
+function sondear() { clearTimeout(reloj); reloj = setTimeout(async () => { if (ocupado) return; try { const d = await F({ op: 'leer' }); if (ocupado) return; D = d; $('cuenta').textContent = ''; pintar(); } catch { $('cuenta').textContent = 'Sin conexión'; } sondear(); }, DEMO ? 700 : 3000); }
+$('sigue').onclick = () => avanzar('sigue'); $('fin').onclick = () => avanzar('fin');
+$('menu').onclick = () => hacer(() => F({ op: 'quitar' }));
+$('llena').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.());
+addEventListener('keydown', (e) => { if (e.target.closest('button,a')) return; if (['ArrowRight', ' ', 'Enter', 'PageDown'].includes(e.key) && !$('sigue').hidden) { e.preventDefault(); avanzar('sigue'); } if (e.key === 'f') $('llena').click(); });
+let q; const asomar = () => { $('mando').classList.remove('quieto'); clearTimeout(q); q = setTimeout(() => D?.juego && $('mando').classList.add('quieto'), 3000); }; ['pointermove', 'pointerdown', 'keydown'].forEach((x) => addEventListener(x, asomar)); asomar();
+try { D = await F({ op: 'leer' }); if (!D.sala) aviso('Falta crear la sala', 'En el panel toca "Hacer la gala en vivo" y después "Crear la sala". Los juegos usan esa misma sala.', enlace('Ir al panel')); else { pintar(); sondear(); } }
+catch (e) { aviso(e.codigo === 'clave' ? 'Falta la clave' : 'Sin conexión', e.codigo === 'clave' ? 'Abre primero el panel en este navegador y entra con tu clave.' : 'Revisa el internet y recarga la página.', e.codigo === 'clave' ? enlace('Ir al panel') : ''); }
+</script>
+</body>
+</html>

@@ -27,6 +27,9 @@
 .portada h1{font-size:clamp(32px,9vw,36px)}
 .portada .estatua{align-self:end;justify-self:center;width:min(74vw,340px);height:clamp(230px,46svh,520px);object-fit:cover;object-position:top}
 .sala{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sala button{border:0;text-align:left;width:100%}.sala button[disabled]{opacity:.5;cursor:default}
+.btn.grande{width:100%;min-height:72px;font-size:var(--t2);font-family:var(--fd);font-weight:400}.dos{display:grid;gap:12px}
+.carton{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cas{aspect-ratio:1;padding:4px;border:0;border-radius:var(--r1);background:var(--sup);font-size:12px;line-height:1.2;cursor:pointer;overflow-wrap:anywhere;hyphens:auto}.cas[aria-pressed=true]{background:var(--oro);color:var(--sobre);font-weight:600}.cas.gana{outline:3px solid var(--ink)}
+.linea{min-height:27px;margin-top:16px;font-family:var(--fd);font-size:var(--t3);color:var(--oro)}
 .codigo{display:flex;gap:8px;width:100%}
 .codigo input{text-transform:uppercase;letter-spacing:.18em}
 .codigo input::placeholder{letter-spacing:0;text-transform:none;color:var(--ink2)}
@@ -116,6 +119,7 @@ async function entrarSala(s) {
   elegir();
 }
 function vivo() {
+  if (S.juego) return import('/gala/assets/juegos-cel.mjs').then((m) => m.jugar({ codigo, pintar, foco, salir: () => { S.juego = '?'; } })).then((ok) => { if (ok === false) S.juego = '?'; }).catch(() => { S.juego = '?'; });
   const n = S.yo.nombre.split(' ')[0];
   if (S.estado === 'votando') { const i = S.categorias.findIndex((c) => !mapa[c.id]); return i < 0 ? resumen() : preguntar(i); }
   const antes = S.ronda < 0;
@@ -125,7 +129,7 @@ function vivo() {
 }
 async function revisar() {
   if (S?.fase !== 'vivo' || document.hidden || enviando) return;
-  try { const e = await pedir({ op: 'estado' }); if (S.fase === 'vivo' && (e.fase !== S.fase || e.ronda !== S.ronda || e.estado !== S.estado)) { clearTimeout(irA); entrar(codigo); } } catch {}
+  try { const e = await pedir({ op: 'estado' }); if (S.fase === 'vivo' && (e.fase !== S.fase || (e.juego || '') !== (S.juego || '') || (!S.juego && (e.ronda !== S.ronda || e.estado !== S.estado)))) { clearTimeout(irA); entrar(codigo); } } catch {}
 }
 setInterval(revisar, 5000); document.addEventListener('visibilitychange', revisar);
 

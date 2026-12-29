@@ -55,6 +55,19 @@ export async function historia(cert, { titulo, categoria }) {
   x.save(); x.translate(540, y + 770); x.rotate(-.035); x.shadowColor = '#000b'; x.shadowBlur = 50; x.shadowOffsetY = 20; x.drawImage(cert, -480, -340, 960, 679); x.restore();
   return c;
 }
+export async function promesa({ nombre, texto, testigos }) {
+  const est = new Image(); est.src = aqui('estatuilla.webp');
+  await Promise.all([est.decode(), document.fonts.load('60px Working'), document.fonts.load('600 34px Poppins')]);
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');
+  const luz = x.createRadialGradient(540, 1500, 60, 540, 1500, 1000); luz.addColorStop(0, '#5a4217'); luz.addColorStop(.55, '#231b0c'); luz.addColorStop(1, '#0c0c0c');
+  x.fillStyle = luz; x.fillRect(0, 0, 1080, 1920); x.textAlign = 'center';
+  x.fillStyle = '#f8f8f8'; x.font = '600 34px Poppins, sans-serif'; x.fillText('Mi promesa para el 2027', 540, 330);
+  let s = 92, L; const cortar = () => { x.font = `${s}px Working, Poppins, sans-serif`; L = ['']; for (const w of texto.split(' ')) { const t = (L.at(-1) + ' ' + w).trim(); if (x.measureText(t).width > 880) L.push(w); else L[L.length - 1] = t; } };
+  for (cortar(); L.length * s * 1.14 > 520 && s > 40; s -= 4) cortar(); cortar();
+  x.fillStyle = '#fddc5b'; L.forEach((l, i) => x.fillText(l, 540, 440 + i * s * 1.14));
+  let y = 440 + (L.length - 1) * s * 1.14 + 84; x.fillStyle = '#b9b9b9'; x.font = '400 32px Poppins, sans-serif'; x.fillText(testigos > 1 ? `${nombre}, con ${testigos} testigos` : nombre, 540, y);
+  const h = 1920 - y - 60, H = Math.max(h, 900), w = H * est.width / est.height; x.drawImage(est, 540 - w / 2, y + 60, w, H); return c;
+}
 export async function descargar(canvas, nombre) {
   const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.92));
   const archivo = new File([blob], `${nombre}.jpg`, { type: 'image/jpeg' });

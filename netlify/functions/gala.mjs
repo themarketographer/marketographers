@@ -10,11 +10,11 @@ const HUELLA = '6e39f53635837a436fb3c684ca36572c3a2d5dbc1325455e6326046f0a0d6f66
 const FASES = ['nominar', 'votar', 'gala', 'vivo', 'final'];
 const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
-const json = (code, body) => new Response(JSON.stringify(body), { status: code, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-const texto = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
+export const json = (code, body) => new Response(JSON.stringify(body), { status: code, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+export const texto = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 const slug = (s) => texto(s, 60).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'x';
 const nuevoCodigo = (usados) => { let c; do { c = Array.from({ length: 6 }, () => ABC[randomInt(ABC.length)]).join(''); } while (usados.has(c)); usados.add(c); return c; };
-const esAdmin = (req) => {
+export const esAdmin = (req) => {
   const h = createHash('sha256').update((req.headers.get('x-gala-clave') || '').trim()).digest();
   return timingSafeEqual(h, Buffer.from(HUELLA, 'hex'));
 };
@@ -30,7 +30,7 @@ async function papeletas(st, tipo) {
   const { blobs } = await st.list({ prefix: tipo + '/' });
   return Object.fromEntries(await Promise.all(blobs.map(async (b) => [b.key.slice(tipo.length + 1), (await st.get(b.key, { type: 'json' })) || {}])));
 }
-const publico = (m) => ({ id: m.id, nombre: m.nombre, foto: m.foto || '', nuevo: !!m.nuevo });
+export const publico = (m) => ({ id: m.id, nombre: m.nombre, foto: m.foto || '', nuevo: !!m.nuevo });
 
 // Lo que cambia mientras corre la gala en vivo
 const enVivo = (cfg) => {
@@ -42,9 +42,12 @@ const listaVivo = (cfg, miembros) => {
   return { cats, gente: disponibles(miembros, cfg.resultados?.ganadores || [], cats.length) };
 };
 
+// Si hay un juego abierto, el celular lo muestra en lugar de la gala. La firma cambia con cada paso.
+const firmaJuego = async (st) => { const j = await st.get('juego', { type: 'json' }); return j ? `${j.run}.${j.paso}.${j.estado}${j.pub?.fin ? '.fin' : ''}` : ''; };
+
 async function miembro(st, b) {
   const { cfg, miembros } = await leer(st);
-  if (b.op === 'estado') return json(200, { fase: cfg.fase, ...enVivo(cfg) });
+  if (b.op === 'estado') return json(200, { fase: cfg.fase, juego: cfg.fase === 'vivo' ? await firmaJuego(st) : '', ...enVivo(cfg) });
   if (b.op === 'sala' || b.op === 'tomar') {
     if (cfg.fase !== 'vivo' || texto(b.sala, 8).toUpperCase() !== cfg.vivo?.sala) return json(401, { error: 'sala' });
     if (b.op === 'sala') {
@@ -105,7 +108,7 @@ async function miembro(st, b) {
   const base = { yo: publico(yo), fase: cfg.fase, evento: cfg.evento };
   if (cfg.fase === 'vivo') {
     if (!(await st.getMetadata(`dev/${yo.id}`))) await st.setJSON(`dev/${yo.id}`, { t: Date.now() });
-    const v = enVivo(cfg);
+    const v = { ...enVivo(cfg), juego: await firmaJuego(st) };
     if (v.estado !== 'votando') return json(200, { ...base, ...v });
     const { cats: rc, gente } = listaVivo(cfg, miembros);
     return json(200, { ...base, ...v, categorias: rc, miembros: gente.map(publico), mapa: (await st.get(`r${v.ronda}/${yo.id}`, { type: 'json' })) || {} });
@@ -205,11 +208,13 @@ async function admin(st, b) {
   } else if (b.op === 'vivo') {
     const rondas = rondasDe(cfg.categorias);
     if (b.que === 'iniciar') {
+      await st.delete('juego');
       for (const t of ['dev', ...rondas.map((_, i) => 'r' + i)]) { const { blobs } = await st.list({ prefix: t + '/' }); await Promise.all(blobs.map((x) => st.delete(x.key))); }
       cfg.fase = 'vivo'; cfg.finalistas = {}; cfg.quiniela = null; cfg.resultados = { ganadores: [], desiertas: [], extras: [] };
       cfg.vivo = { sala: Array.from({ length: 4 }, () => ABC[randomInt(ABC.length)]).join(''), ronda: -1, estado: 'espera' };
     } else if (cfg.fase !== 'vivo') return json(409, { error: 'fase' });
     else if (b.que === 'abrir') {
+      await st.delete('juego'); // los celulares vuelven a la gala
       // Solo se abre la ronda que sigue: volver atrás en el escenario nunca borra una ronda contada.
       if (b.ronda === cfg.vivo.ronda + 1 && cfg.vivo.estado !== 'votando' && rondas[b.ronda]) cfg.vivo = { ...cfg.vivo, ronda: b.ronda, estado: 'votando' };
     } else if (b.que === 'cerrar') {

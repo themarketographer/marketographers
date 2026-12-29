@@ -3,7 +3,7 @@
 // votando a la vez nunca se pisen. Los totales se cuentan al leer.
 import { getStore } from '@netlify/blobs';
 import { createHash, randomInt, timingSafeEqual } from 'node:crypto';
-import { CATEGORIAS, EVENTO, contar, elegibles, finalistas, resultados } from '../../gala/assets/datos.mjs';
+import { CATEGORIAS, EVENTO, MEMORIA, VIDENTE, completar, contar, elegibles, elegirQuiniela, finalistas, fraseVidente, resultados, tablaQuiniela } from '../../gala/assets/datos.mjs';
 
 // Huella de la clave del panel. La clave es aleatoria y larga, y no está en el repo.
 const HUELLA = '6e39f53635837a436fb3c684ca36572c3a2d5dbc1325455e6326046f0a0d6f66';
@@ -22,7 +22,9 @@ const unico = (base, usados) => { let id = base, n = 2; while (usados.has(id)) i
 
 async function leer(st) {
   const [cfg, miembros] = await Promise.all([st.get('config', { type: 'json' }), st.get('miembros', { type: 'json' })]);
-  return { cfg: { fase: 'nominar', evento: EVENTO, categorias: CATEGORIAS, finalistas: {}, resultados: null, ...(cfg || {}) }, miembros: miembros || [] };
+  const c = { fase: 'nominar', evento: EVENTO, categorias: CATEGORIAS, finalistas: {}, resultados: null, memoria: MEMORIA, quiniela: null, ...(cfg || {}) };
+  if (c.fase === 'nominar') c.categorias = completar(c.categorias);
+  return { cfg: c, miembros: miembros || [] };
 }
 async function papeletas(st, tipo) {
   const { blobs } = await st.list({ prefix: tipo + '/' });
@@ -37,6 +39,8 @@ async function miembro(st, b) {
   if (!yo) return json(401, { error: 'codigo' });
   const cats = cfg.categorias.filter((c) => c.activa);
   const tipo = cfg.fase === 'nominar' ? 'nom' : 'voto';
+  const Q = cfg.quiniela, sobres = cfg.fase === 'gala' && Q ? Q.cats : [];
+  const limpiarQ = (mapa) => Object.fromEntries(sobres.filter((c) => (cfg.finalistas[c] || []).includes((mapa || {})[c])).map((c) => [c, mapa[c]]));
 
   // Una respuesta vale si la persona sigue en la lista y, al votar, si sigue siendo finalista.
   const limpiar = (mapa) => {
@@ -50,6 +54,17 @@ async function miembro(st, b) {
     return limpio;
   };
 
+  if (b.op === 'memoria') {
+    if (!['nominar', 'votar'].includes(cfg.fase)) return json(409, { error: 'fase', fase: cfg.fase });
+    const t = texto(b.texto, 90);
+    if (t) await st.setJSON(`mem/${yo.id}`, { t }); else await st.delete(`mem/${yo.id}`);
+    return json(200, { ok: true });
+  }
+  if (b.op === 'guardar' && b.fase === 'gala') {
+    if (cfg.fase !== 'gala' || !Q?.abierta) return json(409, { error: 'fase', fase: cfg.fase });
+    await st.setJSON(`quin/${yo.id}`, { mapa: limpiarQ(b.mapa), t: Date.now() });
+    return json(200, { ok: true });
+  }
   if (b.op === 'guardar') {
     if (cfg.fase !== b.fase || !['nominar', 'votar'].includes(cfg.fase)) return json(409, { error: 'fase', fase: cfg.fase });
     const limpio = limpiar(b.mapa);
@@ -58,13 +73,25 @@ async function miembro(st, b) {
   }
 
   const base = { yo: publico(yo), fase: cfg.fase, evento: cfg.evento };
-  if (cfg.fase === 'gala') return json(200, base);
+  if (cfg.fase === 'gala') {
+    if (!Q) return json(200, base);
+    const porId = Object.fromEntries(cfg.categorias.map((c) => [c.id, c]));
+    return json(200, {
+      ...base, abierta: Q.abierta, categorias: sobres.map((id) => porId[id]).filter(Boolean),
+      finalistas: Object.fromEntries(sobres.map((id) => [id, cfg.finalistas[id]])),
+      miembros: miembros.map(publico), mapa: limpiarQ((await st.get(`quin/${yo.id}`, { type: 'json' }))?.mapa),
+    });
+  }
   if (cfg.fase === 'final') {
     const r = cfg.resultados || { ganadores: [], extras: [] };
     const nom = Object.fromEntries(miembros.map((m) => [m.id, m.nombre]));
     const porId = Object.fromEntries(cfg.categorias.map((c) => [c.id, c]));
+    const tq = Q && cfg.resultados ? tablaQuiniela(await papeletas(st, 'quin'), Q.cats, r, miembros).tabla : [];
+    const mio = tq.findIndex((x) => x.id === yo.id);
     return json(200, {
       ...base,
+      quiniela: mio < 0 ? null : { bien: tq[mio].bien, de: Q.cats.length, puesto: mio + 1, jugaron: tq.length },
+      vidente: mio === 0 && tq[0].bien ? { categoria: VIDENTE, frase: fraseVidente(tq[0].bien, Q.cats.length) } : null,
       ganadores: r.ganadores.map((g) => ({ id: g.id, nombre: nom[g.id] || '', categoria: porId[g.cat]?.nombre, frase: porId[g.cat]?.frase })),
       extra: r.extras.find((e) => e.id === yo.id) || null,
     });
@@ -75,6 +102,7 @@ async function miembro(st, b) {
     finalistas: cfg.fase === 'votar' ? cfg.finalistas : null,
     miembros: miembros.map(publico),
     mapa: limpiar(await st.get(`${tipo}/${yo.id}`, { type: 'json' })),
+    memoria: (await st.get(`mem/${yo.id}`, { type: 'json' }))?.t || '',
   });
 }
 
@@ -114,26 +142,34 @@ async function admin(st, b) {
     cfg.fase = b.fase;
     if (b.fase === 'gala' && antes === 'votar') {
       // Primero se cierra la votación y después se cuenta, para que no entre un voto en el medio.
-      cfg.resultados = null; await guardar();
+      cfg.resultados = null; cfg.quiniela = null; await guardar();
       cfg.resultados = resultados(contar(await papeletas(st, 'voto'), cfg.categorias, miembros), cfg.finalistas, cfg.categorias, miembros, contar(await papeletas(st, 'nom'), cfg.categorias, miembros));
+      cfg.quiniela = { cats: elegirQuiniela(cfg.resultados, cfg.finalistas), abierta: true };
     }
-    if (b.fase === 'votar' || b.fase === 'nominar') cfg.resultados = null;
+    if (b.fase === 'votar' || b.fase === 'nominar') { cfg.resultados = null; cfg.quiniela = null; }
+    if (b.fase === 'final' && cfg.quiniela) cfg.quiniela.abierta = false;
     await guardar();
+  } else if (b.op === 'quiniela') {
+    if (!cfg.quiniela) return json(400, { error: 'quiniela' });
+    cfg.quiniela.abierta = !!b.abierta && cfg.fase === 'gala'; await guardar();
+  } else if (b.op === 'memorial') {
+    cfg.memoria = (Array.isArray(b.lista) ? b.lista : []).slice(0, 20).map((x) => ({ t: texto(x?.t, 90), f: texto(x?.f, 110) })).filter((x) => x.t); await guardar();
   } else if (b.op === 'borrar') {
-    if (b.que === 'votos' || b.que === 'todo') for (const t of b.que === 'todo' ? ['nom', 'voto'] : ['voto']) {
+    if (b.que === 'votos' || b.que === 'todo') for (const t of b.que === 'todo' ? ['nom', 'voto', 'quin', 'mem'] : ['voto', 'quin']) {
       const { blobs } = await st.list({ prefix: t + '/' });
       await Promise.all(blobs.map((x) => st.delete(x.key)));
     }
-    if (b.que === 'todo') { cfg.fase = 'nominar'; cfg.finalistas = {}; cfg.resultados = null; await guardar(); }
+    if (b.que === 'todo') { cfg.fase = 'nominar'; cfg.finalistas = {}; cfg.resultados = null; cfg.quiniela = null; await guardar(); }
   } else if (b.op !== 'panel' && b.op !== 'escenario') return json(400, { error: 'op' });
 
   const d = ['miembros'].includes(b.op) ? await leer(st) : { cfg, miembros };
-  if (b.op === 'escenario') {
-    return json(200, { fase: d.cfg.fase, evento: d.cfg.evento, categorias: d.cfg.categorias, finalistas: d.cfg.finalistas, resultados: d.cfg.resultados, miembros: d.miembros.map(publico) });
+  const q = d.cfg.quiniela && d.cfg.resultados ? { ...d.cfg.quiniela, ...tablaQuiniela(await papeletas(st, 'quin'), d.cfg.quiniela.cats, d.cfg.resultados, d.miembros) } : null;
+  if (b.op === 'escenario' || b.escena) {
+    return json(200, { memoria: d.cfg.memoria, quiniela: q, fase: d.cfg.fase, evento: d.cfg.evento, categorias: d.cfg.categorias, finalistas: d.cfg.finalistas, resultados: d.cfg.resultados, miembros: d.miembros.map(publico) });
   }
-  const [nom, voto] = await Promise.all([papeletas(st, 'nom'), papeletas(st, 'voto')]);
+  const [nom, voto, mem] = await Promise.all([papeletas(st, 'nom'), papeletas(st, 'voto'), papeletas(st, 'mem')]);
   const cuantas = (p) => Object.fromEntries(Object.entries(p).map(([k, v]) => [k, Object.keys(v).length]));
-  return json(200, { ...d.cfg, miembros: d.miembros, avance: { nominar: cuantas(nom), votar: cuantas(voto) }, nominaciones: contar(nom, d.cfg.categorias, d.miembros) });
+  return json(200, { ...d.cfg, quiniela: q && { abierta: q.abierta, jugaron: q.tabla.map((x) => x.id), total: q.cats.length }, propuestas: Object.values(mem).map((x) => x.t).filter(Boolean), miembros: d.miembros, avance: { nominar: cuantas(nom), votar: cuantas(voto) }, nominaciones: contar(nom, d.cfg.categorias, d.miembros) });
 }
 
 export default async (req) => {

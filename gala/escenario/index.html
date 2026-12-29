@@ -49,7 +49,7 @@ body{background:#050505;display:grid;place-items:center;cursor:default}
 /* Ganador */
 .ganador{place-items:center;align-content:center;gap:calc(var(--u)*1.4);background:radial-gradient(ellipse 70% 80% at 50% 50%,#4a3714,var(--bg) 85%)}
 .ganador p{font-family:var(--fd);font-size:calc(var(--u)*4);line-height:1.1;color:var(--oro)}
-.ganador canvas{height:calc(var(--u)*43);width:auto;border-radius:calc(var(--u)*.4);box-shadow:0 calc(var(--u)*1.5) calc(var(--u)*5) #000a}
+.ganador canvas{height:calc(var(--u)*41);width:auto;border-radius:calc(var(--u)*.4);box-shadow:0 calc(var(--u)*1.5) calc(var(--u)*5) #000a}
 .destello{position:absolute;width:calc(var(--u)*26);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0,#fff8 12%,#fff0 60%);opacity:0;pointer-events:none}
 /* Extras */
 .extras{grid-template-columns:34% 1fr;align-items:center;padding-right:calc(var(--u)*5)}
@@ -60,6 +60,21 @@ body{background:#050505;display:grid;place-items:center;cursor:default}
 .extras li{break-inside:avoid;padding:calc(var(--u)*.7) 0;line-height:1.25;font-size:calc(var(--u)*1.35);color:var(--ink2)}
 .extras li b{display:block;color:var(--ink);font-family:var(--fd);font-weight:400;font-size:calc(var(--u)*1.8)}
 .extras.muchos li{padding:calc(var(--u)*.45) 0;font-size:calc(var(--u)*1.15)}.extras.muchos li b{font-size:calc(var(--u)*1.5)}
+.ganador small{font:400 calc(var(--u)*1.6)/1.3 var(--fb);color:var(--ink2)}
+/* Bloques, In memoriam, intermedio y quiniela */
+.solo{place-content:center;justify-items:center;text-align:center;gap:calc(var(--u)*2);padding:0 calc(var(--u)*12)}
+.memoria{background:#050505;align-content:center;justify-items:start;gap:calc(var(--u)*2);padding:0 calc(var(--u)*40) 0 calc(var(--u)*7)}
+.memoria h1{font-size:calc(var(--u)*5);color:#e6e6e6}
+.memoria .frase{color:#a3a3a3}
+.memoria img{position:absolute;right:calc(var(--u)*6);bottom:0;height:calc(var(--u)*46);filter:grayscale(1) brightness(.6)}
+.reloj{font-family:var(--fd);font-size:calc(var(--u)*15);line-height:1;color:var(--oro);font-variant-numeric:tabular-nums}
+.tabla{grid-template-columns:38% 1fr;align-items:center;padding-right:calc(var(--u)*7)}
+.tabla img{align-self:end;justify-self:center;height:calc(var(--u)*46)}
+.tabla .t{display:grid;gap:calc(var(--u)*2)}.tabla h1{font-size:calc(var(--u)*4.6)}
+.tabla ol{list-style:none;margin:0;padding:0}
+.tabla li{display:flex;align-items:center;gap:calc(var(--u)*1.6);padding:calc(var(--u)*.9) 0;border-top:1px solid var(--linea);font-family:var(--fd);font-size:calc(var(--u)*2.4)}
+.tabla li:first-child{border-top:0;color:var(--oro)}.tabla li b{margin-left:auto;font-weight:400}
+.tabla .cara{width:calc(var(--u)*4.4);font-size:calc(var(--u)*1.5)}
 /* Telón negro con flecos dorados */
 .telon{position:absolute;inset:0;z-index:3;pointer-events:none}
 .telon i{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(#0000 60%,#000a),repeating-linear-gradient(90deg,#101010 0,#2f2e2c 2.2%,#3b3936 3.4%,#1a1a19 5.6%,#0b0b0b 7.4%);border-bottom:calc(var(--u)*1.1) solid var(--oro2);transition:transform 2.2s cubic-bezier(.7,0,.2,1)}
@@ -84,6 +99,7 @@ body{background:#050505;display:grid;place-items:center;cursor:default}
 <script type="module">
 import { pedir, cara, el, DEMO } from '/gala/assets/api.mjs';
 import { certificado } from '/gala/assets/certificado.mjs';
+import { VIDENTE, fraseVidente } from '/gala/assets/datos.mjs';
 const $ = (i) => document.getElementById(i), cuadro = $('cuadro'), calmado = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const leer = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const poner = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
@@ -109,6 +125,13 @@ function callar() { if (redoble) { redoble.sal.gain.setTargetAtTime(0, ctx.curre
 function acorde() {
   callar(); if (!sonido) return; const a = audio(), t = a.currentTime; a.resume(); ruido(t, 1.8, .16, 5000);
   [261.6, 329.6, 392, 523.3, 659.3].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(), l = a.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = f; l.type = 'lowpass'; l.frequency.value = 1800; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.045, t + .04 + i * .02); g.gain.exponentialRampToValueAtTime(.0001, t + 2.4); o.connect(l).connect(g).connect(a.destination); o.start(t); o.stop(t + 2.5); });
+}
+
+// Notas lentas y tristes para el In memoriam
+function duelo(seg) {
+  callar(); if (!sonido) return; const a = audio(); a.resume(); const sal = a.createGain(); sal.gain.value = .5; sal.connect(a.destination); redoble = { sal };
+  const n = [220, 261.6, 329.6, 440, 329.6, 261.6, 174.6, 220, 261.6, 349.2, 261.6, 220, 196, 246.9, 293.7, 392, 293.7, 246.9, 164.8, 207.7, 246.9, 329.6, 246.9, 207.7];
+  for (let t = 0, i = 0; t < seg; t += .62, i++) { const o = a.createOscillator(), g = a.createGain(), s = a.currentTime + .2 + t; o.type = 'triangle'; o.frequency.value = n[i % n.length]; g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(.16, s + .03); g.gain.exponentialRampToValueAtTime(.0001, s + 2); o.connect(g).connect(sal); o.start(s); o.stop(s + 2.1); }
 }
 
 const gente = (id) => G.miembros.find((m) => m.id === id) || { id, nombre: 'Alguien que ya se fue' };
@@ -144,7 +167,7 @@ const ESC = {
   ganador({ c, g }, e) {
     const m = gente(g.id), caja = el('div', { class: 'escena ganador' });
     certificado({ nombre: m.nombre, categoria: c.nombre, frase: c.frase, firma: G.evento.firma }).then((cv) => {
-      cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', `${c.nombre} es para ${m.nombre}`); const quien = el('p', {}, m.nombre); caja.prepend(cv, quien); if (e) mover(quien, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 700 });
+      cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', `${c.nombre} es para ${m.nombre}`); const pc = G.quiniela?.porCat?.[c.id], quien = el('p', {}, m.nombre); caja.prepend(cv, quien, ...(pc?.de ? [el('small', {}, pc.bien ? `${pc.bien} de ${pc.de} lo adivinaron en la quiniela` : `Nadie lo adivinó en la quiniela, y jugaron ${pc.de}`)] : [])); if (e) mover(quien, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 700 });
       if (!e) return; acorde();
       mover(cv, [{ transform: 'translateY(10%) scale(.8)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 800 });
       [[4, 8], [70, 4], [38, 62]].forEach(([x, y], i) => { const d = el('i', { class: 'destello', style: `left:${x}%;top:${y}%` }); caja.append(d); mover(d, [{ opacity: 0 }, { opacity: .8, offset: .2 }, { opacity: 0 }], { duration: 420, delay: 500 + i * 520 }); });
@@ -157,23 +180,73 @@ const ESC = {
     if (e) li.forEach((n, i) => mover(n, [{ opacity: 0, transform: 'translateY(20%)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 200 + i * 120 }));
     return el('div', { class: 'escena extras' + (lista.length > 8 ? ' muchos' : '') }, img('estatuilla-extra'), el('div', { class: 't' }, el('h1', { class: 'oro' }, 'Extra de película' + (partes > 1 ? ` ${parte}/${partes}` : '')), el('p', { class: 'frase' }, 'Nadie se acuerda de su nombre, pero sin esa persona la escena se veía vacía.'), el('ul', {}, li)));
   },
+  bloque({ n, de, grupo, k }, e) {
+    const h = el('h1', { class: 'oro' }, grupo); if (e) mover(h, [{ transform: 'scale(.92)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 700 });
+    return el('div', { class: 'escena solo' }, el('p', { class: 'frase' }, `Bloque ${n} de ${de}`), h, el('p', { class: 'frase' }, `${k} ${k === 1 ? 'premio' : 'premios'}`));
+  },
+  quiniela() {
+    return el('div', { class: 'escena apertura luz' }, el('div', { class: 't' }, el('h1', {}, G.quiniela.abierta ? 'Última llamada para la quiniela' : 'La quiniela ya cerró'),
+      el('p', { class: 'frase', id: 'qtxt' }, G.quiniela.abierta ? `Son ${G.quiniela.cats.length} sobres. Abre el link que te llegó por WhatsApp y marca quién crees que gana. Cuando se abra el telón, se cierra.` : `Jugaron ${G.quiniela.tabla.length} personas.`)), img('estatuilla-moneda'));
+  },
+  memoria({ x, titulo, fin }, e) {
+    const h = el('h1', {}, titulo ? 'In memoriam' : fin ? 'Que en paz descuenten' : x.t), f = el('p', { class: 'frase' }, titulo ? 'Un momento para los que se nos fueron este 2026' : fin ? 'Sus fotógrafos no los olvidan' : x.f);
+    if (e) { mover(h, [{ opacity: 0 }, { opacity: 1 }], { duration: 1200 }); mover(f, [{ opacity: 0 }, { opacity: 1 }], { duration: 1200, delay: 900 }); }
+    if (e && titulo) duelo(G.memoria.length * 7 + 14);
+    // Corre solo cada 7 segundos; la barra espaciadora también lo adelanta.
+    if (e && !fin) solo = setTimeout(() => ir(pos + 1), 7000);
+    return el('div', { class: 'escena memoria' }, h, f, img('estatuilla-extra'));
+  },
+  intermedio(d, e) {
+    const r = el('p', { class: 'reloj', 'aria-live': 'off' }, '5:00'), fin = Date.now() + 300000;
+    if (e) solo = setInterval(() => { const s = Math.max(0, Math.ceil((fin - Date.now()) / 1000)); r.textContent = s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : 'Volvemos'; if (!s) clearInterval(solo); }, 250);
+    return el('div', { class: 'escena solo' }, el('h1', {}, 'Intermedio'), r, el('p', { class: 'frase' }, 'Vayan al baño, tomen agua y revisen si algún cliente contestó. El que no vuelva se arriesga a ganar algo.'));
+  },
+  tabla(d, e) {
+    const li = G.quiniela.tabla.slice(0, 5).map((p, i) => el('li', {}, cara(gente(p.id)), gente(p.id).nombre, el('b', {}, `${p.bien} de ${G.quiniela.cats.length}`)));
+    if (e) li.forEach((n, i) => mover(n, [{ opacity: 0, transform: 'translateX(4%)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 300 + (li.length - 1 - i) * 900 }));
+    return el('div', { class: 'escena tabla' }, img('estatuilla-moneda'), el('div', { class: 't' }, el('h1', {}, 'Los que más adivinaron'), el('ol', {}, li)));
+  },
   cierre(d, e) { if (e) acorde(); return el('div', { class: 'escena apertura luz' }, el('div', { class: 't' }, el('h1', {}, 'Se acabó, a cobrar mejor el 2027'), el('p', { class: 'frase' }, 'Los certificados se descargan en marketographers.com/gala con el mismo código que usaron para votar.')), img('estatuilla')); },
 };
 
 function armar() {
   const r = G.resultados, porCat = Object.fromEntries(r.ganadores.map((g) => [g.cat, g]));
-  guion = [['cerrado'], ['apertura']];
-  for (const c of G.categorias.filter((c) => c.activa && (G.finalistas[c.id] || []).length)) {
+  guion = [['cerrado']]; if (G.quiniela?.cats.length) guion.push(['quiniela']); guion.push(['apertura']);
+  const cats = G.categorias.filter((c) => c.activa && (G.finalistas[c.id] || []).length), grupos = [...new Set(cats.map((c) => c.grupo))];
+  // El In memoriam y el intermedio van en el cambio de bloque más cercano a la mitad.
+  const corte = grupos.map((g, i) => [i, Math.abs(cats.findIndex((c) => c.grupo === g) - cats.length / 2)]).filter(([i]) => i).sort((a, b) => a[1] - b[1])[0]?.[0];
+  let ultimo;
+  for (const c of grupos.flatMap((g) => cats.filter((c) => c.grupo === g))) {
+    if (c.grupo !== ultimo) {
+      ultimo = c.grupo; const n = grupos.indexOf(c.grupo);
+      if (n === corte) { if (G.memoria?.length) guion.push(['memoria', { titulo: true }], ...G.memoria.map((x) => ['memoria', { x }]), ['memoria', { fin: true }]); guion.push(['intermedio']); }
+      guion.push(['bloque', { grupo: c.grupo, n: n + 1, de: grupos.length, k: cats.filter((x) => x.grupo === c.grupo).length }]);
+    }
     const g = porCat[c.id]; guion.push(['categoria', { c }], ['nominados', { c }]);
     if (g) guion.push(['sobre', { c }], ['ganador', { c, g }]); else guion.push(['desierta', { c }]);
   }
+  const q = G.quiniela, vid = q?.tabla[0];
+  if (vid?.bien) guion.push(['tabla'], ['ganador', { g: { id: vid.id }, c: { id: '', nombre: VIDENTE, frase: fraseVidente(vid.bien, q.cats.length) } }]);
   const partes = Math.ceil(r.extras.length / 12);
   for (let i = 0; i < partes; i++) guion.push(['extras', { lista: r.extras.slice(i * 12, i * 12 + 12), parte: i + 1, partes }]);
   guion.push(['cierre']);
 }
 
+/* Al pasar de la quiniela al telón se cierra. Si no hay internet avisa una vez, sigue igual y lo reintenta después. */
+let solo, porCerrar = false, avisado = false;
+async function cerrarQuiniela() {
+  try {
+    G = await pedir({ op: 'quiniela', abierta: false, escena: true }, leer('gala-clave') || ''); porCerrar = false; avisado = false;
+    const aqui = pos; armar(); pos = Math.min(aqui, guion.length - 1); contar(); return true;
+  } catch { porCerrar = true; return false; }
+}
 async function ir(n, entrada = true) {
+  clearTimeout(solo); clearInterval(solo);
   n = Math.max(0, Math.min(guion.length - 1, n)); const v = ++vez, [antes] = guion[pos] || [];
+  if (antes === 'quiniela' && n > pos && G.quiniela.abierta) {
+    const ok = await cerrarQuiniela(); if (v !== vez) return;
+    if (!ok && !avisado) { avisado = true; $('qtxt').textContent = 'No hay internet para cerrar la quiniela. Avanza otra vez para seguir de todas formas.'; return; }
+  } else if (porCerrar) cerrarQuiniela();
   if (antes === 'sobre' && n === pos + 1 && entrada && !calmado) {
     // Se rompe el sello, se levanta la solapa y sube la hoja antes de mostrar el certificado.
     const q = (s) => cuadro.querySelector('.carta ' + s);
@@ -189,7 +262,7 @@ async function ir(n, entrada = true) {
       mover(q('.hoja'), [{ transform: 'none' }, { transform: 'translateY(-48%)' }], { duration: 480 });
       await pausa(420); if (v !== vez) return;
     }
-  } else callar();
+  } else if (!(antes === 'memoria' && guion[n][0] === 'memoria')) callar();
   pos = n; poner(CLAVE_POS, n); const [t, d] = guion[n];
   cuadro.replaceChildren(ESC[t](d || {}, entrada)); contar();
 }

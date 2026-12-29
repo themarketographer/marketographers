@@ -57,7 +57,8 @@ fieldset{border:0;margin:0;padding:0}
 .renglones button,.renglones .r{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:56px;padding:8px 0;border:0;background:none;text-align:left;cursor:pointer}
 .renglones .r{cursor:default}
 .renglones b{font-weight:600;text-align:right}
-.bloque{display:grid;gap:16px;justify-items:start}
+.bloque{display:grid;gap:16px;justify-items:start;margin-bottom:32px}.acciones{display:flex;flex-wrap:wrap;gap:8px}
+.memoria{display:grid;gap:12px;justify-items:start;margin:40px 0;padding-top:32px;border-top:1px solid var(--linea)}
 .cert{width:100%;height:auto;aspect-ratio:2000/1414;border-radius:var(--r1);background:var(--sup)}
 @media(min-width:900px){
   .portada{width:min(100%,1040px);grid-template:1fr/1.1fr .9fr;align-items:center;padding-top:0}
@@ -76,7 +77,7 @@ fieldset{border:0;margin:0;padding:0}
 <script type="module">
 import { pedir, cara, el, DEMO } from '/gala/assets/api.mjs';
 import { elegibles } from '/gala/assets/datos.mjs';
-import { certificado, descargar } from '/gala/assets/certificado.mjs';
+import { certificado, descargar, historia } from '/gala/assets/certificado.mjs';
 const app = document.getElementById('app');
 const leer = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const poner = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
@@ -104,6 +105,15 @@ async function entrar(c) {
 
 function inicio() {
   const nombre = S.yo.nombre.split(' ')[0], cuando = S.evento.fecha;
+  if (S.fase === 'gala' && S.categorias?.length && S.abierta) {
+    const n = S.categorias.length, van = S.categorias.filter((c) => mapa[c.id]).length;
+    pintar(portada(el('h1', {}, `${nombre}, adivina ${n} sobres`),
+      el('p', { class: 'suave' }, `La votación ya cerró. En la quiniela marcas quién crees que gana en ${n} categorías, y el que más acierta se lleva su propio certificado.`),
+      el('p', { class: 'suave' }, `Se cierra cuando se abre el telón. Mientras se pueda, cada persona gana un solo premio. Si dos empatan en la quiniela, gana quien la terminó primero.${cuando ? ` Gala: ${cuando}.` : ''}`),
+      el('button', { class: 'btn', onclick: () => (van === n ? resumen() : preguntar(Math.max(0, S.categorias.findIndex((c) => !mapa[c.id])))) }, van === n ? 'Ver mi quiniela' : van ? `Seguir, llevas ${van} de ${n}` : 'Llenar mi quiniela')));
+    return foco();
+  }
+  if (S.fase === 'gala' && S.categorias?.length && S.categorias.some((c) => mapa[c.id])) { resumen(); return; }
   if (S.fase === 'gala') return pintar(portada(el('h1', {}, 'Ya se cerró la votación'), el('p', { class: 'suave' }, `${nombre}, los sobres están cerrados. Los ganadores se anuncian en vivo por Zoom.${cuando ? ` Gala: ${cuando}.` : ''}`), el('p', { class: 'suave' }, 'Después de la gala tu certificado se descarga desde esta misma página.')));
   if (S.fase === 'final') return final();
   const total = S.categorias.length, van = S.categorias.filter((c) => mapa[c.id]).length, votar = S.fase === 'votar';
@@ -136,7 +146,7 @@ async function guardar() {
 }
 const aviso = () => { const a = document.getElementById('aviso'); if (!a) return; a.className = 'aviso chico ' + (estado === 'error' ? 'mal' : 'suave'); a.textContent = estado === 'error' ? 'No se guardó lo último. Cuando vuelva tu internet se guarda solo, no cierres la página.' : ''; };
 addEventListener('online', () => { if (estado === 'error') guardar(); });
-setInterval(() => { if (estado === 'error' && !enviando && S && ['nominar', 'votar'].includes(S.fase)) guardar(); }, 8000);
+setInterval(() => { if (estado === 'error' && !enviando && S && ['nominar', 'votar', 'gala'].includes(S.fase)) guardar(); }, 8000);
 addEventListener('beforeunload', (e) => { if (enviando || estado === 'error') e.preventDefault(); });
 
 // Cada persona ve a los finalistas en otro orden: así nadie gana ventaja por salir primero ni se nota quién va arriba.
@@ -145,13 +155,13 @@ const mezclar = (ids, cat) => [...ids].sort((a, b) => peso(a + cat + S.yo.id) - 
 
 function preguntar(i) {
   clearTimeout(irA); paso = i;
-  const c = S.categorias[i], total = S.categorias.length, votar = S.fase === 'votar';
+  const c = S.categorias[i], total = S.categorias.length, quin = S.fase === 'gala', votar = S.fase === 'votar' || quin;
   const gente = votar ? mezclar(S.finalistas[c.id], c.id).map((id) => S.miembros.find((m) => m.id === id)).filter(Boolean) : [...elegibles(c, S.miembros)].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
   const sig = el('button', { class: 'btn', type: 'button', onclick: () => avanzar() }, '');
   const rotular = () => { sig.textContent = i === total - 1 ? 'Ver mis respuestas' : mapa[c.id] ? 'Siguiente' : 'Saltar esta'; };
   const avanzar = () => (i === total - 1 ? resumen() : preguntar(i + 1));
   const ops = gente.map((m) => {
-    const yo = m.id === S.yo.id;
+    const yo = m.id === S.yo.id && !quin;
     const inp = el('input', { type: 'radio', name: 'op', value: m.id, disabled: yo });
     inp.checked = mapa[c.id] === m.id;
     inp.onchange = () => { mapa[c.id] = m.id; rotular(); guardar(); };
@@ -162,7 +172,7 @@ function preguntar(i) {
   rotular();
   pintar(el('div', { class: 'hoja papeleta' + (votar ? ' ancha' : '') },
     el('div', { class: 'arriba' },
-      el('div', { class: 'fila chico suave' }, el('span', {}, c.grupo), el('span', {}, `${i + 1} de ${total}`)),
+      el('div', { class: 'fila chico suave' }, el('span', {}, quin ? '¿Quién gana?' : c.grupo), el('span', {}, `${i + 1} de ${total}`)),
       el('div', { class: 'barra' }, el('i', { style: `transform:scaleX(${(i + 1) / total})` }))),
     el('div', { class: 'pregunta' }, el('h1', { id: 'preg' }, c.nombre), el('p', { class: 'suave' }, c.frase + '.')),
     el('fieldset', { 'aria-labelledby': 'preg' }, el('div', { class: 'lista' + (votar ? ' cuatro' : '') }, ops)),
@@ -172,30 +182,44 @@ function preguntar(i) {
 }
 
 function resumen() {
-  const faltan = S.categorias.filter((c) => !mapa[c.id]).length, votar = S.fase === 'votar';
+  const faltan = S.categorias.filter((c) => !mapa[c.id]).length, votar = S.fase === 'votar', quin = S.fase === 'gala', fija = quin && !S.abierta;
   const nom = Object.fromEntries(S.miembros.map((m) => [m.id, m.nombre]));
-  pintar(el('div', { class: 'hoja' },
-    el('div', { class: 'pregunta' }, el('h1', {}, faltan ? `Te ${faltan === 1 ? 'falta 1' : 'faltan ' + faltan}` : votar ? 'Listo, ya votaste' : 'Listo, ya nominaste'),
-      el('p', { class: 'suave' }, `${estado === 'error' ? '' : 'Está guardado. '}Puedes tocar cualquiera para cambiarla mientras ${votar ? 'la votación' : 'la nominación'} siga abierta.`)),
+  pintar(el('div', { class: 'hoja' }, [
+    el('div', { class: 'pregunta' }, el('h1', {}, fija ? 'Tu quiniela' : faltan ? `Te ${faltan === 1 ? 'falta 1' : 'faltan ' + faltan}` : quin ? 'Quiniela lista' : votar ? 'Listo, ya votaste' : 'Listo, ya nominaste'),
+      el('p', { class: 'suave' }, fija ? 'Ya se abrió el telón, así que no se puede cambiar. Ve contando los aciertos.' : `${estado === 'error' ? '' : 'Está guardado. '}Puedes tocar cualquiera para cambiarla mientras ${quin ? 'el telón siga cerrado.' : (votar ? 'la votación' : 'la nominación') + ' siga abierta.'}`)),
     el('p', { id: 'aviso', class: 'aviso chico', role: 'status' }),
-    el('ul', { class: 'renglones' }, S.categorias.map((c, i) => el('li', {}, el('button', { type: 'button', onclick: () => preguntar(i) }, el('span', {}, c.nombre), mapa[c.id] ? el('b', {}, nom[mapa[c.id]] || '') : el('span', { class: 'suave' }, 'Sin elegir'))))),
-    el('button', { class: 'btn sec', type: 'button', onclick: inicio }, 'Volver al inicio')));
+    el('ul', { class: 'renglones' }, S.categorias.map((c, i) => el('li', {}, el(fija ? 'div' : 'button', { class: fija ? 'r' : null, type: fija ? null : 'button', onclick: fija ? null : () => preguntar(i) }, el('span', {}, c.nombre), mapa[c.id] ? el('b', {}, nom[mapa[c.id]] || '') : el('span', { class: 'suave' }, 'Sin elegir'))))),
+    quin ? null : enMemoria(),
+    fija ? null : el('button', { class: 'btn sec', type: 'button', onclick: inicio }, 'Volver al inicio')].filter(Boolean)));
   aviso(); foco();
+}
+
+/* Cada quien puede proponer un difunto para el In memoriam de la gala */
+function enMemoria() {
+  const i = el('input', { type: 'text', maxlength: 90, placeholder: 'El disco duro que no tenía respaldo' }); i.value = S.memoria || '';
+  const r = el('p', { class: 'chico suave', role: 'status' }), b = el('button', { class: 'btn sec' }, S.memoria ? 'Cambiar' : 'Mandar');
+  return el('form', { class: 'memoria', onsubmit: async (e) => {
+    e.preventDefault(); b.disabled = true;
+    try { await pedir({ op: 'memoria', codigo, texto: i.value }); S.memoria = i.value.trim(); r.textContent = S.memoria ? 'Que en paz descanse. Ya lo tiene Pablo.' : 'Listo, lo quitamos.'; }
+    catch { r.textContent = 'No se mandó. Revisa tu internet y prueba otra vez.'; }
+    b.disabled = false; b.textContent = S.memoria ? 'Cambiar' : 'Mandar';
+  } }, el('h2', {}, '¿Qué se murió este año en tu negocio?'), el('p', { class: 'suave' }, 'Un cliente, una idea, un equipo, las ganas. En la gala hay un In memoriam y ahí sale, sin tu nombre.'), el('label', { class: 'campo', style: 'width:100%' }, 'Tu difunto (opcional)', i), b, r);
 }
 
 async function final() {
   const mios = S.ganadores.filter((g) => g.id === S.yo.id), gane = mios.length > 0;
-  const lista = gane ? mios : S.extra ? [{ categoria: 'Extra de película', frase: S.extra.frase, extra: true }] : [];
+  const lista = [...(gane ? mios : S.extra ? [{ categoria: 'Extra de película', frase: S.extra.frase, extra: true }] : []), ...(S.vidente ? [S.vidente] : [])];
   const cajas = lista.map((g) => {
     const img = el('img', { class: 'cert', alt: `Certificado de ${S.yo.nombre}: ${g.categoria}. ${g.frase}` });
-    const b = el('button', { class: 'btn', type: 'button', disabled: true }, 'Descargar certificado');
-    certificado({ nombre: S.yo.nombre, categoria: g.categoria, frase: g.frase, extra: g.extra, firma: S.evento.firma }).then((c) => { img.src = c.toDataURL('image/jpeg', .85); b.disabled = false; b.onclick = () => descargar(c, S.yo.nombre); });
-    return el('div', { class: 'bloque' }, img, b);
+    const b = el('button', { class: 'btn', type: 'button', disabled: true }, 'Descargar certificado'), v = el('button', { class: 'btn sec', type: 'button', disabled: true }, 'Imagen para historias');
+    certificado({ nombre: S.yo.nombre, categoria: g.categoria, frase: g.frase, extra: g.extra, firma: S.evento.firma }).then((c) => { img.src = c.toDataURL('image/jpeg', .85); b.disabled = false; b.onclick = () => descargar(c, `Certificado ${S.yo.nombre}`); return historia(c, { titulo: S.evento.titulo, categoria: g.categoria }); }).then((h) => { v.disabled = false; v.onclick = () => descargar(h, `Historia ${S.yo.nombre}`); });
+    return el('div', { class: 'bloque' }, img, el('div', { class: 'acciones' }, b, v));
   });
   pintar(el('div', { class: 'hoja' },
     el('div', { class: 'pregunta' }, el('h1', {}, gane ? 'Ganaste, felicidades o lo siento' : 'Extra de película'),
       el('p', { class: 'suave' }, gane ? `${mios[0].categoria}. ${mios[0].frase}.` : `${S.extra?.frase || ''}. Nadie se va a acordar de tu nombre, pero sin ti la escena se veía vacía.`)),
     cajas,
+    S.quiniela ? el('p', { class: 'suave' }, `En la quiniela acertaste ${S.quiniela.bien} de ${S.quiniela.de} y quedaste en el puesto ${S.quiniela.puesto} de ${S.quiniela.jugaron}.`) : '',
     el('h2', { style: 'margin-top:56px' }, 'Todos los ganadores'),
     el('ul', { class: 'renglones' }, S.ganadores.map((g) => el('li', {}, el('div', { class: 'r' }, el('span', {}, g.categoria), el('b', {}, g.nombre)))))));
   foco();

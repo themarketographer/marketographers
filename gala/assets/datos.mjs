@@ -10,11 +10,15 @@ export const CATEGORIAS = [
   ['guardia-nocturno', 'En clase', 'Guardia nocturno', 'Sigue conectado cuando ya todos se fueron a dormir'],
   ['repeticion-de-novela', 'En clase', 'Repetición de novela', 'Pregunta lo que se explicó hace cinco minutos'],
   ['restaurante-de-carretera', 'En clase', 'Restaurante de carretera', 'A la hora que entres, está comiendo'],
+  ['karaoke', 'En clase', 'Karaoke', 'Cree que está en silencio y ya escuchamos toda su casa'],
   ['audio-de-8-minutos', 'En el grupo', 'Audio de 8 minutos', 'La duda era de una línea, pero primero te presenta a la familia'],
   ['visto-azul', 'En el grupo', 'Visto azul', 'Lee todo y no contesta nada'],
   ['terminos-y-condiciones', 'En el grupo', 'Términos y condiciones', 'Dice cosas importantes que nadie leyó completas'],
   ['tupper-de-mama', 'En el grupo', 'Tupper de mamá', 'Ayudó a todos y nadie le devolvió nada'],
   ['google-maps', 'En el grupo', 'Google Maps', 'Le preguntas cualquier cosa y te dice por dónde ir'],
+  ['reenviado-muchas-veces', 'En el grupo', 'Reenviado muchas veces', 'Si hay un meme en el grupo, salió de su teléfono'],
+  ['notificacion-3-am', 'En el grupo', 'Notificación a las 3 am', 'Escribe cuando todos duermen y encima espera respuesta'],
+  ['lente-prestado', 'En el grupo', 'Lente prestado', 'Se fue por una semana y nadie sabe cuándo lo devuelven'],
   ['black-friday', 'En el negocio', 'Black Friday', 'Da descuentos todo el año sin que se los pidan'],
   ['dentista', 'En el negocio', 'Dentista', 'Duele cuando te cobra, pero sales sonriendo'],
   ['taximetro', 'En el negocio', 'Taxímetro', 'Empieza a cobrar desde que lo saludas'],
@@ -23,11 +27,55 @@ export const CATEGORIAS = [
   ['cuarenta-pestanas', 'En el negocio', 'Navegador con 40 pestañas', 'Tiene mil proyectos abiertos y uno está sonando'],
   ['gimnasio-en-enero', 'En el negocio', 'Gimnasio en enero', 'Empezó el reto con todo y en febrero ya no lo vimos'],
   ['microondas', 'En el negocio', 'Microondas', 'Quiere resultados en 30 segundos'],
+  ['menu-sin-precios', 'En el negocio', 'Menú sin precios', 'Te manda todo el catálogo menos lo que preguntaste'],
+  ['nutricionista-con-hamburguesa', 'En el negocio', 'Nutricionista con hamburguesa', 'Da los mejores consejos y no aplica ninguno'],
   ['olla-a-presion', 'En el negocio', 'Olla a presión', 'Calladito todo el año hasta que explotó de clientes'],
   ['colado-de-boda', 'Recién llegados', 'Colado de boda', 'Llegó hace poco y ya está bailando con la tía'],
   ['fotocopiadora', 'Recién llegados', 'Fotocopiadora', 'Aplica la clase tal cual y le funciona'],
   ['auto-nuevo', 'Recién llegados', 'Auto nuevo', 'Todavía huele a recién salido y ya lo quieren manejar todos'],
 ].map(([id, grupo, nombre, frase]) => ({ id, grupo, nombre, frase, activa: true }));
+
+// Si el panel ya guardó sus categorías, las que se agregan después entran al final de su grupo.
+export function completar(lista) {
+  const out = [...lista];
+  for (const c of CATEGORIAS) {
+    if (out.some((x) => x.id === c.id)) continue;
+    const i = out.map((x) => x.grupo).lastIndexOf(c.grupo);
+    out.splice(i < 0 ? out.length : i + 1, 0, c);
+  }
+  return out;
+}
+
+export const MEMORIA = [
+  ['El cliente que dijo "te aviso"', 'Lo seguimos esperando'],
+  ['El descuento que nadie pidió', 'Se fue antes de que el cliente abriera la boca'],
+  ['El disco duro sin respaldo', 'Se llevó tres bodas con él'],
+  ['La página web que salía este mes', 'Eso se dijo en marzo'],
+  ['El reel que iba a ser viral', 'Tuvo 43 vistas y 40 eran de su mamá'],
+  ['El anticipo que no se cobró', 'Descansa junto al trabajo que sí se entregó'],
+  ['El cable que estaba en la mochila', 'Fue visto por última vez en una quinceañera'],
+  ['Las ganas de editar', 'Partieron un domingo a las 11 de la noche'],
+].map(([t, f]) => ({ t, f }));
+
+// Quiniela: 10 sobres repartidos por toda la gala, para que haya algo en juego hasta el final.
+export function elegirQuiniela(res, final, n = 10) {
+  const c = res.ganadores.map((g) => g.cat).filter((id) => (final[id] || []).length > 1);
+  return c.length <= n ? c : Array.from({ length: n }, (_, i) => c[Math.floor((i + 0.5) * c.length / n)]);
+}
+// papeletas: { idMiembro: { mapa, t } }. Si empatan, gana quien la terminó primero.
+export function tablaQuiniela(papeletas, cats, res, miembros) {
+  const gano = Object.fromEntries(res.ganadores.map((g) => [g.cat, g.id])), porCat = Object.fromEntries(cats.map((c) => [c, { bien: 0, de: 0 }])), tabla = [];
+  for (const m of miembros) {
+    const p = papeletas[m.id]; if (!p) continue;
+    let bien = 0, de = 0;
+    for (const c of cats) if (p.mapa?.[c]) { de++; porCat[c].de++; if (p.mapa[c] === gano[c]) { bien++; porCat[c].bien++; } }
+    if (de) tabla.push({ id: m.id, bien, t: p.t || 0 });
+  }
+  tabla.sort((a, b) => b.bien - a.bien || a.t - b.t);
+  return { tabla: tabla.map(({ id, bien }) => ({ id, bien })), porCat };
+}
+export const VIDENTE = 'Bola de cristal';
+export const fraseVidente = (bien, de) => `Adivinó ${bien} de ${de} sobres y nadie le revisó el teléfono`;
 
 // En las categorías de recién llegados solo se puede elegir a miembros nuevos (si hay alguno marcado).
 export const GRUPO_NUEVOS = 'Recién llegados';

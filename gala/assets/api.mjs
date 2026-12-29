@@ -1,5 +1,5 @@
 // Pide y guarda datos. Con ?demo en la dirección usa gente inventada y no toca nada real.
-import { CATEGORIAS, EVENTO, contar, finalistas, resultados } from './datos.mjs';
+import { CATEGORIAS, EVENTO, MEMORIA, contar, elegirQuiniela, finalistas, resultados, tablaQuiniela } from './datos.mjs';
 const q = new URLSearchParams(location.search);
 export const DEMO = q.has('demo');
 
@@ -32,18 +32,24 @@ function crearDemo() {
   const nom = contar(papel((c, i) => 'd' + ((i * 5 + Math.floor(azar() ** 1.7 * 7)) % gente.length)), CATEGORIAS, gente);
   const fin = finalistas(nom);
   const res = resultados(contar(papel((c) => fin[c.id][Math.floor(azar() ** 1.5 * fin[c.id].length)]), CATEGORIAS, gente), fin, CATEGORIAS, gente, nom);
-  return { gente, nom, fin, res, mapa: {}, fase: q.get('demo') || 'nominar', evento: { ...EVENTO, fecha: 'jueves a las 8 pm (fecha de prueba)' } };
+  const cats = elegirQuiniela(res, fin), juego = Object.fromEntries(gente.slice(0, 22).map((g, k) => [g.id, { t: k, mapa: Object.fromEntries(cats.map((c) => [c, fin[c][Math.floor(azar() ** 1.6 * fin[c].length)]])) }]));
+  const quin = { cats, abierta: true, ...tablaQuiniela(juego, cats, res, gente) };
+  return { quin, memoria: MEMORIA, gente, nom, fin, res, mapa: {}, fase: q.get('demo') || 'nominar', evento: { ...EVENTO, fecha: 'jueves a las 8 pm (fecha de prueba)' } };
 }
 async function demo(b) {
   D ||= crearDemo();
   const base = { yo: D.gente[0], fase: D.fase, evento: D.evento };
   if (b.op === 'guardar') { D.mapa = b.mapa; return { ok: true }; }
   if (b.op === 'entrar') {
-    if (D.fase === 'final') return { ...base, ganadores: D.res.ganadores.map((g) => { const c = CATEGORIAS.find((x) => x.id === g.cat); return { id: g.id, nombre: D.gente.find((m) => m.id === g.id).nombre, categoria: c.nombre, frase: c.frase }; }), extra: D.res.extras.find((e) => e.id === 'd0') };
-    return { ...base, categorias: CATEGORIAS, finalistas: D.fase === 'votar' ? D.fin : null, miembros: D.gente, mapa: D.mapa };
+    if (D.fase === 'final') return { ...base, ganadores: D.res.ganadores.map((g) => { const c = CATEGORIAS.find((x) => x.id === g.cat); return { id: g.id, nombre: D.gente.find((m) => m.id === g.id).nombre, categoria: c.nombre, frase: c.frase }; }), extra: D.res.extras.find((e) => e.id === 'd0'), quiniela: { bien: 6, de: 10, puesto: 3, jugaron: 22 }, vidente: null };
+    if (D.fase === 'gala') return { ...base, abierta: D.quin.abierta, categorias: D.quin.cats.map((i) => CATEGORIAS.find((c) => c.id === i)), finalistas: D.fin, miembros: D.gente, mapa: D.mapa };
+    return { ...base, categorias: CATEGORIAS, finalistas: D.fase === 'votar' ? D.fin : null, miembros: D.gente, mapa: D.mapa, memoria: '' };
   }
+  if (b.op === 'memoria') return { ok: true };
+  if (b.op === 'quiniela') D.quin.abierta = b.abierta;
+  if (b.op === 'memorial') D.memoria = b.lista;
   if (b.op === 'fase') D.fase = b.fase;
   if (b.op === 'evento') D.evento = { titulo: b.titulo, fecha: b.fecha, firma: b.firma };
-  const todo = { fase: D.fase, evento: D.evento, categorias: CATEGORIAS, finalistas: D.fin, resultados: D.res, miembros: D.gente };
-  return b.op === 'escenario' ? todo : { ...todo, avance: { nominar: Object.fromEntries(D.gente.slice(0, 19).map((g, i) => [g.id, i % 5 ? 24 : 11])), votar: {} }, nominaciones: D.nom };
+  const todo = { fase: D.fase, evento: D.evento, categorias: CATEGORIAS, finalistas: D.fin, resultados: D.res, miembros: D.gente, memoria: D.memoria, quiniela: D.quin };
+  return b.op === 'escenario' || b.escena ? todo : { ...todo, quiniela: D.fase === 'gala' ? { abierta: D.quin.abierta, jugaron: D.quin.tabla.map((x) => x.id), total: 10 } : null, propuestas: ['Mi paciencia con los clientes de último minuto'], avance: { nominar: Object.fromEntries(D.gente.slice(0, 19).map((g, i) => [g.id, i % 5 ? CATEGORIAS.length : 11])), votar: {} }, nominaciones: D.nom };
 }

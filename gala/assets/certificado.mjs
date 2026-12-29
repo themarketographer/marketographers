@@ -39,9 +39,25 @@ export async function certificado({ nombre, categoria, frase, extra = false, fir
   }
   return c;
 }
+// Imagen vertical (1080 x 1920) para historias. Deja libres las franjas que tapa Instagram arriba y abajo.
+export async function historia(cert, { titulo, categoria }) {
+  const est = new Image(); est.src = aqui('estatuilla.webp');
+  await Promise.all([est.decode(), document.fonts.load('60px Working'), document.fonts.load('600 34px Poppins')]);
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+  const x = c.getContext('2d'); x.fillStyle = '#0c0c0c'; x.fillRect(0, 0, 1080, 1920);
+  const luz = x.createRadialGradient(540, 1250, 60, 540, 1250, 900); luz.addColorStop(0, '#5a4217'); luz.addColorStop(.55, '#231b0c'); luz.addColorStop(1, '#0c0c0c');
+  x.fillStyle = luz; x.fillRect(0, 0, 1080, 1920);
+  x.textAlign = 'center'; x.fillStyle = '#f8f8f8'; x.font = '600 34px Poppins, sans-serif'; x.fillText(`En los ${titulo} me gané`, 540, 330);
+  x.fillStyle = '#fddc5b'; let s = 104; do { x.font = `${s}px Working, Poppins, sans-serif`; s -= 4; } while (lineas(x, categoria, 900).some((l) => x.measureText(l).width > 900) && s > 50);
+  const L = lineas(x, categoria, 900); L.forEach((l, i) => x.fillText(l, 540, 450 + i * (s + 12)));
+  const y = 450 + (L.length - 1) * (s + 12) + 60;
+  const h = 1240, w = h * est.width / est.height; x.drawImage(est, 540 - w / 2, y - 20, w, h);
+  x.save(); x.translate(540, y + 770); x.rotate(-.035); x.shadowColor = '#000b'; x.shadowBlur = 50; x.shadowOffsetY = 20; x.drawImage(cert, -480, -340, 960, 679); x.restore();
+  return c;
+}
 export async function descargar(canvas, nombre) {
   const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.92));
-  const archivo = new File([blob], `Certificado ${nombre}.jpg`, { type: 'image/jpeg' });
+  const archivo = new File([blob], `${nombre}.jpg`, { type: 'image/jpeg' });
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [archivo] })) {
     try { await navigator.share({ files: [archivo] }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
